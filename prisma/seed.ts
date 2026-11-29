@@ -161,6 +161,24 @@ async function seedEquipment(organizationId: string, ownerId: string) {
   }
 }
 
+/** Áreas de almacenamiento y productos de ejemplo (solo si la empresa aún no tiene áreas). */
+async function seedWarehouse(organizationId: string, responsibleId: string) {
+  if ((await prisma.storageArea.count({ where: { organizationId } })) > 0) return;
+  const sensor = await prisma.equipment.findUnique({ where: { organizationId_code: { organizationId, code: "TER-012" } } });
+  const areas = [
+    { code: "ALM-01", name: "Bodega de producto terminado", type: "CONTROLLED" as const, location: "Planta – Bodega 1", tempMin: 15, tempMax: 25, humidityMax: 65 },
+    { code: "CF-02", name: "Cámara fría 2", type: "COLD" as const, location: "Almacén – Cámara fría 2", tempMin: 2, tempMax: 8, sensorEquipmentId: sensor?.id ?? null },
+    { code: "CUA-01", name: "Cuarentena", type: "QUARANTINE" as const, location: "Planta – Bodega 1", tempMin: 15, tempMax: 25, humidityMax: 65 },
+    { code: "DEV-01", name: "Devoluciones", type: "RETURNS" as const, location: "Planta – Bodega 1", tempMin: 15, tempMax: 25 },
+  ];
+  for (const a of areas) await prisma.storageArea.create({ data: { organizationId, responsibleId, ...a } });
+  const products = [
+    { code: "PT-0001", name: "Paracetamol 500 mg tabletas", presentation: "Caja × 20 tabletas", storageCondition: "No mayor a 30 °C", sanitaryRegistration: "RS-EJEMPLO-0001", registrationExpiry: new Date(Date.now() + 600 * 86_400_000) },
+    { code: "PT-0002", name: "Suspensión oftálmica", presentation: "Frasco gotero × 5 mL", storageCondition: "2–8 °C (cadena de frío)", requiresColdChain: true, sanitaryRegistration: "RS-EJEMPLO-0002", registrationExpiry: new Date(Date.now() + 70 * 86_400_000) },
+  ];
+  for (const p of products) await prisma.product.create({ data: { organizationId, ...p } });
+}
+
 async function upsertUser(
   organizationId: string,
   u: { username: string; fullName: string; role: Role; jobTitle?: string; email?: string },
@@ -252,6 +270,14 @@ async function main() {
       ),
     ],
     [
+      "PROPHAR",
+      await upsertUser(
+        prophar.id,
+        { username: "bodega", fullName: "Jefe de Bodega", role: "USUARIO", jobTitle: "Almacenamiento y Distribución" },
+        adminPassword,
+      ),
+    ],
+    [
       "OTRA",
       await upsertUser(
         other.id,
@@ -275,6 +301,8 @@ async function main() {
   await grant(byName("PROPHAR", "metrologia")!, ["DOC_MANAGE", "METROLOGY_MANAGE"]);
   await grant(byName("PROPHAR", "calidad")!, ["QA_APPROVE", "METROLOGY_APPROVE"]);
   await seedEquipment(prophar.id, byName("PROPHAR", "metrologia")!);
+  await grant(byName("PROPHAR", "bodega")!, ["WAREHOUSE_MANAGE"]);
+  await seedWarehouse(prophar.id, byName("PROPHAR", "bodega")!);
   await grant(byName("OTRA", "admin")!, ["DOC_MANAGE", "DOC_APPROVE", "QA_APPROVE"]);
 
   console.log("\nSeed completado:");

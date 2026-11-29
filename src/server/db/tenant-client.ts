@@ -20,6 +20,17 @@ export const TENANT_MODELS = new Set([
   "Maintenance",
   "Qualification",
   "ProficiencyTest",
+  "StorageArea",
+  "EnvironmentalReading",
+  "Excursion",
+  "Product",
+  "Lot",
+  "Receipt",
+  "Shipment",
+  "ShipmentLine",
+  "ProductReturn",
+  "Recall",
+  "RecallLine",
 ]);
 
 /** Modelos de solo inserción (integridad de datos GMP). */

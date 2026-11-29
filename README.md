@@ -8,6 +8,11 @@ Plataforma web para el Sistema de Gestión Integrado de PROPHAR: BPM/GMP farmac�
 
 ## Estado
 
+**Fase 5 (Almacén y distribución BPADT) completada:** áreas y sensores, lecturas de temperatura y humedad
+(manuales o CSV de datalogger) con excursiones automáticas evaluadas por QA, productos y registros sanitarios,
+recepción en cuarentena con liberación firmada, despacho con FEFO y cadena de frío, devoluciones y retiros de
+mercado o simulacros con trazabilidad por cliente. Detalle en `PRD.md §16`.
+
 **Fase 4 (Metrología y laboratorio) completada:** equipos y patrones, programa de calibración con regla de
 decisión |error| + U ≤ EMP y trazabilidad de patrones, certificados, verificaciones, mantenimiento,
 calificaciones IQ/OQ/PQ, ensayos de aptitud (puntuación z) y fuera de servicio con desviación vinculada.
@@ -67,9 +72,11 @@ Abre http://localhost:3000 e ingresa con:
 | `PROPHAR` | `admin` | `ChangeMe!2026` |
 | `PROPHAR` | `metrologia` | `ChangeMe!2026` |
 | `PROPHAR` | `calidad` | `ChangeMe!2026` |
+| `PROPHAR` | `bodega` | `ChangeMe!2026` |
 
 Para probar los circuitos: `metrologia` elabora documentos y reporta o investiga desviaciones; `calidad` revisa
-documentos y actúa como Garantía de Calidad; `admin` aprueba documentos y también tiene permiso de QA.
+documentos y actúa como Garantía de Calidad; `admin` aprueba documentos y también tiene permiso de QA; `bodega`
+registra lecturas, recepciones, despachos y devoluciones del almacén.
 
 En el primer acceso el sistema pide cambiar la contraseña. Para definir otras claves iniciales, usa
 `SEED_ADMIN_PASSWORD` y `SEED_SUPERADMIN_PASSWORD` en `.env` antes de `npm run db:setup`.

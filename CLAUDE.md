@@ -59,7 +59,7 @@ src/
   components/ui/         # Button, Input, Modal, Table, Badge, Dropdown…
   components/layout/     # TopNav, AreaMenu, Breadcrumbs, LanguageSwitcher, InstallPwaButton, UserMenu
   features/<modulo>/     # service.ts (lógica testeable) · actions.ts ("use server") · components/
-                         # documents, deviations, capa, change-control, quality (compartido), metrology
+                         # documents, deviations, capa, change-control, quality (compartido), metrology, warehouse
   server/
     db/client.ts         # PrismaClient singleton (uso restringido)
     db/tenant-client.ts  # createTenantClient(): extensión Prisma + TENANT_MODELS
@@ -172,6 +172,9 @@ una persona (`rm prisma/generated/sqlite/dev.db && npm run db:setup`).
 16. **Metrología**: la conformidad de una calibración la decide `features/metrology/rules.ts` (|error| + U ≤ EMP),
     usado igual en el cliente (cálculo en vivo) y en el servidor (decisión registrada). Todo resultado no conforme
     (calibración, verificación, calificación, mantenimiento que afecta a la medición) llama a `setOutOfService()`.
+17. **Almacén (BPADT)**: las lecturas ambientales pasan siempre por `recordReadings()` (`features/warehouse/areas.ts`),
+    que evalúa los límites, abre/amplía/termina excursiones y es de solo inserción. Fechas y horas locales con
+    `zonedDateTime()`; FEFO con `fefoEarlierLot()` (`features/warehouse/rules.ts`). Solo se despachan lotes liberados.
 
 ## Convenciones de código
 
@@ -198,12 +201,17 @@ resuelve su propia solicitud de clave ni cambia su propio rol/estado.
 | `PROPHAR` | `admin` | ADMIN_EMPRESA | `SEED_ADMIN_PASSWORD` o `ChangeMe!2026` |
 | `PROPHAR` | `metrologia` | USUARIO | igual que el admin |
 | `PROPHAR` | `calidad` | USUARIO | igual que el admin |
+| `PROPHAR` | `bodega` | USUARIO | igual que el admin |
 | `OTRA` | `admin` | ADMIN_EMPRESA | igual (solo para pruebas de aislamiento) |
 
 Permisos GMP del seed: `admin` → `DOC_MANAGE` + `DOC_APPROVE` + `QA_APPROVE` + `METROLOGY_APPROVE`;
-`metrologia` → `DOC_MANAGE` + `METROLOGY_MANAGE`; `calidad` → `QA_APPROVE` + `METROLOGY_APPROVE`.
-El seed crea 4 equipos de ejemplo en PROPHAR (balanza, termohigrómetro vencido, juego de pesas patrón y pHmetro). Volver a ejecutar el seed añade los permisos de referencia que falten (no quita ninguno).
-Circuitos de ejemplo: metrología elabora/investiga, calidad revisa o verifica, admin aprueba.
+`metrologia` → `DOC_MANAGE` + `METROLOGY_MANAGE`; `calidad` → `QA_APPROVE` + `METROLOGY_APPROVE`;
+`bodega` → `WAREHOUSE_MANAGE`.
+El seed crea 4 equipos de ejemplo en PROPHAR (balanza, termohigrómetro vencido, juego de pesas patrón y pHmetro),
+4 áreas de almacén (ALM-01, cámara fría CF-02 con el termohigrómetro como sensor, cuarentena y devoluciones) y 2 productos
+(PT-0002 de cadena de frío). Volver a ejecutar el seed añade los permisos de referencia que falten (no quita ninguno).
+Circuitos de ejemplo: metrología elabora/investiga, calidad revisa o verifica, admin aprueba; bodega registra
+recepciones, lecturas y despachos, y calidad libera, evalúa excursiones y gestiona retiros.
 
 Solo para desarrollo: el seed se niega a ejecutarse en producción sin las variables definidas, y los
 usuarios sembrados deben cambiar la clave en el primer acceso salvo con `SEED_FORCE_PASSWORD_CHANGE=false`

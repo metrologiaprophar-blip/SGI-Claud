@@ -63,10 +63,10 @@ La arquitectura es multiempresa (SaaS), aunque el primer y principal cliente es 
 | F2 — Documentos GMP ✅ | Listado maestro, POE/SOP, especificaciones, registros; versiones; revisión y aprobación con **firma electrónica**; lectura obligatoria; aviso de copia no controlada. Detalle en §13. |
 | F3 — Calidad GMP ✅ | **Desviaciones**, **CAPA**, **Control de cambios**, con evaluación de riesgo e impacto. Detalle en §14. |
 | F4 — Metrología y laboratorio ✅ | Inventario de equipos, programa y registros de **calibración** con regla de decisión y trazabilidad de patrones, verificaciones intermedias, mantenimiento, **calificación DQ/IQ/OQ/PQ**, fuera de servicio con evaluación de impacto y desviación vinculada, **ensayos de aptitud** (ISO 13528). Detalle en §15. |
-| F5 — Almacén y distribución (BPADT) | Áreas y ubicaciones, **monitoreo de temperatura y humedad**, mapeo térmico, **excursiones**, recepción y cuarentena, despacho y transporte, cadena de frío, devoluciones, productos sospechosos/falsificados, **retiros de mercado y simulacros**. |
+| F5 — Almacén y distribución (BPADT) ✅ | Áreas y sensores, **monitoreo de temperatura y humedad** (manual y datalogger CSV), **excursiones** automáticas con evaluación de QA, productos, registros sanitarios y lotes, recepción y cuarentena, despacho con **FEFO** y cadena de frío, devoluciones, **retiros de mercado y simulacros**. Detalle en §16. |
 | F6 — Auditorías, proveedores, quejas y capacitación | Plan anual, **autoinspecciones GMP/BPADT** con checklist y puntuación, auditorías a proveedores, inspecciones de la autoridad; calificación de proveedores y clientes; **quejas de producto**; matriz y registros de **capacitación**. |
 | F7 — Dirección e indicadores | Indicadores y objetivos, gestión de riesgos de calidad (ICH Q9), **revisión anual de producto (RAP/PQR)**, revisión por la dirección, contexto/partes interesadas/política (ISO 9001). |
-| F8 — Producción y laboratorio | Productos y registros sanitarios, lotes y trazabilidad, liberación de lotes, **OOS/OOT**, validaciones (proceso, limpieza, métodos, sistemas computarizados), monitoreo ambiental; consola SUPER_ADMIN y exportaciones. |
+| F8 — Producción y laboratorio | Liberación de lotes de producción, **OOS/OOT**, validaciones (proceso, limpieza, métodos, sistemas computarizados), monitoreo ambiental; consola SUPER_ADMIN y exportaciones. |
 | F9 — Ambiente y SST | **ISO 14001**: aspectos e impactos, matriz legal, residuos, emergencias y simulacros. **ISO 45001**: IPERC, incidentes y accidentes, EPP, consulta y participación. |
 | F10 — Laboratorio avanzado (ISO/IEC 17025) | Estimación de incertidumbre (presupuestos GUM), validación y verificación de métodos, emisión de informes de ensayo y certificados de calibración. |
 
@@ -491,8 +491,62 @@ Garantía de Calidad (`QA_APPROVE`). Códigos: `CAL-2026-0001`, `QUAL-2026-0001`
 - Emisión de informes de ensayo y certificados de calibración.
 - Etiquetas con código QR de estado de calibración.
 
-## 16. Preguntas abiertas
+## 16. Fase 5 — Almacén y distribución BPADT (implementada)
 
-- Orden de las fases F2–F8; propuesta: F2 Documentos → F3 Calidad GMP → F4 Metrología → F5 BPADT.
-- Formato de los dataloggers de temperatura (exportan CSV, API, ninguno).
+Permiso nuevo: `WAREHOUSE_MANAGE` (áreas, lecturas, productos, recepciones, despachos y devoluciones). Las
+decisiones de calidad (liberar o rechazar recepciones, evaluar excursiones, decidir devoluciones, retiros) exigen
+`QA_APPROVE`. Códigos: `EXC-`, `REC-`, `DES-`, `DVL-`, `RM-` (retiro real) y `SIM-` (simulacro) + año + correlativo.
+
+### Áreas, sensores y lecturas
+- **Área:** código, tipo (ambiente, temperatura controlada, refrigeración, congelación, cuarentena, rechazados,
+  devoluciones), ubicación, límites de temperatura y humedad, responsable y **sensor** (equipo de Metrología).
+  Cambiar límites o sensor exige motivo.
+- **Lecturas** manuales (fecha y hora local de la empresa, nunca futura) o **importación del CSV del datalogger**
+  (fecha `AAAA-MM-DD HH:mm` o `DD/MM/AAAA HH:mm`, separador coma o punto y coma, decimales con coma o punto).
+  - Un archivo con filas inválidas se rechaza completo; las lecturas repetidas (misma área y hora) se ignoran.
+  - Cada lectura guarda si estaba fuera de rango y si el sensor tenía **calibración vigente** en ese instante.
+  - Las lecturas son de **solo inserción** (extensión de Prisma y trigger en PostgreSQL); solo se enlazan a su excursión.
+- Ficha del área con gráfico de temperatura y banda de límites (SVG generado en el servidor).
+
+### Excursiones
+- Se **abren solas** con la primera lectura fuera de rango y se amplían mientras siga fuera (mín./máx., n.º de
+  lecturas); la primera lectura de vuelta en rango fija el fin.
+- QA evalúa el impacto cuando la excursión terminó, con **firma (Aprobó)**: sin impacto, liberación justificada
+  (estabilidad), lotes a cuarentena o rechazo de lotes (cambia el estado de los lotes indicados).
+- Desde la excursión se abre una **desviación** (categoría Almacenamiento/transporte) vinculada.
+
+### Productos y lotes
+- Producto con registro sanitario ARCSA y vigencia, condición de almacenamiento y **cadena de frío**.
+- Lote por producto con vencimiento y estado: cuarentena, liberado, rechazado, retirado.
+- Avisos a 90 días de lotes y registros sanitarios por vencer en el panel del área.
+
+### Recepción, despacho y devoluciones
+- **Recepción:** origen (proveedor/importación, producción, transferencia), lote, cantidades, área e inspección
+  (embalaje, documentación; temperatura de llegada y cadena de frío obligatorias en productos de frío). El lote
+  queda en **cuarentena**. Un lote existente debe coincidir en vencimiento; uno rechazado o retirado no reingresa.
+- **Decisión de QA** firmada y por otra persona (segregación): liberar exige inspección conforme; rechazar exige
+  comentario y rechaza el lote si no tiene otras recepciones liberadas.
+- **Despacho:** solo lotes liberados y vigentes. **FEFO**: si hay un lote liberado del mismo producto que vence
+  antes, se exige justificación (queda en la auditoría). Productos de frío marcan el despacho como cadena de frío.
+  Confirmación de entrega; temperatura no conforme → "entrega con incidencia" con notas obligatorias.
+- **Devolución:** cuarentena y decisión firmada de QA (reintegrar, destruir, investigar). Reintegrar exige producto
+  íntegro, temperatura conforme y lote liberado y vigente.
+
+### Retiros de mercado y simulacros
+- QA inicia un retiro real o un **simulacro**; el alcance se calcula con la trazabilidad de despachos del lote
+  (una línea por cliente) y se registra el tiempo para identificarlo.
+- Un retiro real pone el lote en estado **retirado** (bloquea despachos).
+- Seguimiento por cliente: notificación y cantidad recuperada (≤ despachado); porcentaje de recuperación.
+- Notificación a ARCSA (retiros reales). Cierre con conclusión y **firma (Verificó)**: todos los clientes
+  notificados y, en retiros reales de clase I o II, la autoridad notificada.
+
+### Pendiente para fases posteriores
+- Mapeo térmico (estudios de calificación de áreas) y alarmas en tiempo real desde los dataloggers (API).
+- Productos sospechosos o falsificados y gestión de transportistas (calificación).
+- Stock y ubicaciones por lote (fuera de alcance: no sustituye al ERP).
+
+## 17. Preguntas abiertas
+
+- Orden de las fases F6–F10 (propuesta: F6 Auditorías, proveedores, quejas y capacitación).
+- Modelos de datalogger en uso y si exponen una API para lecturas en tiempo real (hoy: CSV).
 - Periodos de retención de registros que fija QA.

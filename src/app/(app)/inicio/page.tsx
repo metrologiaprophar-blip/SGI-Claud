@@ -30,8 +30,8 @@ export default async function HomePage({
   const admin = isAdmin(session.user.role);
 
   const ctx = await getServiceContext();
-  const [activeUsers, pending, me, docInbox, qualityInbox, calibrationsOverdue] = await Promise.all(
-    [
+  const [activeUsers, pending, me, docInbox, qualityInbox, calibrationsOverdue, openExcursions] =
+    await Promise.all([
       db.user.count({ where: { status: "ACTIVE" } }),
       admin ? countPendingResetRequests(db, session.user.id) : Promise.resolve(0),
       db.auditLog.findMany({
@@ -45,8 +45,8 @@ export default async function HomePage({
       db.equipment.count({
         where: { status: { not: "RETIRED" }, nextCalibrationDue: { lt: new Date() } },
       }),
-    ],
-  );
+      db.excursion.count({ where: { status: "OPEN" } }),
+    ]);
   const previousLogin = me[1]?.createdAt;
 
   const stats: { label: string; value: string; icon: IconKey; href?: string }[] = [
@@ -67,6 +67,12 @@ export default async function HomePage({
       value: String(calibrationsOverdue),
       icon: "gauge",
       href: "/metrologia",
+    },
+    {
+      label: t("home.openExcursions"),
+      value: String(openExcursions),
+      icon: "truck",
+      href: "/almacen/excursiones",
     },
     { label: t("home.yourRole"), value: t(`roles.${session.user.role}`), icon: "user" },
     {

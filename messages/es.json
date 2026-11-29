@@ -279,7 +279,8 @@
     "toolsAvailable": "{count, plural, =0 {Próximamente} one {# herramienta disponible} other {# herramientas disponibles}}",
     "docInbox": "Pendientes documentales",
     "qualityInbox": "Pendientes de calidad",
-    "calibrationsOverdue": "Calibraciones vencidas"
+    "calibrationsOverdue": "Calibraciones vencidas",
+    "openExcursions": "Excursiones por evaluar"
   },
   "admin": {
     "users": {
@@ -309,7 +310,8 @@
         "DOC_APPROVE": "Aprobar documentos y declararlos obsoletos",
         "QA_APPROVE": "Garantía de Calidad: clasificar y cerrar desviaciones, aprobar y verificar CAPA y cambios",
         "METROLOGY_MANAGE": "Metrología: registrar equipos, calibraciones, verificaciones, mantenimientos y ensayos",
-        "METROLOGY_APPROVE": "Metrología: aprobar calibraciones y poner equipos en servicio o de baja"
+        "METROLOGY_APPROVE": "Metrología: aprobar calibraciones y poner equipos en servicio o de baja",
+        "WAREHOUSE_MANAGE": "Almacén: áreas, lecturas, productos, recepciones, despachos y devoluciones"
       }
     },
     "resets": {
@@ -421,7 +423,8 @@
       "rejected": "Firma: rechazó",
       "read": "Firma: lectura",
       "obsoleted": "Firma: obsoleto",
-      "failed": "Firma fallida (contraseña)"
+      "failed": "Firma fallida (contraseña)",
+      "verified": "Firma: verificó"
     },
     "deviation": {
       "report": "Desviación reportada",
@@ -493,6 +496,46 @@
     },
     "proficiency": {
       "record": "Ensayo de aptitud registrado"
+    },
+    "area": {
+      "create": "Alta de área de almacenamiento",
+      "update": "Modificación de área"
+    },
+    "reading": {
+      "record": "Registro de lecturas ambientales"
+    },
+    "excursion": {
+      "open": "Excursión abierta",
+      "end": "Fin de excursión",
+      "assess": "Evaluación de excursión",
+      "deviation_link": "Desviación vinculada a excursión"
+    },
+    "product": {
+      "create": "Alta de producto",
+      "update": "Modificación de producto"
+    },
+    "lot": {
+      "create": "Alta de lote",
+      "status": "Cambio de estado de lote"
+    },
+    "receipt": {
+      "create": "Recepción registrada",
+      "release": "Recepción liberada",
+      "reject": "Recepción rechazada"
+    },
+    "shipment": {
+      "create": "Despacho registrado",
+      "deliver": "Entrega confirmada"
+    },
+    "return": {
+      "create": "Devolución registrada",
+      "decide": "Decisión sobre devolución"
+    },
+    "recall": {
+      "create": "Retiro iniciado",
+      "line": "Seguimiento de cliente en retiro",
+      "authority": "Notificación a la autoridad",
+      "close": "Retiro cerrado"
     }
   },
   "auditGroups": {
@@ -511,7 +554,16 @@
     "verification": "Verificaciones",
     "maintenance": "Mantenimiento",
     "qualification": "Calificaciones",
-    "proficiency": "Ensayos de aptitud"
+    "proficiency": "Ensayos de aptitud",
+    "area": "Áreas de almacenamiento",
+    "reading": "Lecturas ambientales",
+    "excursion": "Excursiones",
+    "product": "Productos",
+    "lot": "Lotes",
+    "receipt": "Recepción",
+    "shipment": "Despachos",
+    "return": "Devoluciones",
+    "recall": "Retiros de mercado"
   },
   "errors": {
     "unexpected": "Ocurrió un error inesperado. Inténtelo de nuevo.",
@@ -578,7 +630,32 @@
     "impact_assessment_required": "Describa la evaluación de impacto (mínimo 10 caracteres): el resultado no es conforme.",
     "deviation_already_linked": "Esta calibración ya tiene una desviación vinculada.",
     "sigma_invalid": "σ debe ser mayor que cero.",
-    "z_score_required": "Indique x, X y σ, o la puntuación z del informe."
+    "z_score_required": "Indique x, X y σ, o la puntuación z del informe.",
+    "limits_invalid": "El límite mínimo debe ser menor que el máximo.",
+    "invalid_area_code": "Código de área no válido (letras mayúsculas, números, punto o guion).",
+    "area_code_taken": "Ya existe un área con ese código.",
+    "readings_required": "Indique al menos una temperatura o una humedad.",
+    "csv_invalid": "El archivo tiene filas inválidas o no tiene lecturas; no se importó nada.",
+    "csv_too_large": "El archivo tiene demasiadas lecturas (máximo 20 000).",
+    "excursion_ongoing": "La excursión sigue en curso; espere una lectura de vuelta en rango.",
+    "affected_lots_required": "Indique los lotes afectados.",
+    "invalid_product_code": "Código de producto no válido.",
+    "product_code_taken": "Ya existe un producto con ese código.",
+    "quantity_invalid": "Cantidad no válida.",
+    "lot_expired": "El lote está vencido.",
+    "cold_chain_data_required": "Producto de cadena de frío: registre la temperatura y su conformidad.",
+    "lot_expiry_mismatch": "El lote ya existe con otra fecha de vencimiento.",
+    "lot_blocked": "El lote está rechazado o retirado del mercado.",
+    "receipt_conditions_not_met": "No se puede liberar: embalaje, documentación o cadena de frío no conformes.",
+    "comment_required": "Escriba un comentario.",
+    "lines_required": "Añada al menos un lote.",
+    "duplicate_lot": "El mismo lote figura dos veces.",
+    "lot_not_released": "El lote no está liberado o está vencido.",
+    "fefo_justification_required": "Hay un lote que vence antes (FEFO): justifique la excepción (mínimo 10 caracteres).",
+    "return_conditions_not_met": "No se puede reintegrar: producto o temperatura no conformes.",
+    "recall_already_open": "Ya hay un retiro real en curso para este lote.",
+    "customer_not_notified": "Hay clientes sin notificar.",
+    "authority_not_notified": "Registre primero la notificación a la autoridad sanitaria."
   },
   "fieldErrors": {
     "required": "Obligatorio.",
@@ -1303,6 +1380,306 @@
     },
     "referenceStandards": {
       "empty": "No hay patrones registrados."
+    }
+  },
+  "warehouse": {
+    "areaType": {
+      "AMBIENT": "Ambiente",
+      "CONTROLLED": "Temperatura controlada",
+      "COLD": "Refrigeración (2–8 °C)",
+      "FREEZER": "Congelación",
+      "QUARANTINE": "Cuarentena",
+      "REJECTED": "Rechazados",
+      "RETURNS": "Devoluciones"
+    },
+    "readingSource": {
+      "MANUAL": "Manual",
+      "DATALOGGER": "Datalogger"
+    },
+    "excursionStatus": {
+      "OPEN": "Pendiente de evaluación",
+      "CLOSED": "Evaluada"
+    },
+    "excursionDecision": {
+      "NO_IMPACT": "Sin impacto en el producto",
+      "RELEASE_JUSTIFIED": "Liberación justificada (estabilidad)",
+      "QUARANTINE": "Lotes a cuarentena",
+      "REJECT": "Rechazo de lotes"
+    },
+    "lotStatus": {
+      "QUARANTINE": "Cuarentena",
+      "RELEASED": "Liberado",
+      "REJECTED": "Rechazado",
+      "RECALLED": "Retirado del mercado"
+    },
+    "receiptSource": {
+      "SUPPLIER": "Proveedor / importación",
+      "PRODUCTION": "Producción propia",
+      "TRANSFER": "Transferencia"
+    },
+    "receiptStatus": {
+      "QUARANTINE": "En cuarentena",
+      "RELEASED": "Liberada",
+      "REJECTED": "Rechazada"
+    },
+    "shipmentStatus": {
+      "SHIPPED": "En tránsito",
+      "DELIVERED": "Entregado",
+      "INCIDENT": "Entrega con incidencia"
+    },
+    "returnStatus": {
+      "QUARANTINE": "En cuarentena",
+      "RESTOCKED": "Reintegrada al inventario",
+      "DESTROYED": "Destrucción",
+      "INVESTIGATION": "En investigación"
+    },
+    "recallType": {
+      "REAL": "Retiro real",
+      "MOCK": "Simulacro"
+    },
+    "recallClass": {
+      "CLASS_I": "Clase I (riesgo grave)",
+      "CLASS_II": "Clase II",
+      "CLASS_III": "Clase III"
+    },
+    "recallStatus": {
+      "OPEN": "En curso",
+      "CLOSED": "Cerrado"
+    },
+    "common": {
+      "yes": "Sí",
+      "no": "No",
+      "na": "No aplica",
+      "noLimits": "Sin límites",
+      "noSensor": "Sin sensor",
+      "sensorValid": "Calibración vigente",
+      "sensorInvalid": "Calibración vencida",
+      "ongoing": "En curso",
+      "coldChain": "Cadena de frío",
+      "minutes": "{n} min",
+      "outOfRange": "Fuera de rango",
+      "inRange": "En rango"
+    },
+    "dashboard": {
+      "title": "Estado de almacenamiento y distribución",
+      "openExcursions": "Excursiones por evaluar",
+      "receiptsQuarantine": "Recepciones en cuarentena",
+      "returnsPending": "Devoluciones pendientes",
+      "openRecalls": "Retiros en curso",
+      "shipmentsInTransit": "Despachos en tránsito",
+      "sensorsInvalid": "Sensores con calibración vencida",
+      "areas": "Condiciones por área",
+      "expiringLots": "Lotes que vencen en 90 días",
+      "expiringRegistrations": "Registros sanitarios que vencen en 90 días",
+      "noReadings": "Sin lecturas"
+    },
+    "area": {
+      "new": "Nueva área",
+      "edit": "Editar área",
+      "empty": "No hay áreas registradas.",
+      "readings": "Lecturas de los últimos 7 días",
+      "excursions": "Excursiones del área",
+      "noExcursions": "Sin excursiones.",
+      "chartLabel": "Gráfico de temperatura con límites del área",
+      "inactive": "Inactiva",
+      "fields": {
+        "code": "Código",
+        "name": "Nombre",
+        "type": "Tipo",
+        "location": "Ubicación",
+        "tempMin": "Temperatura mínima (°C)",
+        "tempMax": "Temperatura máxima (°C)",
+        "humidityMin": "Humedad mínima (%HR)",
+        "humidityMax": "Humedad máxima (%HR)",
+        "sensor": "Sensor (equipo de metrología)",
+        "responsible": "Responsable",
+        "active": "Área activa",
+        "reason": "Motivo del cambio",
+        "limits": "Límites",
+        "lastReading": "Última lectura",
+        "openExcursions": "Excursiones abiertas",
+        "sensorStatus": "Estado del sensor"
+      }
+    },
+    "reading": {
+      "new": "Registrar lectura",
+      "import": "Importar datalogger (CSV)",
+      "csvHelp": "Columnas: fecha y hora (AAAA-MM-DD HH:mm o DD/MM/AAAA HH:mm, hora local), temperatura y, opcionalmente, humedad. Separador coma o punto y coma. Un archivo con filas inválidas se rechaza completo; las lecturas repetidas se ignoran.",
+      "saved": "Lecturas registradas. Las lecturas fuera de rango abren excursiones automáticamente.",
+      "latest": "Últimas lecturas",
+      "fields": {
+        "area": "Área",
+        "readAt": "Fecha y hora (local)",
+        "temperature": "Temperatura (°C)",
+        "humidity": "Humedad (%HR)",
+        "file": "Archivo CSV",
+        "source": "Origen",
+        "status": "Estado",
+        "sensorCalibration": "Sensor calibrado"
+      }
+    },
+    "excursion": {
+      "empty": "No hay excursiones.",
+      "assess": "Evaluar impacto",
+      "assessHelp": "La excursión se evalúa cuando terminó (hay una lectura de vuelta en rango). Si decide cuarentena o rechazo, indique los números de lote separados por comas.",
+      "ongoingNotice": "La excursión sigue en curso: la última lectura del área está fuera de rango.",
+      "openDeviation": "Abrir desviación",
+      "readings": "Lecturas fuera de rango",
+      "assessment": "Evaluación de Garantía de Calidad",
+      "fields": {
+        "code": "Código",
+        "area": "Área",
+        "startAt": "Inicio",
+        "endAt": "Fin",
+        "duration": "Duración",
+        "temperature": "Temperatura registrada",
+        "humidity": "Humedad registrada",
+        "readingsCount": "Lecturas",
+        "status": "Estado",
+        "productImpact": "Evaluación del impacto en el producto",
+        "affectedLots": "Lotes afectados",
+        "decision": "Decisión",
+        "deviation": "Desviación",
+        "assessedBy": "Evaluó",
+        "process": "Proceso de la desviación"
+      }
+    },
+    "product": {
+      "new": "Nuevo producto",
+      "edit": "Editar producto",
+      "empty": "No hay productos.",
+      "search": "Buscar por código, nombre o registro",
+      "lots": "Lotes",
+      "noLots": "Sin lotes registrados.",
+      "inactive": "Inactivo",
+      "fields": {
+        "code": "Código",
+        "name": "Nombre",
+        "presentation": "Presentación",
+        "storageCondition": "Condición de almacenamiento",
+        "requiresColdChain": "Requiere cadena de frío",
+        "sanitaryRegistration": "Registro sanitario (ARCSA)",
+        "registrationExpiry": "Vigencia del registro",
+        "active": "Producto activo",
+        "reason": "Motivo del cambio",
+        "lotNumber": "Lote",
+        "expiryDate": "Vencimiento",
+        "manufacturingDate": "Fabricación",
+        "lotStatus": "Estado del lote",
+        "product": "Producto"
+      }
+    },
+    "receipt": {
+      "new": "Nueva recepción",
+      "empty": "No hay recepciones.",
+      "decide": "Decisión de Garantía de Calidad",
+      "release": "Liberar",
+      "reject": "Rechazar",
+      "checks": "Inspección de recepción",
+      "coldChainHelp": "Obligatorio para productos de cadena de frío.",
+      "decideHelp": "Quien registró la recepción no puede decidirla. Liberar exige embalaje, documentación y cadena de frío conformes; rechazar exige un comentario.",
+      "fields": {
+        "code": "Código",
+        "source": "Origen",
+        "supplier": "Proveedor",
+        "product": "Producto",
+        "lotNumber": "Lote",
+        "expiryDate": "Vencimiento",
+        "manufacturingDate": "Fabricación",
+        "quantity": "Cantidad",
+        "unit": "Unidad",
+        "receivedAt": "Fecha de recepción",
+        "area": "Área de almacenamiento",
+        "arrivalTemperature": "Temperatura de llegada (°C)",
+        "coldChainOk": "Cadena de frío conforme (registro del transporte)",
+        "packagingOk": "Embalaje íntegro y rotulado correcto",
+        "documentationOk": "Documentación conforme (factura, CoA, guía)",
+        "observations": "Observaciones",
+        "status": "Estado",
+        "recordedBy": "Registró",
+        "decidedBy": "Decidió",
+        "comment": "Comentario"
+      }
+    },
+    "shipment": {
+      "new": "Nuevo despacho",
+      "empty": "No hay despachos.",
+      "addLine": "Añadir lote",
+      "removeLine": "Quitar",
+      "lines": "Lotes despachados",
+      "fefoHelp": "FEFO: si existe un lote liberado del mismo producto que vence antes, justifique por qué no se despacha.",
+      "deliver": "Confirmar entrega",
+      "noReleasedLots": "No hay lotes liberados y vigentes para despachar.",
+      "search": "Buscar por código o cliente",
+      "fields": {
+        "code": "Código",
+        "customer": "Cliente",
+        "destination": "Destino",
+        "carrier": "Transportista",
+        "shippedAt": "Fecha de despacho",
+        "lot": "Lote",
+        "quantity": "Cantidad",
+        "unit": "Unidad",
+        "fefoJustification": "Justificación de excepción FEFO",
+        "status": "Estado",
+        "deliveredAt": "Fecha de entrega",
+        "temperatureOk": "Temperatura conforme durante el transporte",
+        "notes": "Notas de la entrega",
+        "recordedBy": "Registró"
+      }
+    },
+    "return": {
+      "new": "Nueva devolución",
+      "empty": "No hay devoluciones.",
+      "decide": "Decisión de Garantía de Calidad",
+      "decideHelp": "Reintegrar exige producto íntegro, temperatura conforme y lote liberado y vigente. Quien registró la devolución no la decide.",
+      "fields": {
+        "code": "Código",
+        "customer": "Cliente",
+        "lot": "Lote",
+        "quantity": "Cantidad",
+        "unit": "Unidad",
+        "reason": "Motivo de la devolución",
+        "receivedAt": "Fecha de recepción",
+        "conditionOk": "Producto íntegro y sellado",
+        "temperatureOk": "Temperatura conforme durante la devolución",
+        "status": "Estado",
+        "decision": "Decisión",
+        "comment": "Justificación",
+        "recordedBy": "Registró",
+        "decidedBy": "Decidió"
+      }
+    },
+    "recall": {
+      "new": "Iniciar retiro o simulacro",
+      "empty": "No hay retiros.",
+      "help": "El alcance se calcula con los despachos del lote. Un retiro real bloquea el lote; un simulacro mide la capacidad de trazar y recuperar.",
+      "lines": "Clientes y recuperación",
+      "noLines": "El lote no tiene despachos registrados.",
+      "notifyAuthority": "Registrar notificación a ARCSA",
+      "close": "Cerrar retiro",
+      "closeHelp": "Todos los clientes deben estar notificados. Un retiro real de clase I o II exige la notificación a la autoridad.",
+      "save": "Guardar",
+      "fields": {
+        "code": "Código",
+        "type": "Tipo",
+        "lot": "Lote",
+        "reason": "Motivo",
+        "classification": "Clasificación",
+        "coordinator": "Coordinador",
+        "startedAt": "Inicio",
+        "scopeMinutes": "Tiempo para identificar el alcance",
+        "authorityNotifiedAt": "Notificación a la autoridad",
+        "status": "Estado",
+        "conclusion": "Conclusión",
+        "recovery": "Recuperado",
+        "customer": "Cliente",
+        "shipment": "Despacho",
+        "shipped": "Despachado",
+        "recovered": "Recuperado",
+        "notified": "Cliente notificado",
+        "closedAt": "Cierre"
+      }
     }
   }
 }

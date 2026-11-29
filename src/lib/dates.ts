@@ -48,3 +48,29 @@ export function addMonths(date: Date, months: number) {
 export function addDays(date: Date, days: number) {
   return new Date(date.getTime() + days * 86_400_000);
 }
+
+/** "AAAA-MM-DDTHH:mm" (hora local de la empresa) → instante UTC. */
+export function zonedDateTime(localIso: string, timeZone: string): Date {
+  const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?$/.exec(localIso.trim());
+  if (!m) throw new Error("invalid_datetime");
+  const [y, mo, d, h, mi] = m.slice(1, 6).map(Number) as [number, number, number, number, number];
+  const s = m[6] ? Number(m[6]) : 0;
+  const asUtc = new Date(Date.UTC(y, mo - 1, d, h, mi, s));
+  const offset = tzOffsetMinutes(timeZone, asUtc);
+  return new Date(asUtc.getTime() - offset * 60_000);
+}
+
+/** "AAAA-MM-DDTHH:mm" de un instante en la zona horaria indicada (para campos datetime-local). */
+export function localDateTimeInZone(timeZone: string, at = new Date()): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(at);
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "00";
+  return `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:${get("minute")}`;
+}

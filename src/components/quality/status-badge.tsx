@@ -17,6 +17,16 @@ const TONES: Record<string, Tone> = {
   APPROVED: "brand",
   IMPLEMENTED: "brand",
   REJECTED: "danger",
+  // Almacén y distribución
+  QUARANTINE: "warning",
+  RELEASED: "success",
+  RECALLED: "danger",
+  SHIPPED: "brand",
+  DELIVERED: "success",
+  INCIDENT: "danger",
+  RESTOCKED: "success",
+  DESTROYED: "neutral",
+  INVESTIGATION: "warning",
   // Comunes
   CLOSED: "success",
   CANCELLED: "neutral",

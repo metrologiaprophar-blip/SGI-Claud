@@ -32,6 +32,26 @@ function createClient() {
     name: "append-only",
     query: {
       electronicSignature: appendOnly("ElectronicSignature"),
+      // Lecturas ambientales: registro original. Solo se permite vincularlas a su excursión.
+      environmentalReading: {
+        delete: () => {
+          throw new Error("EnvironmentalReading es de solo inserción");
+        },
+        deleteMany: () => {
+          throw new Error("EnvironmentalReading es de solo inserción");
+        },
+        upsert: () => {
+          throw new Error("EnvironmentalReading es de solo inserción");
+        },
+        update: ({ args, query }) => {
+          if (Object.keys(args.data).some((k) => k !== "excursionId")) throw new Error("EnvironmentalReading: los valores medidos no se pueden modificar");
+          return query(args);
+        },
+        updateMany: ({ args, query }) => {
+          if (Object.keys(args.data).some((k) => k !== "excursionId")) throw new Error("EnvironmentalReading: los valores medidos no se pueden modificar");
+          return query(args);
+        },
+      },
       auditLog: {
         update: () => {
           throw new Error("AuditLog es de solo inserción");

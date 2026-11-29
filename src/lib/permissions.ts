@@ -5,6 +5,7 @@ export const PERMISSIONS = [
   "QA_APPROVE",
   "METROLOGY_MANAGE",
   "METROLOGY_APPROVE",
+  "WAREHOUSE_MANAGE",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 

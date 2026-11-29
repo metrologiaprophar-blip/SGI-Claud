@@ -5,7 +5,7 @@ import type { Role } from "@prisma/client";
  * - `key`: clave i18n bajo `nav.tools.<key>` (título) y `nav.toolDescriptions.<key>`.
  * - `phase`: fase del roadmap; las herramientas con phase > CURRENT_PHASE muestran "Próximamente".
  */
-export const CURRENT_PHASE = 4;
+export const CURRENT_PHASE = 5;
 
 export type NavTool = { key: string; slug: string; phase: number; standards: Standard[] };
 export type NavArea = {
@@ -146,7 +146,7 @@ export const NAV_AREAS: NavArea[] = [
     tools: [
       t("training", "capacitacion", 6, ALL),
       t("suppliers", "proveedores-clientes", 6, ALL),
-      t("products", "productos-registros", 8, ["GMP", "BPADT"]),
+      t("products", "productos-registros", 5, ["GMP", "BPADT"]),
     ],
   },
   {

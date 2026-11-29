@@ -6,7 +6,17 @@ import type { TenantDb } from "@/server/db/tenant-client";
 
 export type Tx = Parameters<Parameters<TenantDb["$transaction"]>[0]>[0];
 export type CodedModel =
-  "deviation" | "capa" | "changeControl" | "calibration" | "qualification" | "proficiencyTest";
+  | "deviation"
+  | "capa"
+  | "changeControl"
+  | "calibration"
+  | "qualification"
+  | "proficiencyTest"
+  | "excursion"
+  | "receipt"
+  | "shipment"
+  | "productReturn"
+  | "recall";
 
 type CodeDelegate = {
   findFirst(args: {

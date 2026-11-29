@@ -279,7 +279,8 @@
     "toolsAvailable": "{count, plural, =0 {Coming soon} one {# tool available} other {# tools available}}",
     "docInbox": "Document tasks",
     "qualityInbox": "Quality tasks",
-    "calibrationsOverdue": "Overdue calibrations"
+    "calibrationsOverdue": "Overdue calibrations",
+    "openExcursions": "Excursions to assess"
   },
   "admin": {
     "users": {
@@ -309,7 +310,8 @@
         "DOC_APPROVE": "Approve documents and declare them obsolete",
         "QA_APPROVE": "Quality Assurance: classify and close deviations, approve and verify CAPAs and changes",
         "METROLOGY_MANAGE": "Metrology: record equipment, calibrations, verifications, maintenance and proficiency tests",
-        "METROLOGY_APPROVE": "Metrology: approve calibrations and return or retire equipment"
+        "METROLOGY_APPROVE": "Metrology: approve calibrations and return or retire equipment",
+        "WAREHOUSE_MANAGE": "Warehouse: areas, readings, products, receipts, shipments and returns"
       }
     },
     "resets": {
@@ -421,7 +423,8 @@
       "rejected": "Signature: rejected",
       "read": "Signature: read",
       "obsoleted": "Signature: obsolete",
-      "failed": "Failed signature (password)"
+      "failed": "Failed signature (password)",
+      "verified": "Signature: verified"
     },
     "deviation": {
       "report": "Deviation reported",
@@ -493,6 +496,46 @@
     },
     "proficiency": {
       "record": "Proficiency test recorded"
+    },
+    "area": {
+      "create": "Storage area created",
+      "update": "Area updated"
+    },
+    "reading": {
+      "record": "Environmental readings recorded"
+    },
+    "excursion": {
+      "open": "Excursion opened",
+      "end": "Excursion ended",
+      "assess": "Excursion assessed",
+      "deviation_link": "Deviation linked to excursion"
+    },
+    "product": {
+      "create": "Product created",
+      "update": "Product updated"
+    },
+    "lot": {
+      "create": "Lot created",
+      "status": "Lot status changed"
+    },
+    "receipt": {
+      "create": "Receipt recorded",
+      "release": "Receipt released",
+      "reject": "Receipt rejected"
+    },
+    "shipment": {
+      "create": "Shipment recorded",
+      "deliver": "Delivery confirmed"
+    },
+    "return": {
+      "create": "Return recorded",
+      "decide": "Return decided"
+    },
+    "recall": {
+      "create": "Recall started",
+      "line": "Recall customer follow-up",
+      "authority": "Authority notified",
+      "close": "Recall closed"
     }
   },
   "auditGroups": {
@@ -511,7 +554,16 @@
     "verification": "Verifications",
     "maintenance": "Maintenance",
     "qualification": "Qualifications",
-    "proficiency": "Proficiency tests"
+    "proficiency": "Proficiency tests",
+    "area": "Storage areas",
+    "reading": "Environmental readings",
+    "excursion": "Excursions",
+    "product": "Products",
+    "lot": "Lots",
+    "receipt": "Receiving",
+    "shipment": "Shipments",
+    "return": "Returns",
+    "recall": "Recalls"
   },
   "errors": {
     "unexpected": "An unexpected error occurred. Please try again.",
@@ -578,7 +630,32 @@
     "impact_assessment_required": "Describe the impact assessment (at least 10 characters): the result is non-conforming.",
     "deviation_already_linked": "This calibration already has a linked deviation.",
     "sigma_invalid": "σ must be greater than zero.",
-    "z_score_required": "Enter x, X and σ, or the z-score from the report."
+    "z_score_required": "Enter x, X and σ, or the z-score from the report.",
+    "limits_invalid": "The minimum limit must be lower than the maximum.",
+    "invalid_area_code": "Invalid area code (uppercase letters, digits, dot or dash).",
+    "area_code_taken": "An area with that code already exists.",
+    "readings_required": "Enter at least a temperature or a humidity.",
+    "csv_invalid": "The file has invalid rows or no readings; nothing was imported.",
+    "csv_too_large": "The file has too many readings (maximum 20,000).",
+    "excursion_ongoing": "The excursion is still ongoing; wait for a reading back in range.",
+    "affected_lots_required": "List the affected lots.",
+    "invalid_product_code": "Invalid product code.",
+    "product_code_taken": "A product with that code already exists.",
+    "quantity_invalid": "Invalid quantity.",
+    "lot_expired": "The lot has expired.",
+    "cold_chain_data_required": "Cold-chain product: record the temperature and its compliance.",
+    "lot_expiry_mismatch": "The lot already exists with a different expiry date.",
+    "lot_blocked": "The lot is rejected or recalled.",
+    "receipt_conditions_not_met": "Cannot release: packaging, documentation or cold chain not compliant.",
+    "comment_required": "Enter a comment.",
+    "lines_required": "Add at least one lot.",
+    "duplicate_lot": "The same lot appears twice.",
+    "lot_not_released": "The lot is not released or has expired.",
+    "fefo_justification_required": "There is a lot expiring earlier (FEFO): justify the exception (at least 10 characters).",
+    "return_conditions_not_met": "Cannot restock: product or temperature not compliant.",
+    "recall_already_open": "There is already an actual recall in progress for this lot.",
+    "customer_not_notified": "Some customers have not been notified.",
+    "authority_not_notified": "Record the notification to the health authority first."
   },
   "fieldErrors": {
     "required": "Required.",
@@ -1303,6 +1380,306 @@
     },
     "referenceStandards": {
       "empty": "No reference standards recorded."
+    }
+  },
+  "warehouse": {
+    "areaType": {
+      "AMBIENT": "Ambient",
+      "CONTROLLED": "Controlled temperature",
+      "COLD": "Cold (2–8 °C)",
+      "FREEZER": "Freezer",
+      "QUARANTINE": "Quarantine",
+      "REJECTED": "Rejected",
+      "RETURNS": "Returns"
+    },
+    "readingSource": {
+      "MANUAL": "Manual",
+      "DATALOGGER": "Datalogger"
+    },
+    "excursionStatus": {
+      "OPEN": "Pending assessment",
+      "CLOSED": "Assessed"
+    },
+    "excursionDecision": {
+      "NO_IMPACT": "No product impact",
+      "RELEASE_JUSTIFIED": "Release justified (stability)",
+      "QUARANTINE": "Lots to quarantine",
+      "REJECT": "Reject lots"
+    },
+    "lotStatus": {
+      "QUARANTINE": "Quarantine",
+      "RELEASED": "Released",
+      "REJECTED": "Rejected",
+      "RECALLED": "Recalled"
+    },
+    "receiptSource": {
+      "SUPPLIER": "Supplier / import",
+      "PRODUCTION": "Own production",
+      "TRANSFER": "Transfer"
+    },
+    "receiptStatus": {
+      "QUARANTINE": "In quarantine",
+      "RELEASED": "Released",
+      "REJECTED": "Rejected"
+    },
+    "shipmentStatus": {
+      "SHIPPED": "In transit",
+      "DELIVERED": "Delivered",
+      "INCIDENT": "Delivered with incident"
+    },
+    "returnStatus": {
+      "QUARANTINE": "In quarantine",
+      "RESTOCKED": "Restocked",
+      "DESTROYED": "Destruction",
+      "INVESTIGATION": "Under investigation"
+    },
+    "recallType": {
+      "REAL": "Actual recall",
+      "MOCK": "Mock recall"
+    },
+    "recallClass": {
+      "CLASS_I": "Class I (serious risk)",
+      "CLASS_II": "Class II",
+      "CLASS_III": "Class III"
+    },
+    "recallStatus": {
+      "OPEN": "In progress",
+      "CLOSED": "Closed"
+    },
+    "common": {
+      "yes": "Yes",
+      "no": "No",
+      "na": "N/A",
+      "noLimits": "No limits",
+      "noSensor": "No sensor",
+      "sensorValid": "Calibration valid",
+      "sensorInvalid": "Calibration overdue",
+      "ongoing": "Ongoing",
+      "coldChain": "Cold chain",
+      "minutes": "{n} min",
+      "outOfRange": "Out of range",
+      "inRange": "In range"
+    },
+    "dashboard": {
+      "title": "Storage and distribution status",
+      "openExcursions": "Excursions to assess",
+      "receiptsQuarantine": "Receipts in quarantine",
+      "returnsPending": "Pending returns",
+      "openRecalls": "Recalls in progress",
+      "shipmentsInTransit": "Shipments in transit",
+      "sensorsInvalid": "Sensors with overdue calibration",
+      "areas": "Conditions by area",
+      "expiringLots": "Lots expiring within 90 days",
+      "expiringRegistrations": "Marketing authorisations expiring within 90 days",
+      "noReadings": "No readings"
+    },
+    "area": {
+      "new": "New area",
+      "edit": "Edit area",
+      "empty": "No areas registered.",
+      "readings": "Readings from the last 7 days",
+      "excursions": "Area excursions",
+      "noExcursions": "No excursions.",
+      "chartLabel": "Temperature chart with area limits",
+      "inactive": "Inactive",
+      "fields": {
+        "code": "Code",
+        "name": "Name",
+        "type": "Type",
+        "location": "Location",
+        "tempMin": "Minimum temperature (°C)",
+        "tempMax": "Maximum temperature (°C)",
+        "humidityMin": "Minimum humidity (%RH)",
+        "humidityMax": "Maximum humidity (%RH)",
+        "sensor": "Sensor (metrology equipment)",
+        "responsible": "Responsible",
+        "active": "Active area",
+        "reason": "Reason for change",
+        "limits": "Limits",
+        "lastReading": "Last reading",
+        "openExcursions": "Open excursions",
+        "sensorStatus": "Sensor status"
+      }
+    },
+    "reading": {
+      "new": "Record reading",
+      "import": "Import datalogger (CSV)",
+      "csvHelp": "Columns: date and time (YYYY-MM-DD HH:mm or DD/MM/YYYY HH:mm, local time), temperature and optionally humidity. Comma or semicolon separator. A file with invalid rows is rejected entirely; repeated readings are skipped.",
+      "saved": "Readings recorded. Out-of-range readings open excursions automatically.",
+      "latest": "Latest readings",
+      "fields": {
+        "area": "Area",
+        "readAt": "Date and time (local)",
+        "temperature": "Temperature (°C)",
+        "humidity": "Humidity (%RH)",
+        "file": "CSV file",
+        "source": "Source",
+        "status": "Status",
+        "sensorCalibration": "Sensor calibrated"
+      }
+    },
+    "excursion": {
+      "empty": "No excursions.",
+      "assess": "Assess impact",
+      "assessHelp": "The excursion can be assessed once it has ended (a reading back in range). For quarantine or rejection, list the lot numbers separated by commas.",
+      "ongoingNotice": "The excursion is still ongoing: the latest reading is out of range.",
+      "openDeviation": "Open deviation",
+      "readings": "Out-of-range readings",
+      "assessment": "Quality Assurance assessment",
+      "fields": {
+        "code": "Code",
+        "area": "Area",
+        "startAt": "Start",
+        "endAt": "End",
+        "duration": "Duration",
+        "temperature": "Recorded temperature",
+        "humidity": "Recorded humidity",
+        "readingsCount": "Readings",
+        "status": "Status",
+        "productImpact": "Product impact assessment",
+        "affectedLots": "Affected lots",
+        "decision": "Decision",
+        "deviation": "Deviation",
+        "assessedBy": "Assessed by",
+        "process": "Deviation process"
+      }
+    },
+    "product": {
+      "new": "New product",
+      "edit": "Edit product",
+      "empty": "No products.",
+      "search": "Search by code, name or authorisation",
+      "lots": "Lots",
+      "noLots": "No lots recorded.",
+      "inactive": "Inactive",
+      "fields": {
+        "code": "Code",
+        "name": "Name",
+        "presentation": "Presentation",
+        "storageCondition": "Storage condition",
+        "requiresColdChain": "Requires cold chain",
+        "sanitaryRegistration": "Marketing authorisation (ARCSA)",
+        "registrationExpiry": "Authorisation expiry",
+        "active": "Active product",
+        "reason": "Reason for change",
+        "lotNumber": "Lot",
+        "expiryDate": "Expiry",
+        "manufacturingDate": "Manufacturing",
+        "lotStatus": "Lot status",
+        "product": "Product"
+      }
+    },
+    "receipt": {
+      "new": "New receipt",
+      "empty": "No receipts.",
+      "decide": "Quality Assurance decision",
+      "release": "Release",
+      "reject": "Reject",
+      "checks": "Receiving inspection",
+      "coldChainHelp": "Required for cold-chain products.",
+      "decideHelp": "The person who recorded the receipt cannot decide it. Release requires compliant packaging, documentation and cold chain; rejection requires a comment.",
+      "fields": {
+        "code": "Code",
+        "source": "Source",
+        "supplier": "Supplier",
+        "product": "Product",
+        "lotNumber": "Lot",
+        "expiryDate": "Expiry",
+        "manufacturingDate": "Manufacturing",
+        "quantity": "Quantity",
+        "unit": "Unit",
+        "receivedAt": "Receipt date",
+        "area": "Storage area",
+        "arrivalTemperature": "Arrival temperature (°C)",
+        "coldChainOk": "Cold chain compliant (transport record)",
+        "packagingOk": "Packaging intact and correctly labelled",
+        "documentationOk": "Documentation compliant (invoice, CoA, waybill)",
+        "observations": "Observations",
+        "status": "Status",
+        "recordedBy": "Recorded by",
+        "decidedBy": "Decided by",
+        "comment": "Comment"
+      }
+    },
+    "shipment": {
+      "new": "New shipment",
+      "empty": "No shipments.",
+      "addLine": "Add lot",
+      "removeLine": "Remove",
+      "lines": "Shipped lots",
+      "fefoHelp": "FEFO: if a released lot of the same product expires earlier, justify why it is not shipped.",
+      "deliver": "Confirm delivery",
+      "noReleasedLots": "No released, unexpired lots to ship.",
+      "search": "Search by code or customer",
+      "fields": {
+        "code": "Code",
+        "customer": "Customer",
+        "destination": "Destination",
+        "carrier": "Carrier",
+        "shippedAt": "Shipping date",
+        "lot": "Lot",
+        "quantity": "Quantity",
+        "unit": "Unit",
+        "fefoJustification": "FEFO exception justification",
+        "status": "Status",
+        "deliveredAt": "Delivery date",
+        "temperatureOk": "Temperature compliant during transport",
+        "notes": "Delivery notes",
+        "recordedBy": "Recorded by"
+      }
+    },
+    "return": {
+      "new": "New return",
+      "empty": "No returns.",
+      "decide": "Quality Assurance decision",
+      "decideHelp": "Restocking requires intact product, compliant temperature and a released, unexpired lot. The person who recorded the return cannot decide it.",
+      "fields": {
+        "code": "Code",
+        "customer": "Customer",
+        "lot": "Lot",
+        "quantity": "Quantity",
+        "unit": "Unit",
+        "reason": "Return reason",
+        "receivedAt": "Receipt date",
+        "conditionOk": "Product intact and sealed",
+        "temperatureOk": "Temperature compliant during the return",
+        "status": "Status",
+        "decision": "Decision",
+        "comment": "Justification",
+        "recordedBy": "Recorded by",
+        "decidedBy": "Decided by"
+      }
+    },
+    "recall": {
+      "new": "Start recall or mock recall",
+      "empty": "No recalls.",
+      "help": "The scope is calculated from the lot's shipments. An actual recall blocks the lot; a mock recall measures the ability to trace and recover.",
+      "lines": "Customers and recovery",
+      "noLines": "The lot has no recorded shipments.",
+      "notifyAuthority": "Record notification to ARCSA",
+      "close": "Close recall",
+      "closeHelp": "All customers must be notified. An actual class I or II recall requires notification to the authority.",
+      "save": "Save",
+      "fields": {
+        "code": "Code",
+        "type": "Type",
+        "lot": "Lot",
+        "reason": "Reason",
+        "classification": "Classification",
+        "coordinator": "Coordinator",
+        "startedAt": "Start",
+        "scopeMinutes": "Time to identify the scope",
+        "authorityNotifiedAt": "Authority notification",
+        "status": "Status",
+        "conclusion": "Conclusion",
+        "recovery": "Recovered",
+        "customer": "Customer",
+        "shipment": "Shipment",
+        "shipped": "Shipped",
+        "recovered": "Recovered",
+        "notified": "Customer notified",
+        "closedAt": "Closed"
+      }
     }
   }
 }

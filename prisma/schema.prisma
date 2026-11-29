@@ -211,6 +211,81 @@ enum QualificationResult {
   FAIL
 }
 
+enum StorageAreaType {
+  AMBIENT
+  CONTROLLED
+  COLD
+  FREEZER
+  QUARANTINE
+  REJECTED
+  RETURNS
+}
+
+enum ReadingSource {
+  MANUAL
+  DATALOGGER
+}
+
+enum ExcursionStatus {
+  OPEN
+  CLOSED
+}
+
+enum ExcursionDecision {
+  NO_IMPACT
+  RELEASE_JUSTIFIED
+  QUARANTINE
+  REJECT
+}
+
+enum LotStatus {
+  QUARANTINE
+  RELEASED
+  REJECTED
+  RECALLED
+}
+
+enum ReceiptSource {
+  SUPPLIER
+  PRODUCTION
+  TRANSFER
+}
+
+enum ReceiptStatus {
+  QUARANTINE
+  RELEASED
+  REJECTED
+}
+
+enum ShipmentStatus {
+  SHIPPED
+  DELIVERED
+  INCIDENT
+}
+
+enum ReturnStatus {
+  QUARANTINE
+  RESTOCKED
+  DESTROYED
+  INVESTIGATION
+}
+
+enum RecallType {
+  REAL
+  MOCK
+}
+
+enum RecallClass {
+  CLASS_I
+  CLASS_II
+  CLASS_III
+}
+
+enum RecallStatus {
+  OPEN
+  CLOSED
+}
+
 enum ProficiencyOutcome {
   SATISFACTORY
   QUESTIONABLE
@@ -762,4 +837,254 @@ model ProficiencyTest {
 
   @@unique([organizationId, code])
   @@index([organizationId, reportDate])
+}
+
+/// Área de almacenamiento con sus límites de temperatura y humedad y su sensor (equipo de metrología).
+model StorageArea {
+  id                String          @id @default(cuid())
+  organizationId    String
+  code              String
+  name              String
+  type              StorageAreaType
+  location          String?
+  tempMin           Float?
+  tempMax           Float?
+  humidityMin       Float?
+  humidityMax       Float?
+  sensorEquipmentId String?
+  responsibleId     String
+  active            Boolean         @default(true)
+  createdAt         DateTime        @default(now())
+
+  readings   EnvironmentalReading[]
+  excursions Excursion[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId])
+}
+
+/// Lectura de temperatura/humedad (manual o importada de un datalogger). Solo inserción.
+model EnvironmentalReading {
+  id                     String        @id @default(cuid())
+  organizationId         String
+  areaId                 String
+  readAt                 DateTime
+  temperature            Float?
+  humidity               Float?
+  source                 ReadingSource
+  outOfRange             Boolean
+  sensorCalibrationValid Boolean?
+  excursionId            String?
+  recordedById           String
+  createdAt              DateTime      @default(now())
+
+  area StorageArea @relation(fields: [areaId], references: [id])
+
+  @@index([organizationId, areaId, readAt])
+}
+
+/// Excursión de temperatura/humedad: se abre sola con lecturas fuera de rango y la evalúa QA.
+model Excursion {
+  id             String             @id @default(cuid())
+  organizationId String
+  code           String
+  areaId         String
+  startAt        DateTime
+  endAt          DateTime?
+  minTemperature Float?
+  maxTemperature Float?
+  minHumidity    Float?
+  maxHumidity    Float?
+  readingsCount  Int                @default(0)
+  status         ExcursionStatus    @default(OPEN)
+  productImpact  String?
+  affectedLots   String?
+  decision       ExcursionDecision?
+  assessedById   String?
+  assessedAt     DateTime?
+  deviationId    String?
+  createdAt      DateTime           @default(now())
+
+  area StorageArea @relation(fields: [areaId], references: [id])
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+}
+
+/// Producto con su registro sanitario (ARCSA) y condición de almacenamiento.
+model Product {
+  id                   String    @id @default(cuid())
+  organizationId       String
+  code                 String
+  name                 String
+  presentation         String?
+  storageCondition     String?
+  requiresColdChain    Boolean   @default(false)
+  sanitaryRegistration String?
+  registrationExpiry   DateTime?
+  active               Boolean   @default(true)
+  createdAt            DateTime  @default(now())
+
+  lots Lot[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId])
+}
+
+/// Lote de producto con su estado de calidad (cuarentena, liberado, rechazado, retirado).
+model Lot {
+  id                String    @id @default(cuid())
+  organizationId    String
+  productId         String
+  lotNumber         String
+  expiryDate        DateTime
+  manufacturingDate DateTime?
+  status            LotStatus @default(QUARANTINE)
+  createdAt         DateTime  @default(now())
+
+  product       Product         @relation(fields: [productId], references: [id])
+  receipts      Receipt[]
+  shipmentLines ShipmentLine[]
+  returns       ProductReturn[]
+  recalls       Recall[]
+
+  @@unique([organizationId, productId, lotNumber])
+  @@index([organizationId, status])
+}
+
+/// Recepción de producto: entra en cuarentena hasta la decisión de Garantía de Calidad.
+model Receipt {
+  id                 String        @id @default(cuid())
+  organizationId     String
+  code               String
+  source             ReceiptSource
+  supplier           String?
+  lotId              String
+  quantity           Float
+  unit               String
+  receivedAt         DateTime
+  areaId             String?
+  arrivalTemperature Float?
+  coldChainOk        Boolean?
+  packagingOk        Boolean
+  documentationOk    Boolean
+  observations       String?
+  status             ReceiptStatus @default(QUARANTINE)
+  decidedById        String?
+  decidedAt          DateTime?
+  decisionComment    String?
+  recordedById       String
+  createdAt          DateTime      @default(now())
+
+  lot Lot @relation(fields: [lotId], references: [id])
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+}
+
+/// Despacho a un cliente con las líneas por lote (base de la trazabilidad de retiros).
+model Shipment {
+  id                    String         @id @default(cuid())
+  organizationId        String
+  code                  String
+  customer              String
+  destination           String
+  carrier               String
+  requiresColdChain     Boolean        @default(false)
+  shippedAt             DateTime
+  fefoJustification     String?
+  status                ShipmentStatus @default(SHIPPED)
+  deliveredAt           DateTime?
+  deliveryTemperatureOk Boolean?
+  deliveryNotes         String?
+  recordedById          String
+  createdAt             DateTime       @default(now())
+
+  lines ShipmentLine[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, shippedAt])
+}
+
+model ShipmentLine {
+  id             String @id @default(cuid())
+  organizationId String
+  shipmentId     String
+  lotId          String
+  quantity       Float
+  unit           String
+
+  shipment    Shipment     @relation(fields: [shipmentId], references: [id])
+  lot         Lot          @relation(fields: [lotId], references: [id])
+  recallLines RecallLine[]
+
+  @@index([organizationId, lotId])
+}
+
+/// Devolución de un cliente: cuarentena y decisión de QA (reintegrar, destruir, investigar).
+model ProductReturn {
+  id              String       @id @default(cuid())
+  organizationId  String
+  code            String
+  customer        String
+  lotId           String
+  quantity        Float
+  unit            String
+  reason          String
+  receivedAt      DateTime
+  conditionOk     Boolean
+  temperatureOk   Boolean?
+  status          ReturnStatus @default(QUARANTINE)
+  decisionComment String?
+  decidedById     String?
+  decidedAt       DateTime?
+  recordedById    String
+  createdAt       DateTime     @default(now())
+
+  lot Lot @relation(fields: [lotId], references: [id])
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+}
+
+/// Retiro de mercado (real o simulacro) con su alcance por despacho y la recuperación por cliente.
+model Recall {
+  id                  String       @id @default(cuid())
+  organizationId      String
+  code                String
+  type                RecallType
+  lotId               String
+  reason              String
+  classification      RecallClass
+  startedAt           DateTime
+  coordinatorId       String
+  authorityNotifiedAt DateTime?
+  status              RecallStatus @default(OPEN)
+  scopeIdentifiedAt   DateTime?
+  closedAt            DateTime?
+  conclusion          String?
+  createdAt           DateTime     @default(now())
+
+  lot   Lot          @relation(fields: [lotId], references: [id])
+  lines RecallLine[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+}
+
+model RecallLine {
+  id                String    @id @default(cuid())
+  organizationId    String
+  recallId          String
+  shipmentLineId    String
+  customer          String
+  quantityShipped   Float
+  quantityRecovered Float     @default(0)
+  notifiedAt        DateTime?
+  updatedAt         DateTime  @updatedAt
+
+  recall       Recall       @relation(fields: [recallId], references: [id])
+  shipmentLine ShipmentLine @relation(fields: [shipmentLineId], references: [id])
+
+  @@index([organizationId, recallId])
 }
