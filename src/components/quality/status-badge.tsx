@@ -27,6 +27,18 @@ const TONES: Record<string, Tone> = {
   RESTOCKED: "success",
   DESTROYED: "neutral",
   INVESTIGATION: "warning",
+  // Auditorías, quejas, proveedores y capacitación
+  PLANNED: "neutral",
+  RECEIVED: "warning",
+  PENDING: "warning",
+  CONDITIONAL: "warning",
+  SUSPENDED: "danger",
+  DISQUALIFIED: "danger",
+  COMPLETED: "success",
+  CURRENT: "success",
+  EXPIRING: "warning",
+  EXPIRED: "danger",
+  OVERDUE: "danger",
   // Comunes
   CLOSED: "success",
   CANCELLED: "neutral",

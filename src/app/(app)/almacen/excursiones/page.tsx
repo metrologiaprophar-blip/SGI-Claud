@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { StatusBadge } from "@/components/quality/status-badge";
 import { PageHeader } from "@/components/ui/card";
-import { CodeLink } from "@/components/warehouse/code-link";
-import { SimpleTable } from "@/components/warehouse/simple-table";
+import { CodeLink } from "@/components/ui/code-link";
+import { SimpleTable } from "@/components/ui/simple-table";
 import { listExcursions } from "@/features/warehouse/excursions";
 import { getServiceContext } from "@/server/action";
 

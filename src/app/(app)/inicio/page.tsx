@@ -1,3 +1,4 @@
+import { countComplaintInbox } from "@/features/complaints/service";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
@@ -30,23 +31,32 @@ export default async function HomePage({
   const admin = isAdmin(session.user.role);
 
   const ctx = await getServiceContext();
-  const [activeUsers, pending, me, docInbox, qualityInbox, calibrationsOverdue, openExcursions] =
-    await Promise.all([
-      db.user.count({ where: { status: "ACTIVE" } }),
-      admin ? countPendingResetRequests(db, session.user.id) : Promise.resolve(0),
-      db.auditLog.findMany({
-        where: { actorId: session.user.id, action: "auth.login.success" },
-        orderBy: { createdAt: "desc" },
-        take: 2,
-        select: { createdAt: true },
-      }),
-      countInbox(db, session.user.id),
-      countQualityInbox(ctx),
-      db.equipment.count({
-        where: { status: { not: "RETIRED" }, nextCalibrationDue: { lt: new Date() } },
-      }),
-      db.excursion.count({ where: { status: "OPEN" } }),
-    ]);
+  const [
+    activeUsers,
+    pending,
+    me,
+    docInbox,
+    qualityInbox,
+    calibrationsOverdue,
+    openExcursions,
+    complaintsInbox,
+  ] = await Promise.all([
+    db.user.count({ where: { status: "ACTIVE" } }),
+    admin ? countPendingResetRequests(db, session.user.id) : Promise.resolve(0),
+    db.auditLog.findMany({
+      where: { actorId: session.user.id, action: "auth.login.success" },
+      orderBy: { createdAt: "desc" },
+      take: 2,
+      select: { createdAt: true },
+    }),
+    countInbox(db, session.user.id),
+    countQualityInbox(ctx),
+    db.equipment.count({
+      where: { status: { not: "RETIRED" }, nextCalibrationDue: { lt: new Date() } },
+    }),
+    db.excursion.count({ where: { status: "OPEN" } }),
+    countComplaintInbox(ctx),
+  ]);
   const previousLogin = me[1]?.createdAt;
 
   const stats: { label: string; value: string; icon: IconKey; href?: string }[] = [
@@ -67,6 +77,12 @@ export default async function HomePage({
       value: String(calibrationsOverdue),
       icon: "gauge",
       href: "/metrologia",
+    },
+    {
+      label: t("home.complaintsInbox"),
+      value: String(complaintsInbox),
+      icon: "quality",
+      href: "/calidad/quejas",
     },
     {
       label: t("home.openExcursions"),

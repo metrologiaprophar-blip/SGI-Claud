@@ -164,19 +164,141 @@ async function seedEquipment(organizationId: string, ownerId: string) {
 /** Áreas de almacenamiento y productos de ejemplo (solo si la empresa aún no tiene áreas). */
 async function seedWarehouse(organizationId: string, responsibleId: string) {
   if ((await prisma.storageArea.count({ where: { organizationId } })) > 0) return;
-  const sensor = await prisma.equipment.findUnique({ where: { organizationId_code: { organizationId, code: "TER-012" } } });
+  const sensor = await prisma.equipment.findUnique({
+    where: { organizationId_code: { organizationId, code: "TER-012" } },
+  });
   const areas = [
-    { code: "ALM-01", name: "Bodega de producto terminado", type: "CONTROLLED" as const, location: "Planta – Bodega 1", tempMin: 15, tempMax: 25, humidityMax: 65 },
-    { code: "CF-02", name: "Cámara fría 2", type: "COLD" as const, location: "Almacén – Cámara fría 2", tempMin: 2, tempMax: 8, sensorEquipmentId: sensor?.id ?? null },
-    { code: "CUA-01", name: "Cuarentena", type: "QUARANTINE" as const, location: "Planta – Bodega 1", tempMin: 15, tempMax: 25, humidityMax: 65 },
-    { code: "DEV-01", name: "Devoluciones", type: "RETURNS" as const, location: "Planta – Bodega 1", tempMin: 15, tempMax: 25 },
+    {
+      code: "ALM-01",
+      name: "Bodega de producto terminado",
+      type: "CONTROLLED" as const,
+      location: "Planta – Bodega 1",
+      tempMin: 15,
+      tempMax: 25,
+      humidityMax: 65,
+    },
+    {
+      code: "CF-02",
+      name: "Cámara fría 2",
+      type: "COLD" as const,
+      location: "Almacén – Cámara fría 2",
+      tempMin: 2,
+      tempMax: 8,
+      sensorEquipmentId: sensor?.id ?? null,
+    },
+    {
+      code: "CUA-01",
+      name: "Cuarentena",
+      type: "QUARANTINE" as const,
+      location: "Planta – Bodega 1",
+      tempMin: 15,
+      tempMax: 25,
+      humidityMax: 65,
+    },
+    {
+      code: "DEV-01",
+      name: "Devoluciones",
+      type: "RETURNS" as const,
+      location: "Planta – Bodega 1",
+      tempMin: 15,
+      tempMax: 25,
+    },
   ];
-  for (const a of areas) await prisma.storageArea.create({ data: { organizationId, responsibleId, ...a } });
+  for (const a of areas)
+    await prisma.storageArea.create({ data: { organizationId, responsibleId, ...a } });
   const products = [
-    { code: "PT-0001", name: "Paracetamol 500 mg tabletas", presentation: "Caja × 20 tabletas", storageCondition: "No mayor a 30 °C", sanitaryRegistration: "RS-EJEMPLO-0001", registrationExpiry: new Date(Date.now() + 600 * 86_400_000) },
-    { code: "PT-0002", name: "Suspensión oftálmica", presentation: "Frasco gotero × 5 mL", storageCondition: "2–8 °C (cadena de frío)", requiresColdChain: true, sanitaryRegistration: "RS-EJEMPLO-0002", registrationExpiry: new Date(Date.now() + 70 * 86_400_000) },
+    {
+      code: "PT-0001",
+      name: "Paracetamol 500 mg tabletas",
+      presentation: "Caja × 20 tabletas",
+      storageCondition: "No mayor a 30 °C",
+      sanitaryRegistration: "RS-EJEMPLO-0001",
+      registrationExpiry: new Date(Date.now() + 600 * 86_400_000),
+    },
+    {
+      code: "PT-0002",
+      name: "Suspensión oftálmica",
+      presentation: "Frasco gotero × 5 mL",
+      storageCondition: "2–8 °C (cadena de frío)",
+      requiresColdChain: true,
+      sanitaryRegistration: "RS-EJEMPLO-0002",
+      registrationExpiry: new Date(Date.now() + 70 * 86_400_000),
+    },
   ];
   for (const p of products) await prisma.product.create({ data: { organizationId, ...p } });
+}
+
+/** Proveedores, transportista, cliente y cursos de capacitación de ejemplo (F6). */
+async function seedPartnersAndTraining(organizationId: string, createdById: string) {
+  if ((await prisma.partner.count({ where: { organizationId } })) === 0) {
+    const partners = [
+      {
+        code: "PRV-001",
+        name: "Proveedor de principios activos (ejemplo)",
+        type: "SUPPLIER" as const,
+        category: "Principio activo",
+        country: "India",
+        critical: true,
+      },
+      {
+        code: "PRV-002",
+        name: "Proveedor de material de empaque (ejemplo)",
+        type: "SUPPLIER" as const,
+        category: "Material de empaque primario",
+        country: "Ecuador",
+        critical: true,
+      },
+      {
+        code: "TRP-001",
+        name: "Transportista con cadena de frío (ejemplo)",
+        type: "CARRIER" as const,
+        category: "Transporte refrigerado",
+        country: "Ecuador",
+        critical: true,
+      },
+      {
+        code: "CLI-001",
+        name: "Distribuidora farmacéutica (ejemplo)",
+        type: "CUSTOMER" as const,
+        category: "Distribuidora",
+        country: "Ecuador",
+        critical: false,
+      },
+    ];
+    for (const p of partners)
+      await prisma.partner.create({ data: { organizationId, createdById, ...p } });
+  }
+  if ((await prisma.trainingCourse.count({ where: { organizationId } })) === 0) {
+    const courses = [
+      {
+        code: "IND-001",
+        title: "Inducción al Sistema de Gestión Integrado",
+        type: "INDUCTION" as const,
+      },
+      {
+        code: "BPM-001",
+        title: "Buenas Prácticas de Manufactura (BPM/GMP)",
+        type: "GMP" as const,
+        validityMonths: 12,
+        passScore: 80,
+      },
+      {
+        code: "BPADT-001",
+        title: "Buenas Prácticas de Almacenamiento, Distribución y Transporte",
+        type: "BPADT" as const,
+        validityMonths: 12,
+        passScore: 80,
+      },
+      {
+        code: "INT-001",
+        title: "Integridad de datos (ALCOA+)",
+        type: "GMP" as const,
+        validityMonths: 24,
+        passScore: 80,
+      },
+    ];
+    for (const c of courses) await prisma.trainingCourse.create({ data: { organizationId, ...c } });
+  }
 }
 
 async function upsertUser(
@@ -273,7 +395,12 @@ async function main() {
       "PROPHAR",
       await upsertUser(
         prophar.id,
-        { username: "bodega", fullName: "Jefe de Bodega", role: "USUARIO", jobTitle: "Almacenamiento y Distribución" },
+        {
+          username: "bodega",
+          fullName: "Jefe de Bodega",
+          role: "USUARIO",
+          jobTitle: "Almacenamiento y Distribución",
+        },
         adminPassword,
       ),
     ],
@@ -297,12 +424,16 @@ async function main() {
     "DOC_APPROVE",
     "QA_APPROVE",
     "METROLOGY_APPROVE",
+    "AUDIT_MANAGE",
+    "SUPPLIER_MANAGE",
+    "TRAINING_MANAGE",
   ]);
   await grant(byName("PROPHAR", "metrologia")!, ["DOC_MANAGE", "METROLOGY_MANAGE"]);
-  await grant(byName("PROPHAR", "calidad")!, ["QA_APPROVE", "METROLOGY_APPROVE"]);
+  await grant(byName("PROPHAR", "calidad")!, ["QA_APPROVE", "METROLOGY_APPROVE", "AUDIT_MANAGE"]);
   await seedEquipment(prophar.id, byName("PROPHAR", "metrologia")!);
   await grant(byName("PROPHAR", "bodega")!, ["WAREHOUSE_MANAGE"]);
   await seedWarehouse(prophar.id, byName("PROPHAR", "bodega")!);
+  await seedPartnersAndTraining(prophar.id, byName("PROPHAR", "admin")!);
   await grant(byName("OTRA", "admin")!, ["DOC_MANAGE", "DOC_APPROVE", "QA_APPROVE"]);
 
   console.log("\nSeed completado:");

@@ -80,7 +80,9 @@ test("recepción en cuarentena, liberación por QA y despacho con FEFO", async (
     await page.getByRole("button", { name: "Nueva recepción" }).click();
     const form = page.getByTestId("form-create-receipt");
     await form.getByLabel("Proveedor", { exact: true }).fill("Laboratorio proveedor");
-    await form.getByLabel("Producto").selectOption({ label: "PT-0001 · Paracetamol 500 mg tabletas" });
+    await form
+      .getByLabel("Producto")
+      .selectOption({ label: "PT-0001 · Paracetamol 500 mg tabletas" });
     await form.getByLabel("Lote").fill(lot);
     await form.getByLabel("Vencimiento").fill(expiry);
     await form.getByLabel("Cantidad").fill("100");

@@ -8,6 +8,11 @@ Plataforma web para el Sistema de Gestión Integrado de PROPHAR: BPM/GMP farmac�
 
 ## Estado
 
+**Fase 6 (Auditorías, proveedores, quejas y capacitación) completada:** plan anual de auditorías con
+autoinspecciones GMP/BPADT (listas de verificación y puntuación), auditorías a proveedores e inspecciones de la
+autoridad con hallazgos y CAPA; evaluación ponderada de proveedores, transportistas y clientes; quejas de producto
+con farmacovigilancia; cursos, matriz y sesiones de capacitación. Detalle en `PRD.md §17`.
+
 **Fase 5 (Almacén y distribución BPADT) completada:** áreas y sensores, lecturas de temperatura y humedad
 (manuales o CSV de datalogger) con excursiones automáticas evaluadas por QA, productos y registros sanitarios,
 recepción en cuarentena con liberación firmada, despacho con FEFO y cadena de frío, devoluciones y retiros de

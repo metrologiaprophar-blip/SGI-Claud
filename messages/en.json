@@ -280,7 +280,8 @@
     "docInbox": "Document tasks",
     "qualityInbox": "Quality tasks",
     "calibrationsOverdue": "Overdue calibrations",
-    "openExcursions": "Excursions to assess"
+    "openExcursions": "Excursions to assess",
+    "complaintsInbox": "Complaints to handle"
   },
   "admin": {
     "users": {
@@ -311,7 +312,10 @@
         "QA_APPROVE": "Quality Assurance: classify and close deviations, approve and verify CAPAs and changes",
         "METROLOGY_MANAGE": "Metrology: record equipment, calibrations, verifications, maintenance and proficiency tests",
         "METROLOGY_APPROVE": "Metrology: approve calibrations and return or retire equipment",
-        "WAREHOUSE_MANAGE": "Warehouse: areas, readings, products, receipts, shipments and returns"
+        "WAREHOUSE_MANAGE": "Warehouse: areas, readings, products, receipts, shipments and returns",
+        "AUDIT_MANAGE": "Audits: plan and conduct audits and inspections",
+        "SUPPLIER_MANAGE": "Suppliers and customers: register and update",
+        "TRAINING_MANAGE": "Training: courses, matrix and sessions"
       }
     },
     "resets": {
@@ -536,6 +540,41 @@
       "line": "Recall customer follow-up",
       "authority": "Authority notified",
       "close": "Recall closed"
+    },
+    "audit": {
+      "create": "Audit created",
+      "start": "Audit started",
+      "checklist_add": "Checklist item added",
+      "checklist_result": "Checklist item result",
+      "finding": "Finding recorded",
+      "report": "Audit report",
+      "close": "Audit closed",
+      "cancel": "Audit cancelled"
+    },
+    "partner": {
+      "create": "Supplier or customer created",
+      "update": "Supplier or customer updated",
+      "evaluate": "Supplier evaluated",
+      "suspend": "Supplier suspended"
+    },
+    "complaint": {
+      "create": "Complaint recorded",
+      "triage": "Complaint triaged",
+      "cancel": "Complaint cancelled",
+      "investigation": "Complaint investigation",
+      "submit": "Complaint submitted to QA",
+      "authority": "Complaint reported to the authority",
+      "close": "Complaint closed",
+      "return": "Complaint returned to investigation"
+    },
+    "training": {
+      "course_create": "Course created",
+      "course_update": "Course updated",
+      "assign": "Course assigned",
+      "unassign": "Course unassigned",
+      "schedule": "Session scheduled",
+      "complete": "Session completed",
+      "cancel": "Session cancelled"
     }
   },
   "auditGroups": {
@@ -563,7 +602,11 @@
     "receipt": "Receiving",
     "shipment": "Shipments",
     "return": "Returns",
-    "recall": "Recalls"
+    "recall": "Recalls",
+    "audit": "Audits",
+    "partner": "Suppliers and customers",
+    "complaint": "Complaints",
+    "training": "Training"
   },
   "errors": {
     "unexpected": "An unexpected error occurred. Please try again.",
@@ -655,7 +698,19 @@
     "return_conditions_not_met": "Cannot restock: product or temperature not compliant.",
     "recall_already_open": "There is already an actual recall in progress for this lot.",
     "customer_not_notified": "Some customers have not been notified.",
-    "authority_not_notified": "Record the notification to the health authority first."
+    "authority_not_notified": "Record the notification to the health authority first.",
+    "standards_required": "Select at least one standard.",
+    "partner_required": "Select the audited supplier.",
+    "authority_required": "Enter the inspecting authority.",
+    "checklist_incomplete": "Some checklist items are not assessed.",
+    "partner_duplicate": "A record of the same type with that tax ID already exists.",
+    "invalid_email": "Invalid email.",
+    "evaluation_invalid": "Check the weights and scores (0–100).",
+    "invalid_course_code": "Invalid course code.",
+    "course_code_taken": "A course with that code already exists.",
+    "users_required": "Select at least one person.",
+    "trainer_required": "Enter the trainer (internal or external).",
+    "score_required": "Enter the score of those who attended."
   },
   "fieldErrors": {
     "required": "Required.",
@@ -1680,6 +1735,330 @@
         "notified": "Customer notified",
         "closedAt": "Closed"
       }
+    }
+  },
+  "audits": {
+    "type": {
+      "INTERNAL": "Self-inspection / internal audit",
+      "SUPPLIER": "Supplier audit",
+      "AUTHORITY": "Regulatory inspection",
+      "CERTIFICATION": "Certification audit"
+    },
+    "status": {
+      "PLANNED": "Planned",
+      "IN_PROGRESS": "In progress",
+      "REPORTED": "Report issued",
+      "CLOSED": "Closed",
+      "CANCELLED": "Cancelled"
+    },
+    "checklistResult": {
+      "COMPLIANT": "Compliant",
+      "NON_COMPLIANT": "Non-compliant",
+      "NOT_APPLICABLE": "Not applicable"
+    },
+    "findingType": {
+      "CRITICAL": "Critical non-conformity",
+      "MAJOR": "Major non-conformity",
+      "MINOR": "Minor non-conformity",
+      "OBSERVATION": "Observation",
+      "OPPORTUNITY": "Improvement opportunity"
+    },
+    "template": {
+      "none": "No template",
+      "GMP": "GMP self-inspection",
+      "BPADT": "GDP self-inspection",
+      "ISO9001": "ISO 9001 internal audit"
+    },
+    "new": "New audit",
+    "empty": "No audits this year.",
+    "year": "Year",
+    "overdue": "Overdue",
+    "start": "Start audit",
+    "cancel": "Cancel audit",
+    "checklist": "Checklist",
+    "noChecklist": "No checklist items.",
+    "addItem": "Add item",
+    "saveResult": "Save",
+    "findings": "Findings",
+    "noFindings": "No findings recorded.",
+    "addFinding": "Record finding",
+    "evidenceHelp": "Required for non-conformities.",
+    "createCapa": "Create CAPA",
+    "capaMissing": "No CAPA",
+    "partnerHelp": "Supplier audits only.",
+    "authorityHelp": "Regulatory inspections only (e.g. ARCSA).",
+    "report": "Issue report",
+    "reportHelp": "All checklist items must be assessed. The score is compliant items over assessed items (excluding \"not applicable\").",
+    "close": "Close audit",
+    "closeHelp": "Each non-conformity must have a CAPA. The person closing cannot be the lead auditor.",
+    "dashboard": {
+      "title": "{year} audit plan",
+      "total": "Planned audits",
+      "closed": "Closed",
+      "inProgress": "In progress or reported",
+      "overdue": "Overdue",
+      "findingsWithoutCapa": "Non-conformities without CAPA"
+    },
+    "fields": {
+      "code": "Code",
+      "type": "Type",
+      "title": "Title",
+      "scope": "Scope",
+      "standards": "Standards",
+      "process": "Audited process",
+      "partner": "Supplier",
+      "authority": "Authority",
+      "plannedDate": "Planned date",
+      "leadAuditor": "Lead auditor",
+      "auditTeam": "Audit team / external auditors",
+      "template": "Checklist template",
+      "status": "Status",
+      "performedAt": "Audit date",
+      "conclusion": "Conclusion",
+      "score": "Score",
+      "section": "Section",
+      "requirement": "Requirement",
+      "reference": "Standard reference",
+      "result": "Result",
+      "notes": "Evidence / notes",
+      "findingType": "Classification",
+      "description": "Description",
+      "evidence": "Evidence",
+      "reason": "Reason",
+      "comment": "Comment",
+      "closedBy": "Closed by",
+      "findingsCount": "Findings"
+    }
+  },
+  "partners": {
+    "type": {
+      "SUPPLIER": "Supplier",
+      "SERVICE": "Service provider",
+      "CARRIER": "Carrier",
+      "CUSTOMER": "Customer"
+    },
+    "typePlural": {
+      "SUPPLIER": "Suppliers",
+      "SERVICE": "Services",
+      "CARRIER": "Carriers",
+      "CUSTOMER": "Customers"
+    },
+    "status": {
+      "PENDING": "Pending qualification",
+      "APPROVED": "Approved",
+      "CONDITIONAL": "Conditional",
+      "SUSPENDED": "Suspended",
+      "DISQUALIFIED": "Disqualified"
+    },
+    "criteria": {
+      "quality": "Product or service quality",
+      "delivery": "Delivery performance",
+      "documentation": "Documentation (CoA, certificates)",
+      "service": "Service and response",
+      "regulatory": "Regulatory compliance (licences, GMP)"
+    },
+    "new": "New supplier or customer",
+    "edit": "Edit",
+    "all": "All",
+    "empty": "No records.",
+    "search": "Search by code, name or tax ID",
+    "data": "General data",
+    "licenseHelp": "ARCSA operating licence, GMP certificate or equivalent.",
+    "evaluate": "Evaluate",
+    "evaluateHelp": "Score each applicable criterion from 0 to 100 (leave the rest empty). Result: ≥ 80 approved, ≥ 60 conditional, < 60 disqualified. Next evaluation in 12 months.",
+    "commentsHelp": "Required if the result is not approved.",
+    "criterion": "Criterion",
+    "weight": "Weight",
+    "scoreLabel": "Score (0–100)",
+    "suspend": "Suspend",
+    "evaluations": "Evaluations",
+    "noEvaluations": "No evaluations.",
+    "audits": "Audits",
+    "noAudits": "No audits.",
+    "fields": {
+      "code": "Code",
+      "name": "Company name",
+      "type": "Type",
+      "category": "Category / material",
+      "taxId": "Tax ID",
+      "country": "Country",
+      "contact": "Contact",
+      "email": "Email",
+      "phone": "Phone",
+      "critical": "Critical (affects product quality)",
+      "licenseNumber": "Licence / certificate",
+      "licenseExpiry": "Licence expiry",
+      "status": "Status",
+      "lastScore": "Last score",
+      "lastEvaluatedAt": "Last evaluation",
+      "nextEvaluationDue": "Next evaluation",
+      "evaluatedAt": "Evaluation date",
+      "comments": "Comments / improvement plan",
+      "reason": "Reason"
+    }
+  },
+  "complaints": {
+    "channel": {
+      "PHONE": "Phone",
+      "EMAIL": "Email",
+      "VISIT": "Visit",
+      "SALES_REP": "Sales representative",
+      "AUTHORITY": "Health authority",
+      "OTHER": "Other"
+    },
+    "category": {
+      "QUALITY": "Quality defect",
+      "ADVERSE_EVENT": "Adverse event (pharmacovigilance)",
+      "PACKAGING": "Packaging or labelling",
+      "DISTRIBUTION": "Distribution or transport",
+      "SUSPECTED_COUNTERFEIT": "Suspected counterfeit",
+      "OTHER": "Other"
+    },
+    "status": {
+      "RECEIVED": "Received",
+      "UNDER_INVESTIGATION": "Under investigation",
+      "PENDING_QA": "Pending QA",
+      "CLOSED": "Closed",
+      "CANCELLED": "Cancelled"
+    },
+    "steps": {
+      "received": "Receipt",
+      "triage": "Triage",
+      "investigation": "Investigation and response",
+      "qa": "QA decision",
+      "closed": "Closed"
+    },
+    "stepsLabel": "Complaint stages",
+    "new": "Record complaint",
+    "empty": "No complaints.",
+    "search": "Search by code, complainant or lot",
+    "triage": "Triage and assign",
+    "triageHelp": "Guideline deadlines: critical 5 days, major 15, minor 30.",
+    "waitingQa": "Awaiting triage by Quality Assurance.",
+    "cancel": "Cancel complaint",
+    "saveDraft": "Save progress",
+    "submit": "Submit to QA",
+    "submitHelp": "Sign the submission once the investigation, whether it is justified (and the root cause if so) and the customer response are complete.",
+    "approve": "Approve and close",
+    "return": "Return to investigation",
+    "decisionHelp": "The investigator cannot decide. A justified major or critical complaint requires a CAPA; an adverse event or suspected counterfeit requires notifying the authority.",
+    "reportAuthority": "Record notification to ARCSA",
+    "authorityNotice": "This category requires notifying the health authority (pharmacovigilance or counterfeit products) before closure.",
+    "createCapa": "Create CAPA",
+    "fields": {
+      "code": "Code",
+      "receivedAt": "Date received",
+      "channel": "Channel",
+      "complainant": "Complainant",
+      "contact": "Contact",
+      "product": "Product",
+      "lotNumber": "Lot",
+      "category": "Category",
+      "description": "Complaint description",
+      "sampleReceived": "Sample received",
+      "classification": "Classification",
+      "investigator": "Investigator",
+      "dueDate": "Due date",
+      "investigation": "Investigation",
+      "rootCause": "Root cause",
+      "justified": "Justified complaint?",
+      "response": "Customer response",
+      "respondedAt": "Response date",
+      "authorityReportedAt": "Reported to the authority",
+      "status": "Status",
+      "recordedBy": "Recorded by",
+      "comment": "Comment",
+      "closedAt": "Closed on",
+      "reason": "Reason"
+    }
+  },
+  "training": {
+    "type": {
+      "INDUCTION": "Induction",
+      "GMP": "GMP",
+      "BPADT": "GDP",
+      "SOP": "Procedure (SOP)",
+      "SAFETY": "Occupational health and safety",
+      "ENVIRONMENT": "Environment",
+      "TECHNICAL": "Technical",
+      "OTHER": "Other"
+    },
+    "sessionStatus": {
+      "PLANNED": "Scheduled",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled"
+    },
+    "cellStatus": {
+      "CURRENT": "Current",
+      "EXPIRING": "Expiring",
+      "EXPIRED": "Expired",
+      "PENDING": "Pending",
+      "OVERDUE": "Overdue"
+    },
+    "attendance": {
+      "none": "Not included",
+      "attended": "Attended",
+      "absent": "Absent"
+    },
+    "counts": {
+      "overdue": "{n} expired or overdue",
+      "expiring": "{n} expiring",
+      "pending": "{n} pending"
+    },
+    "matrix": "Training matrix",
+    "matrixHelp": "Required courses per person and validity of their last pass.",
+    "matrixEmpty": "No courses assigned yet.",
+    "back": "Back to training",
+    "compliance": "Compliance",
+    "mine": "My training",
+    "sessions": "Sessions",
+    "sessionsEmpty": "No sessions.",
+    "courses": "Courses",
+    "coursesEmpty": "No courses.",
+    "inactive": "Inactive",
+    "newCourse": "New course",
+    "editCourse": "Edit course",
+    "newSession": "Schedule session",
+    "courseData": "Course data",
+    "sessionData": "Session data",
+    "validityHelp": "Empty: does not expire.",
+    "trainerHelp": "Choose an internal or external trainer.",
+    "required": "People who require it",
+    "noRequired": "Nobody is assigned this course.",
+    "assign": "Assign people",
+    "unassign": "Remove",
+    "complete": "Record completed session",
+    "completeHelp": "Mark each participant's attendance and score if the course has a pass mark. \"Passed\" is calculated automatically.",
+    "requiredBadge": "Required",
+    "cancelSession": "Cancel session",
+    "fields": {
+      "code": "Code",
+      "title": "Title",
+      "type": "Type",
+      "description": "Description / content",
+      "document": "Controlled document",
+      "validityMonths": "Validity (months)",
+      "passScore": "Pass mark",
+      "active": "Active course",
+      "reason": "Reason",
+      "course": "Course",
+      "plannedDate": "Date",
+      "heldAt": "Date held",
+      "durationHours": "Hours",
+      "location": "Location",
+      "trainer": "Trainer",
+      "externalTrainer": "External trainer",
+      "participants": "Participants",
+      "status": "Status",
+      "required": "People",
+      "people": "People",
+      "person": "Person",
+      "dueDate": "Due date",
+      "validUntil": "Valid until",
+      "attendance": "Attendance",
+      "score": "Score",
+      "passed": "Passed",
+      "notes": "Notes"
     }
   }
 }

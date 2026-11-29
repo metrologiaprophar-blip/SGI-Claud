@@ -74,3 +74,8 @@ export function localDateTimeInZone(timeZone: string, at = new Date()): string {
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "00";
   return `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:${get("minute")}`;
 }
+
+/** Suma días a una fecha "AAAA-MM-DD" (sin depender de la hora actual). */
+export function addDaysToDay(day: string, days: number): string {
+  return new Date(Date.parse(`${day}T12:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+}

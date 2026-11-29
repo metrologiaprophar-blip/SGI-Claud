@@ -1088,3 +1088,322 @@ model RecallLine {
 
   @@index([organizationId, recallId])
 }
+
+// ───────────────────────────── Fase 6: auditorías, proveedores, quejas y capacitación ─────────────────────────────
+
+enum AuditType {
+  INTERNAL
+  SUPPLIER
+  AUTHORITY
+  CERTIFICATION
+}
+
+enum AuditStatus {
+  PLANNED
+  IN_PROGRESS
+  REPORTED
+  CLOSED
+  CANCELLED
+}
+
+enum ChecklistResult {
+  COMPLIANT
+  NON_COMPLIANT
+  NOT_APPLICABLE
+}
+
+enum FindingType {
+  CRITICAL
+  MAJOR
+  MINOR
+  OBSERVATION
+  OPPORTUNITY
+}
+
+/// Auditoría del plan anual: autoinspección, auditoría a proveedor, inspección de la autoridad o certificación.
+model Audit {
+  id             String      @id @default(cuid())
+  organizationId String
+  code           String
+  type           AuditType
+  title          String
+  scope          String
+  standards      Json
+  processId      String?
+  partnerId      String?
+  authority      String?
+  plannedDate    DateTime
+  leadAuditorId  String
+  auditTeam      String?
+  status         AuditStatus @default(PLANNED)
+  startedAt      DateTime?
+  performedAt    DateTime?
+  score          Float?
+  conclusion     String?
+  reportedAt     DateTime?
+  closedById     String?
+  closedAt       DateTime?
+  cancelReason   String?
+  createdById    String
+  createdAt      DateTime    @default(now())
+
+  checklist AuditChecklistItem[]
+  findings  AuditFinding[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, plannedDate])
+}
+
+/// Ítem de la lista de verificación de una auditoría (requisito, resultado y evidencia).
+model AuditChecklistItem {
+  id             String           @id @default(cuid())
+  organizationId String
+  auditId        String
+  position       Int
+  section        String
+  requirement    String
+  reference      String?
+  result         ChecklistResult?
+  notes          String?
+
+  audit Audit @relation(fields: [auditId], references: [id])
+
+  @@index([organizationId, auditId])
+}
+
+/// Hallazgo de auditoría; los no conformes se tratan con una CAPA (origen auditoría/inspección).
+model AuditFinding {
+  id             String      @id @default(cuid())
+  organizationId String
+  auditId        String
+  code           String
+  type           FindingType
+  requirement    String?
+  description    String
+  evidence       String?
+  recordedById   String
+  createdAt      DateTime    @default(now())
+
+  audit Audit @relation(fields: [auditId], references: [id])
+
+  @@unique([organizationId, code])
+  @@index([organizationId, auditId])
+}
+
+enum PartnerType {
+  SUPPLIER
+  SERVICE
+  CARRIER
+  CUSTOMER
+}
+
+enum PartnerStatus {
+  PENDING
+  APPROVED
+  CONDITIONAL
+  SUSPENDED
+  DISQUALIFIED
+}
+
+/// Proveedor, prestador de servicio, transportista o cliente, con su calificación.
+model Partner {
+  id                String        @id @default(cuid())
+  organizationId    String
+  code              String
+  name              String
+  type              PartnerType
+  category          String?
+  taxId             String?
+  country           String?
+  contact           String?
+  email             String?
+  phone             String?
+  critical          Boolean       @default(false)
+  licenseNumber     String?
+  licenseExpiry     DateTime?
+  status            PartnerStatus @default(PENDING)
+  statusReason      String?
+  lastScore         Float?
+  lastEvaluatedAt   DateTime?
+  nextEvaluationDue DateTime?
+  createdById       String
+  createdAt         DateTime      @default(now())
+
+  evaluations PartnerEvaluation[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, type])
+}
+
+/// Evaluación periódica (criterios ponderados) firmada por Garantía de Calidad.
+model PartnerEvaluation {
+  id             String        @id @default(cuid())
+  organizationId String
+  partnerId      String
+  evaluatedAt    DateTime
+  criteria       Json
+  totalScore     Float
+  result         PartnerStatus
+  comments       String?
+  evaluatedById  String
+  createdAt      DateTime      @default(now())
+
+  partner Partner @relation(fields: [partnerId], references: [id])
+
+  @@index([organizationId, partnerId])
+}
+
+enum ComplaintChannel {
+  PHONE
+  EMAIL
+  VISIT
+  SALES_REP
+  AUTHORITY
+  OTHER
+}
+
+enum ComplaintCategory {
+  QUALITY
+  ADVERSE_EVENT
+  PACKAGING
+  DISTRIBUTION
+  SUSPECTED_COUNTERFEIT
+  OTHER
+}
+
+enum ComplaintStatus {
+  RECEIVED
+  UNDER_INVESTIGATION
+  PENDING_QA
+  CLOSED
+  CANCELLED
+}
+
+/// Queja de producto: recepción → clasificación (QA) → investigación y respuesta → cierre firmado por QA.
+model Complaint {
+  id                  String            @id @default(cuid())
+  organizationId      String
+  code                String
+  receivedAt          DateTime
+  channel             ComplaintChannel
+  complainant         String
+  contact             String?
+  productId           String?
+  lotNumber           String?
+  category            ComplaintCategory
+  description         String
+  sampleReceived      Boolean           @default(false)
+  status              ComplaintStatus   @default(RECEIVED)
+  classification      Classification?
+  investigatorId      String?
+  dueDate             DateTime?
+  investigation       String?
+  rootCause           String?
+  justified           Boolean?
+  response            String?
+  respondedAt         DateTime?
+  authorityReportedAt DateTime?
+  deviationId         String?
+  closeComment        String?
+  closedAt            DateTime?
+  cancelReason        String?
+  recordedById        String
+  createdAt           DateTime          @default(now())
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+}
+
+enum TrainingType {
+  INDUCTION
+  GMP
+  BPADT
+  SOP
+  SAFETY
+  ENVIRONMENT
+  TECHNICAL
+  OTHER
+}
+
+enum TrainingSessionStatus {
+  PLANNED
+  COMPLETED
+  CANCELLED
+}
+
+/// Curso o tema de capacitación (puede ser la formación en un documento controlado).
+model TrainingCourse {
+  id             String       @id @default(cuid())
+  organizationId String
+  code           String
+  title          String
+  type           TrainingType
+  description    String?
+  documentId     String?
+  validityMonths Int?
+  passScore      Float?
+  active         Boolean      @default(true)
+  createdAt      DateTime     @default(now())
+
+  requirements TrainingRequirement[]
+  sessions     TrainingSession[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId])
+}
+
+/// Matriz de capacitación: curso requerido para una persona.
+model TrainingRequirement {
+  id             String    @id @default(cuid())
+  organizationId String
+  courseId       String
+  userId         String
+  dueDate        DateTime?
+  assignedById   String
+  createdAt      DateTime  @default(now())
+
+  course TrainingCourse @relation(fields: [courseId], references: [id])
+
+  @@unique([organizationId, courseId, userId])
+  @@index([organizationId, userId])
+}
+
+/// Sesión de capacitación (plan y registro de asistencia).
+model TrainingSession {
+  id              String                @id @default(cuid())
+  organizationId  String
+  code            String
+  courseId        String
+  plannedDate     DateTime
+  heldAt          DateTime?
+  trainerId       String?
+  externalTrainer String?
+  durationHours   Float
+  location        String?
+  status          TrainingSessionStatus @default(PLANNED)
+  notes           String?
+  completedById   String?
+  createdById     String
+  createdAt       DateTime              @default(now())
+
+  course      TrainingCourse       @relation(fields: [courseId], references: [id])
+  attendances TrainingAttendance[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, plannedDate])
+}
+
+model TrainingAttendance {
+  id             String  @id @default(cuid())
+  organizationId String
+  sessionId      String
+  userId         String
+  attended       Boolean
+  score          Float?
+  passed         Boolean
+
+  session TrainingSession @relation(fields: [sessionId], references: [id])
+
+  @@unique([organizationId, sessionId, userId])
+  @@index([organizationId, userId])
+}

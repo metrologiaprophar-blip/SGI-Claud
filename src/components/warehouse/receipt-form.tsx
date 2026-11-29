@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { ActionForm } from "@/components/forms/action-form";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import { createReceiptAction } from "@/features/warehouse/actions";
-import { YesNoSelect } from "./yes-no-select";
+import { YesNoSelect } from "@/components/forms/yes-no-select";
 
 type Option = { id: string; code: string; name: string };
 

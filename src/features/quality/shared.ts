@@ -16,7 +16,11 @@ export type CodedModel =
   | "receipt"
   | "shipment"
   | "productReturn"
-  | "recall";
+  | "recall"
+  | "audit"
+  | "partner"
+  | "complaint"
+  | "trainingSession";
 
 type CodeDelegate = {
   findFirst(args: {

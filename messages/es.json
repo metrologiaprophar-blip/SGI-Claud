@@ -280,7 +280,8 @@
     "docInbox": "Pendientes documentales",
     "qualityInbox": "Pendientes de calidad",
     "calibrationsOverdue": "Calibraciones vencidas",
-    "openExcursions": "Excursiones por evaluar"
+    "openExcursions": "Excursiones por evaluar",
+    "complaintsInbox": "Quejas por atender"
   },
   "admin": {
     "users": {
@@ -311,7 +312,10 @@
         "QA_APPROVE": "Garantía de Calidad: clasificar y cerrar desviaciones, aprobar y verificar CAPA y cambios",
         "METROLOGY_MANAGE": "Metrología: registrar equipos, calibraciones, verificaciones, mantenimientos y ensayos",
         "METROLOGY_APPROVE": "Metrología: aprobar calibraciones y poner equipos en servicio o de baja",
-        "WAREHOUSE_MANAGE": "Almacén: áreas, lecturas, productos, recepciones, despachos y devoluciones"
+        "WAREHOUSE_MANAGE": "Almacén: áreas, lecturas, productos, recepciones, despachos y devoluciones",
+        "AUDIT_MANAGE": "Auditorías: planificar y ejecutar auditorías e inspecciones",
+        "SUPPLIER_MANAGE": "Proveedores y clientes: registrar y actualizar",
+        "TRAINING_MANAGE": "Capacitación: cursos, matriz y sesiones"
       }
     },
     "resets": {
@@ -536,6 +540,41 @@
       "line": "Seguimiento de cliente en retiro",
       "authority": "Notificación a la autoridad",
       "close": "Retiro cerrado"
+    },
+    "audit": {
+      "create": "Alta de auditoría",
+      "start": "Inicio de auditoría",
+      "checklist_add": "Ítem de lista añadido",
+      "checklist_result": "Resultado de ítem de lista",
+      "finding": "Hallazgo registrado",
+      "report": "Informe de auditoría",
+      "close": "Cierre de auditoría",
+      "cancel": "Auditoría anulada"
+    },
+    "partner": {
+      "create": "Alta de proveedor o cliente",
+      "update": "Modificación de proveedor o cliente",
+      "evaluate": "Evaluación de proveedor",
+      "suspend": "Suspensión de proveedor"
+    },
+    "complaint": {
+      "create": "Queja registrada",
+      "triage": "Clasificación de queja",
+      "cancel": "Queja anulada",
+      "investigation": "Investigación de queja",
+      "submit": "Queja enviada a QA",
+      "authority": "Queja notificada a la autoridad",
+      "close": "Cierre de queja",
+      "return": "Queja devuelta a investigación"
+    },
+    "training": {
+      "course_create": "Alta de curso",
+      "course_update": "Modificación de curso",
+      "assign": "Curso asignado",
+      "unassign": "Curso desasignado",
+      "schedule": "Sesión programada",
+      "complete": "Sesión realizada",
+      "cancel": "Sesión anulada"
     }
   },
   "auditGroups": {
@@ -563,7 +602,11 @@
     "receipt": "Recepción",
     "shipment": "Despachos",
     "return": "Devoluciones",
-    "recall": "Retiros de mercado"
+    "recall": "Retiros de mercado",
+    "audit": "Auditorías",
+    "partner": "Proveedores y clientes",
+    "complaint": "Quejas",
+    "training": "Capacitación"
   },
   "errors": {
     "unexpected": "Ocurrió un error inesperado. Inténtelo de nuevo.",
@@ -655,7 +698,19 @@
     "return_conditions_not_met": "No se puede reintegrar: producto o temperatura no conformes.",
     "recall_already_open": "Ya hay un retiro real en curso para este lote.",
     "customer_not_notified": "Hay clientes sin notificar.",
-    "authority_not_notified": "Registre primero la notificación a la autoridad sanitaria."
+    "authority_not_notified": "Registre primero la notificación a la autoridad sanitaria.",
+    "standards_required": "Seleccione al menos una norma.",
+    "partner_required": "Seleccione el proveedor auditado.",
+    "authority_required": "Indique la autoridad que inspecciona.",
+    "checklist_incomplete": "Hay ítems de la lista de verificación sin evaluar.",
+    "partner_duplicate": "Ya existe un registro del mismo tipo con ese RUC.",
+    "invalid_email": "Correo electrónico no válido.",
+    "evaluation_invalid": "Revise los pesos y puntuaciones (0–100).",
+    "invalid_course_code": "Código de curso no válido.",
+    "course_code_taken": "Ya existe un curso con ese código.",
+    "users_required": "Seleccione al menos una persona.",
+    "trainer_required": "Indique el instructor (interno o externo).",
+    "score_required": "Registre la nota de quienes asistieron."
   },
   "fieldErrors": {
     "required": "Obligatorio.",
@@ -1680,6 +1735,330 @@
         "notified": "Cliente notificado",
         "closedAt": "Cierre"
       }
+    }
+  },
+  "audits": {
+    "type": {
+      "INTERNAL": "Autoinspección / auditoría interna",
+      "SUPPLIER": "Auditoría a proveedor",
+      "AUTHORITY": "Inspección de la autoridad",
+      "CERTIFICATION": "Auditoría de certificación"
+    },
+    "status": {
+      "PLANNED": "Planificada",
+      "IN_PROGRESS": "En ejecución",
+      "REPORTED": "Informe emitido",
+      "CLOSED": "Cerrada",
+      "CANCELLED": "Anulada"
+    },
+    "checklistResult": {
+      "COMPLIANT": "Conforme",
+      "NON_COMPLIANT": "No conforme",
+      "NOT_APPLICABLE": "No aplica"
+    },
+    "findingType": {
+      "CRITICAL": "No conformidad crítica",
+      "MAJOR": "No conformidad mayor",
+      "MINOR": "No conformidad menor",
+      "OBSERVATION": "Observación",
+      "OPPORTUNITY": "Oportunidad de mejora"
+    },
+    "template": {
+      "none": "Sin plantilla",
+      "GMP": "Autoinspección BPM / GMP",
+      "BPADT": "Autoinspección BPADT",
+      "ISO9001": "Auditoría interna ISO 9001"
+    },
+    "new": "Nueva auditoría",
+    "empty": "No hay auditorías en este año.",
+    "year": "Año",
+    "overdue": "Atrasada",
+    "start": "Iniciar ejecución",
+    "cancel": "Anular auditoría",
+    "checklist": "Lista de verificación",
+    "noChecklist": "Sin ítems en la lista de verificación.",
+    "addItem": "Añadir ítem",
+    "saveResult": "Guardar",
+    "findings": "Hallazgos",
+    "noFindings": "Sin hallazgos registrados.",
+    "addFinding": "Registrar hallazgo",
+    "evidenceHelp": "Obligatoria en las no conformidades.",
+    "createCapa": "Crear CAPA",
+    "capaMissing": "Sin CAPA",
+    "partnerHelp": "Solo para auditorías a proveedores.",
+    "authorityHelp": "Solo para inspecciones de la autoridad (p. ej. ARCSA).",
+    "report": "Emitir informe",
+    "reportHelp": "Todos los ítems de la lista deben estar evaluados. La puntuación se calcula con los ítems conformes sobre los evaluados (sin contar \"no aplica\").",
+    "close": "Cerrar auditoría",
+    "closeHelp": "Cada no conformidad debe tener su CAPA. Quien cierra no puede ser el auditor líder.",
+    "dashboard": {
+      "title": "Plan de auditorías {year}",
+      "total": "Auditorías planificadas",
+      "closed": "Cerradas",
+      "inProgress": "En ejecución o informe",
+      "overdue": "Atrasadas",
+      "findingsWithoutCapa": "No conformidades sin CAPA"
+    },
+    "fields": {
+      "code": "Código",
+      "type": "Tipo",
+      "title": "Título",
+      "scope": "Alcance",
+      "standards": "Normas",
+      "process": "Proceso auditado",
+      "partner": "Proveedor",
+      "authority": "Autoridad",
+      "plannedDate": "Fecha planificada",
+      "leadAuditor": "Auditor líder",
+      "auditTeam": "Equipo auditor / auditores externos",
+      "template": "Plantilla de lista de verificación",
+      "status": "Estado",
+      "performedAt": "Fecha de ejecución",
+      "conclusion": "Conclusión",
+      "score": "Puntuación",
+      "section": "Sección",
+      "requirement": "Requisito",
+      "reference": "Referencia normativa",
+      "result": "Resultado",
+      "notes": "Evidencia / observaciones",
+      "findingType": "Clasificación",
+      "description": "Descripción",
+      "evidence": "Evidencia",
+      "reason": "Motivo",
+      "comment": "Comentario",
+      "closedBy": "Cerró",
+      "findingsCount": "Hallazgos"
+    }
+  },
+  "partners": {
+    "type": {
+      "SUPPLIER": "Proveedor",
+      "SERVICE": "Prestador de servicios",
+      "CARRIER": "Transportista",
+      "CUSTOMER": "Cliente"
+    },
+    "typePlural": {
+      "SUPPLIER": "Proveedores",
+      "SERVICE": "Servicios",
+      "CARRIER": "Transportistas",
+      "CUSTOMER": "Clientes"
+    },
+    "status": {
+      "PENDING": "Pendiente de calificación",
+      "APPROVED": "Aprobado",
+      "CONDITIONAL": "Condicionado",
+      "SUSPENDED": "Suspendido",
+      "DISQUALIFIED": "Descalificado"
+    },
+    "criteria": {
+      "quality": "Calidad del producto o servicio",
+      "delivery": "Cumplimiento de entregas",
+      "documentation": "Documentación (CoA, certificados)",
+      "service": "Atención y respuesta",
+      "regulatory": "Cumplimiento regulatorio (permisos, BPM)"
+    },
+    "new": "Nuevo proveedor o cliente",
+    "edit": "Editar",
+    "all": "Todos",
+    "empty": "No hay registros.",
+    "search": "Buscar por código, nombre o RUC",
+    "data": "Datos generales",
+    "licenseHelp": "Permiso de funcionamiento ARCSA, certificado BPM o equivalente.",
+    "evaluate": "Evaluar",
+    "evaluateHelp": "Puntúe de 0 a 100 cada criterio aplicable (deje vacíos los que no apliquen). Resultado: ≥ 80 aprobado, ≥ 60 condicionado, < 60 descalificado. La próxima evaluación queda a 12 meses.",
+    "commentsHelp": "Obligatorios si el resultado no es aprobado.",
+    "criterion": "Criterio",
+    "weight": "Peso",
+    "scoreLabel": "Puntuación (0–100)",
+    "suspend": "Suspender",
+    "evaluations": "Evaluaciones",
+    "noEvaluations": "Sin evaluaciones.",
+    "audits": "Auditorías",
+    "noAudits": "Sin auditorías.",
+    "fields": {
+      "code": "Código",
+      "name": "Razón social",
+      "type": "Tipo",
+      "category": "Categoría / insumo",
+      "taxId": "RUC",
+      "country": "País",
+      "contact": "Contacto",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "critical": "Crítico (impacta la calidad del producto)",
+      "licenseNumber": "Permiso / certificado",
+      "licenseExpiry": "Vigencia del permiso",
+      "status": "Estado",
+      "lastScore": "Última puntuación",
+      "lastEvaluatedAt": "Última evaluación",
+      "nextEvaluationDue": "Próxima evaluación",
+      "evaluatedAt": "Fecha de evaluación",
+      "comments": "Comentarios / plan de mejora",
+      "reason": "Motivo"
+    }
+  },
+  "complaints": {
+    "channel": {
+      "PHONE": "Teléfono",
+      "EMAIL": "Correo electrónico",
+      "VISIT": "Visita",
+      "SALES_REP": "Visitador / vendedor",
+      "AUTHORITY": "Autoridad sanitaria",
+      "OTHER": "Otro"
+    },
+    "category": {
+      "QUALITY": "Defecto de calidad",
+      "ADVERSE_EVENT": "Evento adverso (farmacovigilancia)",
+      "PACKAGING": "Envase o etiquetado",
+      "DISTRIBUTION": "Distribución o transporte",
+      "SUSPECTED_COUNTERFEIT": "Sospecha de falsificación",
+      "OTHER": "Otro"
+    },
+    "status": {
+      "RECEIVED": "Recibida",
+      "UNDER_INVESTIGATION": "En investigación",
+      "PENDING_QA": "Pendiente de QA",
+      "CLOSED": "Cerrada",
+      "CANCELLED": "Anulada"
+    },
+    "steps": {
+      "received": "Recepción",
+      "triage": "Clasificación",
+      "investigation": "Investigación y respuesta",
+      "qa": "Decisión de QA",
+      "closed": "Cerrada"
+    },
+    "stepsLabel": "Etapas de la queja",
+    "new": "Registrar queja",
+    "empty": "No hay quejas.",
+    "search": "Buscar por código, reclamante o lote",
+    "triage": "Clasificar y asignar",
+    "triageHelp": "Plazos orientativos: crítica 5 días, mayor 15, menor 30.",
+    "waitingQa": "Pendiente de clasificación por Garantía de Calidad.",
+    "cancel": "Anular queja",
+    "saveDraft": "Guardar avance",
+    "submit": "Enviar a QA",
+    "submitHelp": "Firme el envío cuando la investigación, la procedencia (y la causa raíz si procede) y la respuesta al cliente estén completas.",
+    "approve": "Aprobar y cerrar",
+    "return": "Devolver a investigación",
+    "decisionHelp": "Quien investigó no decide. Una queja procedente mayor o crítica exige CAPA; un evento adverso o una sospecha de falsificación exige la notificación a la autoridad.",
+    "reportAuthority": "Registrar notificación a ARCSA",
+    "authorityNotice": "Esta categoría exige notificar a la autoridad sanitaria (farmacovigilancia o productos falsificados) antes del cierre.",
+    "createCapa": "Crear CAPA",
+    "fields": {
+      "code": "Código",
+      "receivedAt": "Fecha de recepción",
+      "channel": "Canal",
+      "complainant": "Reclamante",
+      "contact": "Contacto",
+      "product": "Producto",
+      "lotNumber": "Lote",
+      "category": "Categoría",
+      "description": "Descripción de la queja",
+      "sampleReceived": "Se recibió muestra",
+      "classification": "Clasificación",
+      "investigator": "Investigador",
+      "dueDate": "Fecha límite",
+      "investigation": "Investigación",
+      "rootCause": "Causa raíz",
+      "justified": "¿Queja procedente?",
+      "response": "Respuesta al cliente",
+      "respondedAt": "Fecha de respuesta",
+      "authorityReportedAt": "Notificada a la autoridad",
+      "status": "Estado",
+      "recordedBy": "Registró",
+      "comment": "Comentario",
+      "closedAt": "Fecha de cierre",
+      "reason": "Motivo"
+    }
+  },
+  "training": {
+    "type": {
+      "INDUCTION": "Inducción",
+      "GMP": "BPM / GMP",
+      "BPADT": "BPADT",
+      "SOP": "Procedimiento (POE)",
+      "SAFETY": "Seguridad y salud en el trabajo",
+      "ENVIRONMENT": "Ambiente",
+      "TECHNICAL": "Técnica",
+      "OTHER": "Otra"
+    },
+    "sessionStatus": {
+      "PLANNED": "Programada",
+      "COMPLETED": "Realizada",
+      "CANCELLED": "Anulada"
+    },
+    "cellStatus": {
+      "CURRENT": "Vigente",
+      "EXPIRING": "Por vencer",
+      "EXPIRED": "Vencida",
+      "PENDING": "Pendiente",
+      "OVERDUE": "Atrasada"
+    },
+    "attendance": {
+      "none": "No participa",
+      "attended": "Asistió",
+      "absent": "No asistió"
+    },
+    "counts": {
+      "overdue": "{n} vencidas o atrasadas",
+      "expiring": "{n} por vencer",
+      "pending": "{n} pendientes"
+    },
+    "matrix": "Matriz de capacitación",
+    "matrixHelp": "Cursos requeridos por persona y vigencia de su última aprobación.",
+    "matrixEmpty": "Aún no hay cursos asignados.",
+    "back": "Volver a capacitación",
+    "compliance": "Cumplimiento",
+    "mine": "Mi capacitación",
+    "sessions": "Sesiones",
+    "sessionsEmpty": "No hay sesiones.",
+    "courses": "Cursos",
+    "coursesEmpty": "No hay cursos.",
+    "inactive": "Inactivo",
+    "newCourse": "Nuevo curso",
+    "editCourse": "Editar curso",
+    "newSession": "Programar sesión",
+    "courseData": "Datos del curso",
+    "sessionData": "Datos de la sesión",
+    "validityHelp": "Vacío: no caduca.",
+    "trainerHelp": "Indique un instructor interno o uno externo.",
+    "required": "Personas que lo requieren",
+    "noRequired": "Nadie tiene asignado este curso.",
+    "assign": "Asignar personas",
+    "unassign": "Quitar",
+    "complete": "Registrar sesión realizada",
+    "completeHelp": "Marque la asistencia de cada participante y su nota si el curso tiene nota mínima. \"Aprobó\" se calcula automáticamente.",
+    "requiredBadge": "Requerido",
+    "cancelSession": "Anular sesión",
+    "fields": {
+      "code": "Código",
+      "title": "Título",
+      "type": "Tipo",
+      "description": "Descripción / contenido",
+      "document": "Documento controlado",
+      "validityMonths": "Vigencia (meses)",
+      "passScore": "Nota mínima",
+      "active": "Curso activo",
+      "reason": "Motivo",
+      "course": "Curso",
+      "plannedDate": "Fecha",
+      "heldAt": "Fecha de realización",
+      "durationHours": "Horas",
+      "location": "Lugar",
+      "trainer": "Instructor",
+      "externalTrainer": "Instructor externo",
+      "participants": "Participantes",
+      "status": "Estado",
+      "required": "Personas",
+      "people": "Personas",
+      "person": "Persona",
+      "dueDate": "Fecha límite",
+      "validUntil": "Vigente hasta",
+      "attendance": "Asistencia",
+      "score": "Nota",
+      "passed": "Aprobó",
+      "notes": "Observaciones"
     }
   }
 }

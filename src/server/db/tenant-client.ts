@@ -31,6 +31,16 @@ export const TENANT_MODELS = new Set([
   "ProductReturn",
   "Recall",
   "RecallLine",
+  "Audit",
+  "AuditChecklistItem",
+  "AuditFinding",
+  "Partner",
+  "PartnerEvaluation",
+  "Complaint",
+  "TrainingCourse",
+  "TrainingRequirement",
+  "TrainingSession",
+  "TrainingAttendance",
 ]);
 
 /** Modelos de solo inserción (integridad de datos GMP). */

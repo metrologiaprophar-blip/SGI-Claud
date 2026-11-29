@@ -7,7 +7,7 @@ import { Detail, Section } from "@/components/quality/stepper";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/card";
 import { Field, Input, Textarea } from "@/components/ui/field";
-import { YesNoSelect } from "@/components/warehouse/yes-no-select";
+import { YesNoSelect } from "@/components/forms/yes-no-select";
 import { orgTimezone } from "@/features/quality/shared";
 import { confirmDeliveryAction } from "@/features/warehouse/actions";
 import { getShipment } from "@/features/warehouse/shipments";

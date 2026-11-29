@@ -44,11 +44,13 @@ function createClient() {
           throw new Error("EnvironmentalReading es de solo inserción");
         },
         update: ({ args, query }) => {
-          if (Object.keys(args.data).some((k) => k !== "excursionId")) throw new Error("EnvironmentalReading: los valores medidos no se pueden modificar");
+          if (Object.keys(args.data).some((k) => k !== "excursionId"))
+            throw new Error("EnvironmentalReading: los valores medidos no se pueden modificar");
           return query(args);
         },
         updateMany: ({ args, query }) => {
-          if (Object.keys(args.data).some((k) => k !== "excursionId")) throw new Error("EnvironmentalReading: los valores medidos no se pueden modificar");
+          if (Object.keys(args.data).some((k) => k !== "excursionId"))
+            throw new Error("EnvironmentalReading: los valores medidos no se pueden modificar");
           return query(args);
         },
       },

@@ -64,7 +64,7 @@ La arquitectura es multiempresa (SaaS), aunque el primer y principal cliente es 
 | F3 — Calidad GMP ✅ | **Desviaciones**, **CAPA**, **Control de cambios**, con evaluación de riesgo e impacto. Detalle en §14. |
 | F4 — Metrología y laboratorio ✅ | Inventario de equipos, programa y registros de **calibración** con regla de decisión y trazabilidad de patrones, verificaciones intermedias, mantenimiento, **calificación DQ/IQ/OQ/PQ**, fuera de servicio con evaluación de impacto y desviación vinculada, **ensayos de aptitud** (ISO 13528). Detalle en §15. |
 | F5 — Almacén y distribución (BPADT) ✅ | Áreas y sensores, **monitoreo de temperatura y humedad** (manual y datalogger CSV), **excursiones** automáticas con evaluación de QA, productos, registros sanitarios y lotes, recepción y cuarentena, despacho con **FEFO** y cadena de frío, devoluciones, **retiros de mercado y simulacros**. Detalle en §16. |
-| F6 — Auditorías, proveedores, quejas y capacitación | Plan anual, **autoinspecciones GMP/BPADT** con checklist y puntuación, auditorías a proveedores, inspecciones de la autoridad; calificación de proveedores y clientes; **quejas de producto**; matriz y registros de **capacitación**. |
+| F6 — Auditorías, proveedores, quejas y capacitación ✅ | Plan anual, **autoinspecciones GMP/BPADT** con lista de verificación y puntuación, auditorías a proveedores, inspecciones de la autoridad y hallazgos con CAPA; calificación y **evaluación ponderada** de proveedores, transportistas y clientes; **quejas de producto** con farmacovigilancia; cursos, **matriz de capacitación** y sesiones con asistencia y nota. Detalle en §17. |
 | F7 — Dirección e indicadores | Indicadores y objetivos, gestión de riesgos de calidad (ICH Q9), **revisión anual de producto (RAP/PQR)**, revisión por la dirección, contexto/partes interesadas/política (ISO 9001). |
 | F8 — Producción y laboratorio | Liberación de lotes de producción, **OOS/OOT**, validaciones (proceso, limpieza, métodos, sistemas computarizados), monitoreo ambiental; consola SUPER_ADMIN y exportaciones. |
 | F9 — Ambiente y SST | **ISO 14001**: aspectos e impactos, matriz legal, residuos, emergencias y simulacros. **ISO 45001**: IPERC, incidentes y accidentes, EPP, consulta y participación. |
@@ -545,8 +545,56 @@ decisiones de calidad (liberar o rechazar recepciones, evaluar excursiones, deci
 - Productos sospechosos o falsificados y gestión de transportistas (calificación).
 - Stock y ubicaciones por lote (fuera de alcance: no sustituye al ERP).
 
-## 17. Preguntas abiertas
+## 17. Fase 6 — Auditorías, proveedores, quejas y capacitación (implementada)
 
-- Orden de las fases F6–F10 (propuesta: F6 Auditorías, proveedores, quejas y capacitación).
+Permisos nuevos: `AUDIT_MANAGE` (planificar y ejecutar auditorías), `SUPPLIER_MANAGE` (registrar proveedores y
+clientes) y `TRAINING_MANAGE` (cursos, matriz y sesiones). Las decisiones de calidad (cerrar auditorías, evaluar o
+suspender proveedores, clasificar y cerrar quejas, crear CAPA) exigen `QA_APPROVE`. Códigos: `AUD-`, `QJA-`, `CAP-`
+(sesión de capacitación) y `PRV-`/`SRV-`/`TRP-`/`CLI-` + año + correlativo; hallazgos `AUD-2026-0001-H01`.
+
+### Auditorías e inspecciones
+- **Plan anual** por año con cuatro tipos: autoinspección/auditoría interna, auditoría a proveedor (exige el
+  proveedor), inspección de la autoridad (exige la autoridad) y auditoría de certificación. Normas, alcance,
+  proceso, auditor líder y equipo. Las vistas por tipo (autoinspecciones, proveedores, autoridad) filtran el plan.
+- **Lista de verificación** desde plantillas (BPM/GMP, BPADT, ISO 9001; contenido del registro, ampliable) o
+  ítems propios. En ejecución, cada ítem se marca conforme / no conforme (con evidencia) / no aplica.
+- **Hallazgos** numerados: crítico, mayor, menor (no conformidades, con evidencia), observación y oportunidad de
+  mejora. QA crea la **CAPA** desde el hallazgo (origen auditoría o inspección; referencia = código del hallazgo).
+- **Informe** firmado (Elaboró) por el auditor líder: todos los ítems evaluados; puntuación = conformes / evaluados.
+- **Cierre** firmado (Aprobó) por QA distinto del auditor líder; cada no conformidad debe tener su CAPA.
+- Panel: avance del plan del año, auditorías atrasadas y no conformidades sin CAPA. Anulación con motivo.
+
+### Proveedores, transportistas y clientes
+- Ficha con tipo, categoría, RUC (no duplicado por tipo), contacto, **criticidad** y permiso/certificado con vigencia.
+- Estado: pendiente de calificación → aprobado / condicionado / descalificado según la **evaluación ponderada**
+  (calidad, entregas, documentación, servicio, cumplimiento regulatorio; 0–100): ≥ 80 aprobado, ≥ 60 condicionado.
+  Firmada por QA (Aprobó); fija la próxima evaluación a 12 meses. Comentario obligatorio si no es aprobado.
+- **Suspensión** firmada por QA con motivo. Historial de evaluaciones y auditorías al proveedor.
+
+### Quejas de producto
+- Cualquier persona registra la queja (canal, reclamante, producto, lote, categoría, muestra).
+- QA **clasifica** (menor/mayor/crítica, plazos orientativos 30/15/5 días) y asigna investigador; puede anularla.
+- El investigador registra investigación, causa raíz, si es **procedente** y la **respuesta al cliente**, y la envía a
+  QA con firma (Elaboró).
+- QA, distinto del investigador, aprueba el cierre (Aprobó) o la devuelve con comentario. Procedente mayor o crítica
+  → exige **CAPA**; **evento adverso** (farmacovigilancia) o **sospecha de falsificación** → exige registrar la
+  notificación a la autoridad. Contador de quejas por atender en Inicio.
+
+### Capacitación
+- **Cursos** (inducción, BPM, BPADT, POE, SST, ambiente, técnica), con vigencia en meses, nota mínima y documento
+  controlado asociado.
+- **Matriz**: cursos requeridos por persona con fecha límite; estado vigente / por vencer (30 días) / vencida /
+  pendiente / atrasada y % de cumplimiento. "Mi capacitación" para cada persona.
+- **Sesiones**: programación (instructor interno o externo, horas, lugar) y registro de la sesión realizada,
+  firmado (Elaboró), con asistencia y nota; "aprobó" se calcula con la nota mínima.
+
+### Pendiente para fases posteriores
+- Evaluación de la eficacia de la capacitación y exámenes en línea.
+- Programa de auditorías basado en riesgo y calendario visual del plan.
+- Portal o formulario público para recibir quejas; vínculo automático con retiros de mercado.
+
+## 18. Preguntas abiertas
+
+- Orden de las fases F7–F10 (propuesta: F7 Dirección e indicadores).
 - Modelos de datalogger en uso y si exponen una API para lecturas en tiempo real (hoy: CSV).
 - Periodos de retención de registros que fija QA.

@@ -8,7 +8,7 @@ import { Detail, Section } from "@/components/quality/stepper";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/card";
 import { AreaForm } from "@/components/warehouse/area-form";
-import { CodeLink } from "@/components/warehouse/code-link";
+import { CodeLink } from "@/components/ui/code-link";
 import { limitsText, readingText } from "@/components/warehouse/limits";
 import { sensorOptions, userOptions } from "@/components/warehouse/options";
 import { CsvImportForm, ManualReadingForm } from "@/components/warehouse/reading-forms";
