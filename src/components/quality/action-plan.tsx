@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { ActionStatus } from "@prisma/client";
+import type { ActionParent } from "@/features/quality/actions-service";
 import { ActionForm } from "@/components/forms/action-form";
 import { ModalButton } from "@/components/forms/modal-button";
 import { Badge } from "@/components/ui/badge";
@@ -39,7 +40,7 @@ export async function ActionPlan({
   today,
 }: {
   actions: ActionRow[];
-  parent: { capaId: string } | { changeControlId: string };
+  parent: ActionParent;
   path: string;
   currentUserId: string;
   canExecute: boolean;
@@ -52,8 +53,7 @@ export async function ActionPlan({
   const format = await getFormatter();
   const now = new Date();
   const closed = actions.filter((a) => a.status !== "PENDING").length;
-  const parentField: Record<string, string> =
-    "capaId" in parent ? { capaId: parent.capaId } : { changeControlId: parent.changeControlId };
+  const parentField = parent as Record<string, string>;
 
   return (
     <div className="space-y-4">

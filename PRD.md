@@ -65,7 +65,7 @@ La arquitectura es multiempresa (SaaS), aunque el primer y principal cliente es 
 | F4 — Metrología y laboratorio ✅ | Inventario de equipos, programa y registros de **calibración** con regla de decisión y trazabilidad de patrones, verificaciones intermedias, mantenimiento, **calificación DQ/IQ/OQ/PQ**, fuera de servicio con evaluación de impacto y desviación vinculada, **ensayos de aptitud** (ISO 13528). Detalle en §15. |
 | F5 — Almacén y distribución (BPADT) ✅ | Áreas y sensores, **monitoreo de temperatura y humedad** (manual y datalogger CSV), **excursiones** automáticas con evaluación de QA, productos, registros sanitarios y lotes, recepción y cuarentena, despacho con **FEFO** y cadena de frío, devoluciones, **retiros de mercado y simulacros**. Detalle en §16. |
 | F6 — Auditorías, proveedores, quejas y capacitación ✅ | Plan anual, **autoinspecciones GMP/BPADT** con lista de verificación y puntuación, auditorías a proveedores, inspecciones de la autoridad y hallazgos con CAPA; calificación y **evaluación ponderada** de proveedores, transportistas y clientes; **quejas de producto** con farmacovigilancia; cursos, **matriz de capacitación** y sesiones con asistencia y nota. Detalle en §17. |
-| F7 — Dirección e indicadores | Indicadores y objetivos, gestión de riesgos de calidad (ICH Q9), **revisión anual de producto (RAP/PQR)**, revisión por la dirección, contexto/partes interesadas/política (ISO 9001). |
+| F7 — Dirección e indicadores ✅ | Contexto (FODA) y partes interesadas, **política** versionada aprobada por la dirección, **riesgos ICH Q9** (AMFE, mapa de calor, plan de tratamiento), **indicadores y objetivos** (manuales o calculados con datos del sistema), **revisión por la dirección** y **revisión anual de producto (RAP/PQR)**. Detalle en §18. |
 | F8 — Producción y laboratorio | Liberación de lotes de producción, **OOS/OOT**, validaciones (proceso, limpieza, métodos, sistemas computarizados), monitoreo ambiental; consola SUPER_ADMIN y exportaciones. |
 | F9 — Ambiente y SST | **ISO 14001**: aspectos e impactos, matriz legal, residuos, emergencias y simulacros. **ISO 45001**: IPERC, incidentes y accidentes, EPP, consulta y participación. |
 | F10 — Laboratorio avanzado (ISO/IEC 17025) | Estimación de incertidumbre (presupuestos GUM), validación y verificación de métodos, emisión de informes de ensayo y certificados de calibración. |
@@ -593,8 +593,54 @@ suspender proveedores, clasificar y cerrar quejas, crear CAPA) exigen `QA_APPROV
 - Programa de auditorías basado en riesgo y calendario visual del plan.
 - Portal o formulario público para recibir quejas; vínculo automático con retiros de mercado.
 
-## 18. Preguntas abiertas
+## 18. Fase 7 — Dirección, riesgos e indicadores (implementada)
 
-- Orden de las fases F7–F10 (propuesta: F7 Dirección e indicadores).
+Permisos nuevos: `SGI_MANAGE` (contexto, política, indicadores, revisión por la dirección), `RISK_MANAGE` (riesgos)
+y `MANAGEMENT_APPROVE` (alta dirección: aprueba la política y la revisión por la dirección). La RAP la prepara QA o
+quien gestiona el SGI y la aprueba otra persona con `QA_APPROVE`. Códigos: `RSK-`, `RD-`, `RAP-` + año + correlativo;
+los indicadores tienen código propio (`IND-CAL`…).
+
+### Contexto y política (ISO 9001/14001/45001 4.1, 4.2, 5.2)
+- **FODA**: fortalezas, debilidades, oportunidades y amenazas con impacto, proceso y normas. Se desactivan, no se borran.
+- **Partes interesadas**: necesidades, expectativas, cómo se atienden y seguimiento.
+- **Política** versionada: un borrador a la vez (desde la v2 exige resumen de cambios); la aprueba con firma la alta
+  dirección, distinta de quien la elaboró; la versión anterior pasa a sustituida.
+
+### Riesgos (ICH Q9, AMFE)
+- Severidad, probabilidad y detectabilidad 1–5; NPR = S × P × D. **Alto** si NPR ≥ 48 o severidad 5 con
+  probabilidad ≥ 3; **medio** si NPR ≥ 18; **bajo** el resto (`features/risks/rules.ts`).
+- Tratamiento (mitigar, evitar, transferir, aceptar): un riesgo alto no se acepta ni se cierra.
+- **Historial de evaluaciones** (inicial, reevaluación, residual) de solo inserción (extensión de Prisma y trigger).
+- Plan de tratamiento con acciones (`QualityAction`), **mapa de calor** S × P y cierre con motivo sin acciones pendientes.
+
+### Indicadores y objetivos
+- Meta, umbral de alerta, sentido (mayor/menor es mejor), frecuencia (mensual, trimestral, semestral, anual),
+  proceso, responsable y objetivo del SGI asociado.
+- **Origen del dato**: manual o calculado con datos del sistema (cumplimiento de capacitación, calibración vigente,
+  quejas, excursiones, avance del plan de auditorías, CAPA a tiempo), que se propone al registrar la medición.
+- Medición por periodo (`2026-11`, `2026-T4`, `2026-S2`, `2026`), nunca futura; estado cumple / alerta / no cumple;
+  "no cumple" exige análisis; corregir un periodo exige motivo. QA crea la **CAPA** (origen Indicador).
+- Gráfico de tendencia con la línea de meta.
+
+### Revisión por la dirección (ISO 9001 9.3, ICH Q10)
+- Periodo revisado, reunión y participantes. **Fotografía de datos** del periodo: desviaciones, CAPA, cambios, quejas,
+  auditorías y hallazgos, proveedores, indicadores, riesgos, retiros, capacitación, calibración y excursiones.
+- **Entradas** (12, ISO 9001 9.3.2) y **salidas** obligatorias (conclusión sobre conveniencia, adecuación y eficacia;
+  decisiones de mejora; cambios; recursos). Acciones derivadas con seguimiento.
+- Envío firmado (Elaboró) y aprobación o devolución firmada por la alta dirección, distinta de quien la preparó.
+
+### Revisión anual de producto (RAP / PQR)
+- Una por producto y año, con datos del año: lotes recibidos y su estado, recepciones, cantidad despachada, quejas,
+  devoluciones y retiros.
+- Secciones de análisis (lotes, resultados de CC, desviaciones, cambios, estabilidad, quejas/devoluciones/retiros,
+  proveedores, validación, acciones previas, conclusión y recomendaciones). Envío firmado y aprobación de QA distinto.
+
+### Pendiente para fases posteriores
+- Vincular desviaciones y cambios a productos para alimentar la RAP automáticamente (F8: lotes de producción).
+- Exportación a PDF de la revisión por la dirección y de la RAP.
+
+## 19. Preguntas abiertas
+
+- Orden de las fases F8–F10 (propuesta: F8 Producción y laboratorio).
 - Modelos de datalogger en uso y si exponen una API para lecturas en tiempo real (hoy: CSV).
 - Periodos de retención de registros que fija QA.

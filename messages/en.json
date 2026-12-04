@@ -315,7 +315,10 @@
         "WAREHOUSE_MANAGE": "Warehouse: areas, readings, products, receipts, shipments and returns",
         "AUDIT_MANAGE": "Audits: plan and conduct audits and inspections",
         "SUPPLIER_MANAGE": "Suppliers and customers: register and update",
-        "TRAINING_MANAGE": "Training: courses, matrix and sessions"
+        "TRAINING_MANAGE": "Training: courses, matrix and sessions",
+        "SGI_MANAGE": "IMS: context, policy, indicators and management review",
+        "RISK_MANAGE": "Risks: record, assess and treat (ICH Q9)",
+        "MANAGEMENT_APPROVE": "Top management: approve the policy and management review"
       }
     },
     "resets": {
@@ -575,6 +578,48 @@
       "schedule": "Session scheduled",
       "complete": "Session completed",
       "cancel": "Session cancelled"
+    },
+    "context": {
+      "issue_create": "Context issue recorded",
+      "issue_update": "Context issue updated",
+      "party_create": "Interested party recorded",
+      "party_update": "Interested party updated"
+    },
+    "policy": {
+      "draft": "Policy draft",
+      "update": "Policy draft updated",
+      "supersede": "Policy superseded",
+      "approve": "Policy approved"
+    },
+    "risk": {
+      "create": "Risk recorded",
+      "assess": "Risk reassessed",
+      "update": "Risk updated",
+      "status": "Risk status changed"
+    },
+    "indicator": {
+      "create": "Indicator created",
+      "update": "Indicator updated",
+      "measure": "Measurement recorded",
+      "correct": "Measurement corrected"
+    },
+    "review": {
+      "create": "Management review created",
+      "snapshot": "Review data refreshed",
+      "save": "Management review saved",
+      "submit": "Review submitted for approval",
+      "approve": "Management review approved",
+      "return": "Review returned",
+      "cancel": "Review cancelled"
+    },
+    "apqr": {
+      "create": "Product quality review created",
+      "snapshot": "PQR data refreshed",
+      "save": "PQR saved",
+      "submit": "PQR submitted for approval",
+      "approve": "PQR approved",
+      "return": "PQR returned",
+      "cancel": "PQR cancelled"
     }
   },
   "auditGroups": {
@@ -606,7 +651,13 @@
     "audit": "Audits",
     "partner": "Suppliers and customers",
     "complaint": "Complaints",
-    "training": "Training"
+    "training": "Training",
+    "context": "Context",
+    "policy": "Policy",
+    "risk": "Risks",
+    "indicator": "Indicators",
+    "review": "Management review",
+    "apqr": "Product quality review"
   },
   "errors": {
     "unexpected": "An unexpected error occurred. Please try again.",
@@ -630,7 +681,7 @@
     "invalid_document_code": "Invalid code: use uppercase letters, numbers, dot or hyphen (2 to 40 characters).",
     "document_code_taken": "A document with that code already exists.",
     "invalid_user": "One of the selected users is invalid or inactive.",
-    "change_summary_required": "Describe the change (at least 5 characters).",
+    "change_summary_required": "Describe the changes from the previous version.",
     "document_obsolete": "The document is obsolete.",
     "version_in_progress": "There is already a version in progress for this document.",
     "version_not_editable": "This version can no longer be modified.",
@@ -710,7 +761,17 @@
     "course_code_taken": "A course with that code already exists.",
     "users_required": "Select at least one person.",
     "trainer_required": "Enter the trainer (internal or external).",
-    "score_required": "Enter the score of those who attended."
+    "score_required": "Enter the score of those who attended.",
+    "draft_exists": "There is already a draft in progress.",
+    "risk_score_invalid": "Severity, probability and detectability must be between 1 and 5.",
+    "high_risk_not_acceptable": "A high risk cannot be accepted or closed: treat it and reassess.",
+    "warning_invalid": "The warning threshold must be between the target and the unfavourable side.",
+    "invalid_indicator_code": "Invalid indicator code.",
+    "indicator_code_taken": "An indicator with that code already exists.",
+    "frequency_locked": "The frequency of an indicator with measurements cannot be changed.",
+    "invalid_period": "Invalid period for the indicator frequency.",
+    "review_incomplete": "Complete the required sections before submitting.",
+    "apqr_exists": "The annual review for that product and year already exists."
   },
   "fieldErrors": {
     "required": "Required.",
@@ -1061,7 +1122,8 @@
         "OOS": "OOS / OOT",
         "INSPECTION": "Regulatory inspection",
         "OTHER": "Other",
-        "PROFICIENCY": "Proficiency test"
+        "PROFICIENCY": "Proficiency test",
+        "INDICATOR": "Indicator"
       },
       "type": {
         "CORRECTIVE": "Corrective",
@@ -2059,6 +2121,433 @@
       "score": "Score",
       "passed": "Passed",
       "notes": "Notes"
+    }
+  },
+  "sgi": {
+    "dashboard": {
+      "title": "Management system status",
+      "indicatorsMet": "Indicators on target",
+      "indicatorsNotMet": "Indicators on warning or off target",
+      "highRisks": "High risks",
+      "pendingReviews": "Reviews to approve",
+      "policy": "Current policy",
+      "indicators": "Indicators"
+    },
+    "context": {
+      "showActive": "Show active only",
+      "showAll": "Show inactive too",
+      "swotTitle": "Internal and external issues (SWOT)",
+      "swot": {
+        "STRENGTH": "Strengths",
+        "WEAKNESS": "Weaknesses",
+        "OPPORTUNITY": "Opportunities",
+        "THREAT": "Threats"
+      },
+      "addIssue": "Add",
+      "edit": "Edit",
+      "inactive": "Inactive",
+      "partiesTitle": "Interested parties",
+      "addParty": "New interested party",
+      "noParties": "No interested parties.",
+      "partyType": {
+        "INTERNAL": "Internal",
+        "EXTERNAL": "External"
+      },
+      "fields": {
+        "type": "Type",
+        "process": "Related process",
+        "description": "Description",
+        "impact": "Impact on the IMS",
+        "standards": "Standards",
+        "active": "Active",
+        "name": "Interested party",
+        "partyType": "Type",
+        "needs": "Needs",
+        "expectations": "Expectations",
+        "response": "How they are addressed",
+        "monitoring": "Monitoring"
+      }
+    },
+    "policy": {
+      "versionN": "Version {n}",
+      "none": "There is no approved policy yet.",
+      "newVersion": "New version",
+      "saveDraft": "Save draft",
+      "approvedBy": "Approved by {name} on {date}",
+      "draft": "Draft",
+      "preparedBy": "Prepared by {name}",
+      "approve": "Approve policy",
+      "approveHelp": "Approved by top management, other than the author. The current version becomes superseded.",
+      "history": "Versions",
+      "status": {
+        "DRAFT": "Draft",
+        "APPROVED": "Current",
+        "SUPERSEDED": "Superseded"
+      },
+      "fields": {
+        "title": "Title",
+        "content": "Policy statement",
+        "objectives": "IMS objectives",
+        "changeSummary": "Summary of changes"
+      }
+    },
+    "risk": {
+      "heatmap": "Heat map (open risks)",
+      "new": "New risk",
+      "criteria": "Assessment criteria (ICH Q9 / FMEA)",
+      "criteriaText": "Severity, probability and detectability from 1 to 5 (detectability 5 = hard to detect). RPN = S × P × D.\nHigh: RPN ≥ 48, or severity 5 with probability ≥ 3. Medium: RPN ≥ 18. Low: the rest.\nA high risk cannot be accepted without treatment; it is closed only after reassessment and with no pending actions.",
+      "empty": "No risks recorded.",
+      "edit": "Edit",
+      "changeStatus": "Change status",
+      "data": "Risk description",
+      "actionPlan": "Treatment plan",
+      "assessments": "Assessment history",
+      "reassess": "Reassess",
+      "scaleHelp": {
+        "severity": "1 no impact · 5 serious patient harm",
+        "probability": "1 remote · 5 almost certain",
+        "detectability": "1 always detected · 5 undetectable"
+      },
+      "category": {
+        "PRODUCT_QUALITY": "Product quality",
+        "PATIENT_SAFETY": "Patient safety",
+        "DATA_INTEGRITY": "Data integrity",
+        "GDP": "Storage and distribution",
+        "SUPPLY": "Supply",
+        "OCCUPATIONAL": "Occupational health and safety",
+        "ENVIRONMENTAL": "Environmental",
+        "BUSINESS": "Business"
+      },
+      "treatment": {
+        "MITIGATE": "Mitigate",
+        "AVOID": "Avoid",
+        "TRANSFER": "Transfer",
+        "ACCEPT": "Accept"
+      },
+      "level": {
+        "HIGH": "High",
+        "MEDIUM": "Medium",
+        "LOW": "Low"
+      },
+      "status": {
+        "OPEN": "Open",
+        "MONITORING": "Monitoring",
+        "CLOSED": "Closed"
+      },
+      "kind": {
+        "INITIAL": "Initial assessment",
+        "REASSESSMENT": "Reassessment",
+        "RESIDUAL": "Residual risk"
+      },
+      "fields": {
+        "code": "Code",
+        "title": "Risk",
+        "process": "Process",
+        "category": "Category",
+        "hazard": "Hazard / cause",
+        "effect": "Effect / consequence",
+        "currentControls": "Current controls",
+        "treatment": "Treatment",
+        "owner": "Owner",
+        "reviewDate": "Next review",
+        "severity": "Severity",
+        "probability": "Probability",
+        "detectability": "Detectability",
+        "rpn": "RPN",
+        "level": "Level",
+        "status": "Status",
+        "rationale": "Assessment rationale",
+        "reason": "Reason",
+        "kind": "Assessment type"
+      }
+    },
+    "indicator": {
+      "noData": "No measurements",
+      "new": "New indicator",
+      "empty": "No indicators.",
+      "auto": "Automatic",
+      "inactive": "Inactive",
+      "measure": "Record measurement",
+      "suggested": "Value calculated from system data for {period}: {value}. You can adjust it before saving.",
+      "edit": "Edit",
+      "data": "Indicator sheet",
+      "trend": "Trend (last 12 periods)",
+      "chartLabel": "Trend of indicator {code} against target",
+      "measurements": "Measurements",
+      "createCapa": "Create CAPA",
+      "commentHelp": "Required if off target (cause analysis).",
+      "reasonHelp": "Only to correct an already recorded period.",
+      "warningHelp": "Between the target and the unfavourable side.",
+      "periodHelp": {
+        "MONTHLY": "Format YYYY-MM (e.g. 2026-11)",
+        "QUARTERLY": "Format YYYY-T1…T4 (e.g. 2026-T4)",
+        "SEMIANNUAL": "Format YYYY-S1 or YYYY-S2",
+        "ANNUAL": "Format YYYY"
+      },
+      "frequency": {
+        "MONTHLY": "Monthly",
+        "QUARTERLY": "Quarterly",
+        "SEMIANNUAL": "Half-yearly",
+        "ANNUAL": "Annual"
+      },
+      "direction": {
+        "HIGHER_BETTER": "Higher is better",
+        "LOWER_BETTER": "Lower is better"
+      },
+      "source": {
+        "MANUAL": "Manual",
+        "TRAINING_COMPLIANCE": "Training compliance (%)",
+        "CALIBRATION_COMPLIANCE": "Equipment with valid calibration (%)",
+        "COMPLAINTS_RECEIVED": "Complaints received",
+        "TEMPERATURE_EXCURSIONS": "Temperature excursions",
+        "AUDIT_PLAN_PROGRESS": "Audit plan progress (%)",
+        "CAPA_ON_TIME": "CAPA closed on time (%)"
+      },
+      "status": {
+        "MET": "On target",
+        "WARNING": "Warning",
+        "NOT_MET": "Off target"
+      },
+      "fields": {
+        "code": "Code",
+        "name": "Indicator",
+        "objective": "Related IMS objective",
+        "process": "Process",
+        "owner": "Owner",
+        "formula": "Calculation formula",
+        "unit": "Unit",
+        "frequency": "Frequency",
+        "direction": "Direction",
+        "target": "Target",
+        "warning": "Warning threshold",
+        "source": "Data source",
+        "standards": "Standards",
+        "active": "Active indicator",
+        "reason": "Reason",
+        "lastPeriod": "Last period",
+        "lastValue": "Last value",
+        "status": "Status",
+        "period": "Period",
+        "value": "Value",
+        "comment": "Analysis / comment"
+      }
+    },
+    "review": {
+      "new": "New review",
+      "empty": "No management reviews.",
+      "cancel": "Cancel",
+      "data": "Meeting",
+      "snapshotTitle": "System data for the period",
+      "refresh": "Refresh data",
+      "generatedAt": "Data taken on {date}",
+      "inputsOutputs": "Review inputs and outputs",
+      "inputs": "Inputs",
+      "outputs": "Outputs (decisions)",
+      "save": "Save",
+      "actions": "Resulting actions",
+      "submit": "Submit for approval",
+      "submitHelp": "Requires the four outputs and at least half of the inputs. The data snapshot is locked with the signature.",
+      "decision": "Top management approval",
+      "approve": "Approve",
+      "return": "Return",
+      "status": {
+        "IN_PREPARATION": "In preparation",
+        "PENDING_APPROVAL": "Pending approval",
+        "APPROVED": "Approved",
+        "CANCELLED": "Cancelled"
+      },
+      "input": {
+        "previousActions": "Status of actions from previous reviews",
+        "contextChanges": "Changes in context and interested parties",
+        "customerFeedback": "Customer satisfaction and complaints",
+        "objectivesPerformance": "Achievement of objectives and indicators",
+        "processPerformance": "Process performance and product conformity",
+        "nonconformities": "Nonconformities, deviations and CAPA",
+        "monitoringResults": "Monitoring and measurement results",
+        "auditResults": "Audit and inspection results",
+        "supplierPerformance": "External provider performance",
+        "resourcesAdequacy": "Adequacy of resources",
+        "risksOpportunities": "Effectiveness of actions on risks and opportunities",
+        "improvementOpportunities": "Improvement opportunities"
+      },
+      "output": {
+        "conclusions": "Conclusion on the suitability, adequacy and effectiveness of the IMS",
+        "improvementDecisions": "Improvement decisions",
+        "systemChanges": "Changes needed in the IMS",
+        "resourceNeeds": "Resource needs"
+      },
+      "fields": {
+        "code": "Code",
+        "title": "Title",
+        "period": "Period reviewed",
+        "periodFrom": "From",
+        "periodTo": "To",
+        "meetingDate": "Meeting date",
+        "participants": "Participants",
+        "status": "Status",
+        "preparedBy": "Prepared by",
+        "approvedBy": "Approved by",
+        "comment": "Comment",
+        "reason": "Reason"
+      },
+      "snapshot": {
+        "deviations": {
+          "title": "Deviations detected",
+          "total": "Total",
+          "MINOR": "Minor",
+          "MAJOR": "Major",
+          "CRITICAL": "Critical",
+          "UNCLASSIFIED": "Unclassified",
+          "open": "Open"
+        },
+        "capa": {
+          "title": "CAPA",
+          "opened": "Opened in the period",
+          "closed": "Closed in the period",
+          "onTimePct": "Closed on time (%)",
+          "overdue": "Overdue today"
+        },
+        "changes": {
+          "title": "Change control",
+          "total": "Requested",
+          "closed": "Closed"
+        },
+        "complaints": {
+          "title": "Complaints",
+          "total": "Received",
+          "justified": "Justified",
+          "adverseEvents": "Adverse events"
+        },
+        "audits": {
+          "title": "Audits",
+          "planned": "Planned",
+          "closed": "Closed",
+          "authority": "Regulatory inspections",
+          "CRITICAL": "Critical findings",
+          "MAJOR": "Major findings",
+          "MINOR": "Minor findings",
+          "OBSERVATION": "Observations",
+          "OPPORTUNITY": "Improvement opportunities"
+        },
+        "suppliers": {
+          "title": "Suppliers (current status)",
+          "APPROVED": "Approved",
+          "CONDITIONAL": "Conditional",
+          "PENDING": "Pending",
+          "SUSPENDED": "Suspended",
+          "DISQUALIFIED": "Disqualified"
+        },
+        "indicators": {
+          "title": "Indicator measurements",
+          "MET": "On target",
+          "WARNING": "Warning",
+          "NOT_MET": "Off target"
+        },
+        "risks": {
+          "title": "Open risks",
+          "HIGH": "High",
+          "MEDIUM": "Medium",
+          "LOW": "Low"
+        },
+        "recalls": {
+          "title": "Recalls",
+          "real": "Actual",
+          "mock": "Mock recalls"
+        },
+        "trainingCompliancePct": {
+          "title": "Training",
+          "value": "Matrix compliance (%)"
+        },
+        "calibrationCompliancePct": {
+          "title": "Metrology",
+          "value": "Equipment with valid calibration (%)"
+        },
+        "excursions": {
+          "title": "Storage",
+          "value": "Temperature excursions"
+        },
+        "previousActionsPending": {
+          "title": "Previous reviews",
+          "value": "Pending actions"
+        }
+      }
+    },
+    "apqr": {
+      "new": "New annual review",
+      "empty": "No product quality reviews.",
+      "cancel": "Cancel",
+      "data": "Product",
+      "snapshotTitle": "Product data for the year",
+      "refresh": "Refresh data",
+      "complaintCodes": "Complaints",
+      "recallCodes": "Recalls",
+      "sectionsTitle": "Analysis",
+      "save": "Save",
+      "submit": "Submit for approval",
+      "submitHelp": "Requires the batch summary, quality results, deviations, complaints/returns/recalls and conclusion.",
+      "decision": "Quality Assurance approval",
+      "approve": "Approve",
+      "return": "Return",
+      "section": {
+        "batchesSummary": "Batches manufactured, received, released and rejected",
+        "qualityResults": "Quality control results (OOS/OOT, trends)",
+        "deviations": "Deviations and investigations",
+        "changes": "Process and method changes",
+        "stability": "Stability programme",
+        "complaintsReturnsRecalls": "Complaints, returns and recalls",
+        "suppliers": "Materials and suppliers",
+        "equipmentValidation": "Qualification and validation status",
+        "previousActions": "Actions from the previous review",
+        "conclusion": "Conclusion on process consistency",
+        "recommendations": "Recommendations and actions"
+      },
+      "fields": {
+        "code": "Code",
+        "product": "Product",
+        "year": "Year",
+        "status": "Status",
+        "reason": "Reason",
+        "registration": "Marketing authorisation",
+        "preparedBy": "Prepared by",
+        "approvedBy": "Approved by",
+        "comment": "Comment"
+      },
+      "snapshot": {
+        "lots": {
+          "title": "Lots received in the year",
+          "received": "Lots",
+          "RELEASED": "Released",
+          "QUARANTINE": "In quarantine",
+          "REJECTED": "Rejected",
+          "RECALLED": "Recalled"
+        },
+        "receipts": {
+          "title": "Receipts",
+          "total": "Total",
+          "RELEASED": "Released",
+          "QUARANTINE": "In quarantine",
+          "REJECTED": "Rejected"
+        },
+        "shippedQuantity": {
+          "title": "Distribution",
+          "value": "Quantity shipped"
+        },
+        "complaints": {
+          "title": "Complaints",
+          "total": "Received",
+          "justified": "Justified",
+          "codes": "Records"
+        },
+        "returns": {
+          "title": "Returns",
+          "total": "Records",
+          "quantity": "Quantity returned"
+        },
+        "recalls": {
+          "title": "Recalls",
+          "value": "Recalls and mock recalls"
+        }
+      }
     }
   }
 }

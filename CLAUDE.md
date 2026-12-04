@@ -60,7 +60,8 @@ src/
   components/layout/     # TopNav, AreaMenu, Breadcrumbs, LanguageSwitcher, InstallPwaButton, UserMenu
   features/<modulo>/     # service.ts (lógica testeable) · actions.ts ("use server") · components/
                          # documents, deviations, capa, change-control, quality (compartido), metrology, warehouse,
-                         # audits, partners, complaints, training
+                         # audits, partners, complaints, training, context, policy, risks, indicators,
+                         # reviews (revisión por la dirección), product-reviews (RAP)
   server/
     db/client.ts         # PrismaClient singleton (uso restringido)
     db/tenant-client.ts  # createTenantClient(): extensión Prisma + TENANT_MODELS
@@ -179,6 +180,10 @@ una persona (`rm prisma/generated/sqlite/dev.db && npm run db:setup`).
 18. **Auditorías, quejas y CAPA**: las CAPA de hallazgos y quejas se vinculan por `source` + `sourceReference`
     (código del hallazgo o de la queja); el cierre comprueba que existan. Puntuación de listas, evaluación de
     proveedores y vigencia de capacitación solo en los `rules.ts` de cada feature (probados en `tests/unit`).
+19. **Dirección y riesgos**: nivel de riesgo y estado de indicadores solo en `features/risks/rules.ts` y
+    `features/indicators/rules.ts`. `RiskAssessment` es de solo inserción. Las revisiones (dirección y RAP) guardan
+    una fotografía de datos (`features/reviews/snapshots.ts`) que se firma con el contenido; las acciones de
+    riesgos y revisiones van en `QualityAction` (`riskId`/`reviewId`) mediante `actions-service.ts`.
 
 ## Convenciones de código
 
@@ -209,13 +214,14 @@ resuelve su propia solicitud de clave ni cambia su propio rol/estado.
 | `OTRA` | `admin` | ADMIN_EMPRESA | igual (solo para pruebas de aislamiento) |
 
 Permisos GMP del seed: `admin` → `DOC_MANAGE` + `DOC_APPROVE` + `QA_APPROVE` + `METROLOGY_APPROVE` +
-`AUDIT_MANAGE` + `SUPPLIER_MANAGE` + `TRAINING_MANAGE`; `metrologia` → `DOC_MANAGE` + `METROLOGY_MANAGE`;
-`calidad` → `QA_APPROVE` + `METROLOGY_APPROVE` + `AUDIT_MANAGE`;
+`AUDIT_MANAGE` + `SUPPLIER_MANAGE` + `TRAINING_MANAGE` + `SGI_MANAGE` + `RISK_MANAGE` + `MANAGEMENT_APPROVE`;
+`metrologia` → `DOC_MANAGE` + `METROLOGY_MANAGE`; `calidad` → `QA_APPROVE` + `METROLOGY_APPROVE` + `AUDIT_MANAGE` +
+`SGI_MANAGE` + `RISK_MANAGE`;
 `bodega` → `WAREHOUSE_MANAGE`.
 El seed crea 4 equipos de ejemplo en PROPHAR (balanza, termohigrómetro vencido, juego de pesas patrón y pHmetro),
 4 áreas de almacén (ALM-01, cámara fría CF-02 con el termohigrómetro como sensor, cuarentena y devoluciones) y 2 productos
-(PT-0002 de cadena de frío), 4 proveedores/clientes de ejemplo (pendientes de calificación) y 4 cursos de
-capacitación. Volver a ejecutar el seed añade los permisos de referencia que falten (no quita ninguno).
+(PT-0002 de cadena de frío), 4 proveedores/clientes de ejemplo (pendientes de calificación), 4 cursos de
+capacitación, 5 indicadores calculados (responsable `calidad`) y 5 partes interesadas. Volver a ejecutar el seed añade los permisos de referencia que falten (no quita ninguno).
 Circuitos de ejemplo: metrología elabora/investiga, calidad revisa o verifica, admin aprueba; bodega registra
 recepciones, lecturas y despachos, y calidad libera, evalúa excursiones y gestiona retiros.
 

@@ -20,7 +20,10 @@ export type CodedModel =
   | "audit"
   | "partner"
   | "complaint"
-  | "trainingSession";
+  | "trainingSession"
+  | "risk"
+  | "managementReview"
+  | "productReview";
 
 type CodeDelegate = {
   findFirst(args: {

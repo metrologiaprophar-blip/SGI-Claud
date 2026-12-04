@@ -121,6 +121,7 @@ enum CapaSource {
   OOS
   INSPECTION
   PROFICIENCY
+  INDICATOR
   OTHER
 }
 
@@ -647,6 +648,8 @@ model QualityAction {
   organizationId  String
   capaId          String?
   changeControlId String?
+  riskId          String?
+  reviewId        String?
   description     String
   responsibleId   String
   dueDate         DateTime
@@ -656,9 +659,11 @@ model QualityAction {
   completedById   String?
   createdAt       DateTime     @default(now())
 
-  capa          Capa?          @relation(fields: [capaId], references: [id])
-  changeControl ChangeControl? @relation(fields: [changeControlId], references: [id])
-  responsible   User           @relation("ActionResponsible", fields: [responsibleId], references: [id])
+  capa          Capa?             @relation(fields: [capaId], references: [id])
+  changeControl ChangeControl?    @relation(fields: [changeControlId], references: [id])
+  risk          Risk?             @relation(fields: [riskId], references: [id])
+  review        ManagementReview? @relation(fields: [reviewId], references: [id])
+  responsible   User              @relation("ActionResponsible", fields: [responsibleId], references: [id])
 
   @@index([organizationId, responsibleId, status])
 }
@@ -1406,4 +1411,291 @@ model TrainingAttendance {
 
   @@unique([organizationId, sessionId, userId])
   @@index([organizationId, userId])
+}
+
+// ───────────────────────────── Fase 7: dirección, riesgos e indicadores ─────────────────────────────
+
+enum SwotType {
+  STRENGTH
+  WEAKNESS
+  OPPORTUNITY
+  THREAT
+}
+
+/// Cuestión interna o externa del contexto de la organización (FODA, ISO 9001 4.1).
+model ContextIssue {
+  id             String   @id @default(cuid())
+  organizationId String
+  type           SwotType
+  description    String
+  impact         String?
+  processId      String?
+  standards      Json
+  active         Boolean  @default(true)
+  createdById    String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([organizationId, type])
+}
+
+enum PartyType {
+  INTERNAL
+  EXTERNAL
+}
+
+/// Parte interesada con sus necesidades y expectativas (ISO 9001/14001/45001 4.2).
+model InterestedParty {
+  id             String    @id @default(cuid())
+  organizationId String
+  name           String
+  type           PartyType
+  needs          String
+  expectations   String?
+  response       String?
+  monitoring     String?
+  standards      Json
+  active         Boolean   @default(true)
+  createdById    String
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([organizationId])
+}
+
+enum PolicyStatus {
+  DRAFT
+  APPROVED
+  SUPERSEDED
+}
+
+/// Política del sistema de gestión integrado, versionada; la aprobada vigente es única.
+model PolicyVersion {
+  id             String       @id @default(cuid())
+  organizationId String
+  version        Int
+  title          String
+  content        String
+  objectives     String?
+  changeSummary  String?
+  status         PolicyStatus @default(DRAFT)
+  preparedById   String
+  approvedById   String?
+  approvedAt     DateTime?
+  createdAt      DateTime     @default(now())
+
+  @@unique([organizationId, version])
+  @@index([organizationId, status])
+}
+
+enum RiskCategory {
+  PRODUCT_QUALITY
+  PATIENT_SAFETY
+  DATA_INTEGRITY
+  GDP
+  SUPPLY
+  OCCUPATIONAL
+  ENVIRONMENTAL
+  BUSINESS
+}
+
+enum RiskTreatment {
+  ACCEPT
+  MITIGATE
+  TRANSFER
+  AVOID
+}
+
+enum RiskStatus {
+  OPEN
+  MONITORING
+  CLOSED
+}
+
+enum AssessmentKind {
+  INITIAL
+  REASSESSMENT
+  RESIDUAL
+}
+
+/// Riesgo (gestión de riesgos de calidad ICH Q9, AMFE: severidad × probabilidad × detectabilidad).
+model Risk {
+  id              String        @id @default(cuid())
+  organizationId  String
+  code            String
+  title           String
+  processId       String
+  category        RiskCategory
+  hazard          String
+  effect          String
+  currentControls String?
+  severity        Int
+  probability     Int
+  detectability   Int
+  rpn             Int
+  level           RiskLevel
+  treatment       RiskTreatment
+  ownerId         String
+  status          RiskStatus    @default(OPEN)
+  reviewDate      DateTime?
+  closeReason     String?
+  closedAt        DateTime?
+  createdById     String
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  assessments RiskAssessment[]
+  actions     QualityAction[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+}
+
+/// Evaluación del riesgo (inicial, reevaluación, residual). Historial de solo inserción.
+model RiskAssessment {
+  id             String         @id @default(cuid())
+  organizationId String
+  riskId         String
+  kind           AssessmentKind
+  severity       Int
+  probability    Int
+  detectability  Int
+  rpn            Int
+  level          RiskLevel
+  rationale      String
+  assessedById   String
+  assessedAt     DateTime       @default(now())
+
+  risk Risk @relation(fields: [riskId], references: [id])
+
+  @@index([organizationId, riskId])
+}
+
+enum IndicatorFrequency {
+  MONTHLY
+  QUARTERLY
+  SEMIANNUAL
+  ANNUAL
+}
+
+enum IndicatorDirection {
+  HIGHER_BETTER
+  LOWER_BETTER
+}
+
+enum IndicatorSource {
+  MANUAL
+  TRAINING_COMPLIANCE
+  CALIBRATION_COMPLIANCE
+  COMPLAINTS_RECEIVED
+  TEMPERATURE_EXCURSIONS
+  AUDIT_PLAN_PROGRESS
+  CAPA_ON_TIME
+}
+
+enum MeasurementStatus {
+  MET
+  WARNING
+  NOT_MET
+}
+
+/// Indicador de desempeño u objetivo del SGI con su meta, umbral de alerta y frecuencia.
+model Indicator {
+  id             String             @id @default(cuid())
+  organizationId String
+  code           String
+  name           String
+  objective      String?
+  processId      String
+  standards      Json
+  unit           String
+  formula        String
+  frequency      IndicatorFrequency
+  direction      IndicatorDirection
+  target         Float
+  warning        Float?
+  source         IndicatorSource    @default(MANUAL)
+  ownerId        String
+  active         Boolean            @default(true)
+  createdAt      DateTime           @default(now())
+
+  measurements IndicatorMeasurement[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId])
+}
+
+/// Medición de un periodo ("2026-11", "2026-T4", "2026-S2", "2026"); corregirla exige motivo.
+model IndicatorMeasurement {
+  id             String            @id @default(cuid())
+  organizationId String
+  indicatorId    String
+  period         String
+  value          Float
+  status         MeasurementStatus
+  comment        String?
+  recordedById   String
+  recordedAt     DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  indicator Indicator @relation(fields: [indicatorId], references: [id])
+
+  @@unique([organizationId, indicatorId, period])
+  @@index([organizationId, indicatorId])
+}
+
+enum ReviewStatus {
+  IN_PREPARATION
+  PENDING_APPROVAL
+  APPROVED
+  CANCELLED
+}
+
+/// Revisión por la dirección (ISO 9001 9.3, ICH Q10): entradas, salidas y acciones; aprobada con firma.
+model ManagementReview {
+  id             String       @id @default(cuid())
+  organizationId String
+  code           String
+  title          String
+  periodFrom     DateTime
+  periodTo       DateTime
+  meetingDate    DateTime
+  participants   String
+  status         ReviewStatus @default(IN_PREPARATION)
+  snapshot       Json?
+  inputs         Json
+  outputs        Json
+  preparedById   String
+  approvedById   String?
+  approvedAt     DateTime?
+  returnComment  String?
+  cancelReason   String?
+  createdAt      DateTime     @default(now())
+
+  actions QualityAction[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+}
+
+/// Revisión anual de producto (RAP / PQR, GMP): datos del año, análisis por sección y aprobación de QA.
+model ProductReview {
+  id             String       @id @default(cuid())
+  organizationId String
+  code           String
+  productId      String
+  year           Int
+  status         ReviewStatus @default(IN_PREPARATION)
+  snapshot       Json?
+  sections       Json
+  preparedById   String
+  approvedById   String?
+  approvedAt     DateTime?
+  returnComment  String?
+  cancelReason   String?
+  createdAt      DateTime     @default(now())
+
+  @@unique([organizationId, code])
+  @@unique([organizationId, productId, year])
+  @@index([organizationId, status])
 }

@@ -301,6 +301,111 @@ async function seedPartnersAndTraining(organizationId: string, createdById: stri
   }
 }
 
+/** Indicadores del SGI (calculados con datos del sistema) y partes interesadas de ejemplo (F7). */
+async function seedManagement(organizationId: string, ownerId: string) {
+  const gc = await prisma.process.findFirst({ where: { organizationId, code: "GC" } });
+  if (gc && (await prisma.indicator.count({ where: { organizationId } })) === 0) {
+    const base = { organizationId, processId: gc.id, ownerId, standards: ["GMP", "ISO9001"] };
+    const indicators = [
+      {
+        code: "IND-CAP",
+        name: "Cumplimiento de la matriz de capacitación",
+        unit: "%",
+        formula: "Requisitos vigentes / requisitos asignados × 100",
+        frequency: "QUARTERLY" as const,
+        direction: "HIGHER_BETTER" as const,
+        target: 95,
+        warning: 85,
+        source: "TRAINING_COMPLIANCE" as const,
+        objective: "Personal competente y con capacitación vigente",
+      },
+      {
+        code: "IND-CAL",
+        name: "Equipos con calibración vigente",
+        unit: "%",
+        formula: "Equipos con calibración vigente / equipos que la requieren × 100",
+        frequency: "MONTHLY" as const,
+        direction: "HIGHER_BETTER" as const,
+        target: 100,
+        warning: 95,
+        source: "CALIBRATION_COMPLIANCE" as const,
+        standards: ["GMP", "ISO17025"],
+      },
+      {
+        code: "IND-QJA",
+        name: "Quejas de producto recibidas",
+        unit: "quejas",
+        formula: "Número de quejas registradas en el periodo",
+        frequency: "QUARTERLY" as const,
+        direction: "LOWER_BETTER" as const,
+        target: 2,
+        warning: 4,
+        source: "COMPLAINTS_RECEIVED" as const,
+      },
+      {
+        code: "IND-EXC",
+        name: "Excursiones de temperatura",
+        unit: "excursiones",
+        formula: "Número de excursiones abiertas en el periodo",
+        frequency: "MONTHLY" as const,
+        direction: "LOWER_BETTER" as const,
+        target: 0,
+        warning: 1,
+        source: "TEMPERATURE_EXCURSIONS" as const,
+        standards: ["BPADT", "GMP"],
+      },
+      {
+        code: "IND-CAPA",
+        name: "CAPA cerradas a tiempo",
+        unit: "%",
+        formula: "CAPA cerradas antes de la fecha objetivo / CAPA cerradas × 100",
+        frequency: "QUARTERLY" as const,
+        direction: "HIGHER_BETTER" as const,
+        target: 90,
+        warning: 75,
+        source: "CAPA_ON_TIME" as const,
+      },
+    ];
+    for (const i of indicators) await prisma.indicator.create({ data: { ...base, ...i } });
+  }
+  if ((await prisma.interestedParty.count({ where: { organizationId } })) === 0) {
+    const parties = [
+      {
+        name: "Pacientes",
+        type: "EXTERNAL" as const,
+        needs: "Medicamentos seguros, eficaces y de calidad",
+        standards: ["GMP", "BPADT"],
+      },
+      {
+        name: "ARCSA (autoridad sanitaria)",
+        type: "EXTERNAL" as const,
+        needs: "Cumplimiento de BPM, BPADT y registros sanitarios",
+        standards: ["GMP", "BPADT"],
+      },
+      {
+        name: "Clientes (distribuidoras, farmacias, hospitales)",
+        type: "EXTERNAL" as const,
+        needs: "Entregas a tiempo y en condiciones de almacenamiento",
+        standards: ["ISO9001", "BPADT"],
+      },
+      {
+        name: "Trabajadores",
+        type: "INTERNAL" as const,
+        needs: "Condiciones de trabajo seguras y capacitación",
+        standards: ["ISO45001"],
+      },
+      {
+        name: "Comunidad y autoridad ambiental",
+        type: "EXTERNAL" as const,
+        needs: "Gestión adecuada de residuos y emisiones",
+        standards: ["ISO14001"],
+      },
+    ];
+    for (const p of parties)
+      await prisma.interestedParty.create({ data: { organizationId, createdById: ownerId, ...p } });
+  }
+}
+
 async function upsertUser(
   organizationId: string,
   u: { username: string; fullName: string; role: Role; jobTitle?: string; email?: string },
@@ -427,13 +532,23 @@ async function main() {
     "AUDIT_MANAGE",
     "SUPPLIER_MANAGE",
     "TRAINING_MANAGE",
+    "SGI_MANAGE",
+    "RISK_MANAGE",
+    "MANAGEMENT_APPROVE",
   ]);
   await grant(byName("PROPHAR", "metrologia")!, ["DOC_MANAGE", "METROLOGY_MANAGE"]);
-  await grant(byName("PROPHAR", "calidad")!, ["QA_APPROVE", "METROLOGY_APPROVE", "AUDIT_MANAGE"]);
+  await grant(byName("PROPHAR", "calidad")!, [
+    "QA_APPROVE",
+    "METROLOGY_APPROVE",
+    "AUDIT_MANAGE",
+    "SGI_MANAGE",
+    "RISK_MANAGE",
+  ]);
   await seedEquipment(prophar.id, byName("PROPHAR", "metrologia")!);
   await grant(byName("PROPHAR", "bodega")!, ["WAREHOUSE_MANAGE"]);
   await seedWarehouse(prophar.id, byName("PROPHAR", "bodega")!);
   await seedPartnersAndTraining(prophar.id, byName("PROPHAR", "admin")!);
+  await seedManagement(prophar.id, byName("PROPHAR", "calidad")!);
   await grant(byName("OTRA", "admin")!, ["DOC_MANAGE", "DOC_APPROVE", "QA_APPROVE"]);
 
   console.log("\nSeed completado:");

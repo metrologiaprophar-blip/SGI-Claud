@@ -32,6 +32,7 @@ function createClient() {
     name: "append-only",
     query: {
       electronicSignature: appendOnly("ElectronicSignature"),
+      riskAssessment: appendOnly("RiskAssessment"),
       // Lecturas ambientales: registro original. Solo se permite vincularlas a su excursión.
       environmentalReading: {
         delete: () => {

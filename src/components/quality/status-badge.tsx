@@ -39,6 +39,17 @@ const TONES: Record<string, Tone> = {
   EXPIRING: "warning",
   EXPIRED: "danger",
   OVERDUE: "danger",
+  // SGI
+  MET: "success",
+  WARNING: "warning",
+  NOT_MET: "danger",
+  HIGH: "danger",
+  MEDIUM: "warning",
+  LOW: "success",
+  MONITORING: "brand",
+  IN_PREPARATION: "neutral",
+  PENDING_APPROVAL: "warning",
+  SUPERSEDED: "neutral",
   // Comunes
   CLOSED: "success",
   CANCELLED: "neutral",

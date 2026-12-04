@@ -315,7 +315,10 @@
         "WAREHOUSE_MANAGE": "Armazém: áreas, leituras, produtos, recebimentos, expedições e devoluções",
         "AUDIT_MANAGE": "Auditorias: planejar e executar auditorias e inspeções",
         "SUPPLIER_MANAGE": "Fornecedores e clientes: registrar e atualizar",
-        "TRAINING_MANAGE": "Treinamento: cursos, matriz e sessões"
+        "TRAINING_MANAGE": "Treinamento: cursos, matriz e sessões",
+        "SGI_MANAGE": "SGI: contexto, política, indicadores e análise crítica",
+        "RISK_MANAGE": "Riscos: registrar, avaliar e tratar (ICH Q9)",
+        "MANAGEMENT_APPROVE": "Alta direção: aprovar a política e a análise crítica"
       }
     },
     "resets": {
@@ -575,6 +578,48 @@
       "schedule": "Sessão programada",
       "complete": "Sessão realizada",
       "cancel": "Sessão cancelada"
+    },
+    "context": {
+      "issue_create": "Questão de contexto registrada",
+      "issue_update": "Questão de contexto alterada",
+      "party_create": "Parte interessada registrada",
+      "party_update": "Parte interessada alterada"
+    },
+    "policy": {
+      "draft": "Rascunho de política",
+      "update": "Rascunho de política alterado",
+      "supersede": "Política substituída",
+      "approve": "Política aprovada"
+    },
+    "risk": {
+      "create": "Risco registrado",
+      "assess": "Risco reavaliado",
+      "update": "Risco alterado",
+      "status": "Situação do risco alterada"
+    },
+    "indicator": {
+      "create": "Indicador criado",
+      "update": "Indicador alterado",
+      "measure": "Medição registrada",
+      "correct": "Medição corrigida"
+    },
+    "review": {
+      "create": "Análise crítica criada",
+      "snapshot": "Dados da revisão atualizados",
+      "save": "Análise crítica salva",
+      "submit": "Revisão enviada para aprovação",
+      "approve": "Análise crítica aprovada",
+      "return": "Revisão devolvida",
+      "cancel": "Revisão cancelada"
+    },
+    "apqr": {
+      "create": "Revisão anual de produto criada",
+      "snapshot": "Dados da RAP atualizados",
+      "save": "RAP salva",
+      "submit": "RAP enviada para aprovação",
+      "approve": "RAP aprovada",
+      "return": "RAP devolvida",
+      "cancel": "RAP cancelada"
     }
   },
   "auditGroups": {
@@ -606,7 +651,13 @@
     "audit": "Auditorias",
     "partner": "Fornecedores e clientes",
     "complaint": "Reclamações",
-    "training": "Treinamento"
+    "training": "Treinamento",
+    "context": "Contexto",
+    "policy": "Política",
+    "risk": "Riscos",
+    "indicator": "Indicadores",
+    "review": "Análise crítica",
+    "apqr": "Revisão anual de produto"
   },
   "errors": {
     "unexpected": "Ocorreu um erro inesperado. Tente novamente.",
@@ -630,7 +681,7 @@
     "invalid_document_code": "Código inválido: use maiúsculas, números, ponto ou hífen (2 a 40 caracteres).",
     "document_code_taken": "Já existe um documento com esse código.",
     "invalid_user": "Um dos usuários selecionados é inválido ou está inativo.",
-    "change_summary_required": "Descreva a alteração (mínimo de 5 caracteres).",
+    "change_summary_required": "Descreva as alterações em relação à versão anterior.",
     "document_obsolete": "O documento é obsoleto.",
     "version_in_progress": "Já existe uma versão em andamento para este documento.",
     "version_not_editable": "Esta versão não pode mais ser alterada.",
@@ -710,7 +761,17 @@
     "course_code_taken": "Já existe um curso com esse código.",
     "users_required": "Selecione ao menos uma pessoa.",
     "trainer_required": "Informe o instrutor (interno ou externo).",
-    "score_required": "Registre a nota de quem compareceu."
+    "score_required": "Registre a nota de quem compareceu.",
+    "draft_exists": "Já existe um rascunho em andamento.",
+    "risk_score_invalid": "Severidade, probabilidade e detectabilidade devem estar entre 1 e 5.",
+    "high_risk_not_acceptable": "Um risco alto não é aceito nem encerrado: trate-o e reavalie.",
+    "warning_invalid": "O limite de alerta deve estar entre a meta e o lado desfavorável.",
+    "invalid_indicator_code": "Código de indicador inválido.",
+    "indicator_code_taken": "Já existe um indicador com esse código.",
+    "frequency_locked": "Não é possível alterar a frequência de um indicador com medições.",
+    "invalid_period": "Período inválido para a frequência do indicador.",
+    "review_incomplete": "Complete as seções obrigatórias antes de enviar.",
+    "apqr_exists": "Já existe a revisão anual desse produto e ano."
   },
   "fieldErrors": {
     "required": "Obrigatório.",
@@ -1061,7 +1122,8 @@
         "OOS": "OOS / OOT",
         "INSPECTION": "Inspeção da autoridade",
         "OTHER": "Outro",
-        "PROFICIENCY": "Ensaio de proficiência"
+        "PROFICIENCY": "Ensaio de proficiência",
+        "INDICATOR": "Indicador"
       },
       "type": {
         "CORRECTIVE": "Corretiva",
@@ -2059,6 +2121,433 @@
       "score": "Nota",
       "passed": "Aprovado",
       "notes": "Observações"
+    }
+  },
+  "sgi": {
+    "dashboard": {
+      "title": "Situação do sistema de gestão",
+      "indicatorsMet": "Indicadores que cumprem",
+      "indicatorsNotMet": "Indicadores em alerta ou sem cumprir",
+      "highRisks": "Riscos altos",
+      "pendingReviews": "Revisões a aprovar",
+      "policy": "Política vigente",
+      "indicators": "Indicadores"
+    },
+    "context": {
+      "showActive": "Ver somente vigentes",
+      "showAll": "Ver também inativos",
+      "swotTitle": "Questões internas e externas (FOFA)",
+      "swot": {
+        "STRENGTH": "Forças",
+        "WEAKNESS": "Fraquezas",
+        "OPPORTUNITY": "Oportunidades",
+        "THREAT": "Ameaças"
+      },
+      "addIssue": "Adicionar",
+      "edit": "Editar",
+      "inactive": "Inativo",
+      "partiesTitle": "Partes interessadas",
+      "addParty": "Nova parte interessada",
+      "noParties": "Nenhuma parte interessada.",
+      "partyType": {
+        "INTERNAL": "Interna",
+        "EXTERNAL": "Externa"
+      },
+      "fields": {
+        "type": "Tipo",
+        "process": "Processo relacionado",
+        "description": "Descrição",
+        "impact": "Impacto no SGI",
+        "standards": "Normas",
+        "active": "Vigente",
+        "name": "Parte interessada",
+        "partyType": "Tipo",
+        "needs": "Necessidades",
+        "expectations": "Expectativas",
+        "response": "Como são atendidas",
+        "monitoring": "Monitoramento"
+      }
+    },
+    "policy": {
+      "versionN": "Versão {n}",
+      "none": "Ainda não há uma política aprovada.",
+      "newVersion": "Nova versão",
+      "saveDraft": "Salvar rascunho",
+      "approvedBy": "Aprovada por {name} em {date}",
+      "draft": "Rascunho",
+      "preparedBy": "Elaborado por {name}",
+      "approve": "Aprovar política",
+      "approveHelp": "Aprovada pela alta direção, diferente de quem a elaborou. A versão vigente passa a substituída.",
+      "history": "Versões",
+      "status": {
+        "DRAFT": "Rascunho",
+        "APPROVED": "Vigente",
+        "SUPERSEDED": "Substituída"
+      },
+      "fields": {
+        "title": "Título",
+        "content": "Declaração da política",
+        "objectives": "Objetivos do SGI",
+        "changeSummary": "Resumo das alterações"
+      }
+    },
+    "risk": {
+      "heatmap": "Mapa de calor (riscos não encerrados)",
+      "new": "Novo risco",
+      "criteria": "Critério de avaliação (ICH Q9 / FMEA)",
+      "criteriaText": "Severidade, probabilidade e detectabilidade de 1 a 5 (detectabilidade 5 = difícil de detectar). NPR = S × P × D.\nAlto: NPR ≥ 48, ou severidade 5 com probabilidade ≥ 3. Médio: NPR ≥ 18. Baixo: o restante.\nUm risco alto não é aceito sem tratamento; só é encerrado após reavaliação e sem ações pendentes.",
+      "empty": "Nenhum risco registrado.",
+      "edit": "Editar",
+      "changeStatus": "Alterar situação",
+      "data": "Descrição do risco",
+      "actionPlan": "Plano de tratamento",
+      "assessments": "Histórico de avaliações",
+      "reassess": "Reavaliar",
+      "scaleHelp": {
+        "severity": "1 sem impacto · 5 dano grave ao paciente",
+        "probability": "1 remota · 5 quase certa",
+        "detectability": "1 sempre detectado · 5 indetectável"
+      },
+      "category": {
+        "PRODUCT_QUALITY": "Qualidade do produto",
+        "PATIENT_SAFETY": "Segurança do paciente",
+        "DATA_INTEGRITY": "Integridade de dados",
+        "GDP": "Armazenamento e distribuição",
+        "SUPPLY": "Abastecimento",
+        "OCCUPATIONAL": "Segurança e saúde no trabalho",
+        "ENVIRONMENTAL": "Ambiental",
+        "BUSINESS": "Negócio"
+      },
+      "treatment": {
+        "MITIGATE": "Mitigar",
+        "AVOID": "Evitar",
+        "TRANSFER": "Transferir",
+        "ACCEPT": "Aceitar"
+      },
+      "level": {
+        "HIGH": "Alto",
+        "MEDIUM": "Médio",
+        "LOW": "Baixo"
+      },
+      "status": {
+        "OPEN": "Aberto",
+        "MONITORING": "Em monitoramento",
+        "CLOSED": "Encerrado"
+      },
+      "kind": {
+        "INITIAL": "Avaliação inicial",
+        "REASSESSMENT": "Reavaliação",
+        "RESIDUAL": "Risco residual"
+      },
+      "fields": {
+        "code": "Código",
+        "title": "Risco",
+        "process": "Processo",
+        "category": "Categoria",
+        "hazard": "Perigo / causa",
+        "effect": "Efeito / consequência",
+        "currentControls": "Controles atuais",
+        "treatment": "Tratamento",
+        "owner": "Responsável",
+        "reviewDate": "Próxima revisão",
+        "severity": "Severidade",
+        "probability": "Probabilidade",
+        "detectability": "Detectabilidade",
+        "rpn": "NPR",
+        "level": "Nível",
+        "status": "Situação",
+        "rationale": "Justificativa da avaliação",
+        "reason": "Motivo",
+        "kind": "Tipo de avaliação"
+      }
+    },
+    "indicator": {
+      "noData": "Sem medições",
+      "new": "Novo indicador",
+      "empty": "Nenhum indicador.",
+      "auto": "Automático",
+      "inactive": "Inativo",
+      "measure": "Registrar medição",
+      "suggested": "Valor calculado com os dados do sistema para {period}: {value}. Você pode ajustá-lo antes de salvar.",
+      "edit": "Editar",
+      "data": "Ficha do indicador",
+      "trend": "Tendência (últimos 12 períodos)",
+      "chartLabel": "Tendência do indicador {code} frente à meta",
+      "measurements": "Medições",
+      "createCapa": "Criar CAPA",
+      "commentHelp": "Obrigatório se não cumprir a meta (análise da causa).",
+      "reasonHelp": "Somente para corrigir um período já registrado.",
+      "warningHelp": "Entre a meta e o lado desfavorável.",
+      "periodHelp": {
+        "MONTHLY": "Formato AAAA-MM (ex.: 2026-11)",
+        "QUARTERLY": "Formato AAAA-T1…T4 (ex.: 2026-T4)",
+        "SEMIANNUAL": "Formato AAAA-S1 ou AAAA-S2",
+        "ANNUAL": "Formato AAAA"
+      },
+      "frequency": {
+        "MONTHLY": "Mensal",
+        "QUARTERLY": "Trimestral",
+        "SEMIANNUAL": "Semestral",
+        "ANNUAL": "Anual"
+      },
+      "direction": {
+        "HIGHER_BETTER": "Maior é melhor",
+        "LOWER_BETTER": "Menor é melhor"
+      },
+      "source": {
+        "MANUAL": "Manual",
+        "TRAINING_COMPLIANCE": "Cumprimento de treinamento (%)",
+        "CALIBRATION_COMPLIANCE": "Equipamentos com calibração vigente (%)",
+        "COMPLAINTS_RECEIVED": "Reclamações recebidas",
+        "TEMPERATURE_EXCURSIONS": "Excursões de temperatura",
+        "AUDIT_PLAN_PROGRESS": "Avanço do plano de auditorias (%)",
+        "CAPA_ON_TIME": "CAPA encerradas no prazo (%)"
+      },
+      "status": {
+        "MET": "Cumpre",
+        "WARNING": "Alerta",
+        "NOT_MET": "Não cumpre"
+      },
+      "fields": {
+        "code": "Código",
+        "name": "Indicador",
+        "objective": "Objetivo do SGI associado",
+        "process": "Processo",
+        "owner": "Responsável",
+        "formula": "Fórmula de cálculo",
+        "unit": "Unidade",
+        "frequency": "Frequência",
+        "direction": "Sentido",
+        "target": "Meta",
+        "warning": "Limite de alerta",
+        "source": "Origem do dado",
+        "standards": "Normas",
+        "active": "Indicador ativo",
+        "reason": "Motivo",
+        "lastPeriod": "Último período",
+        "lastValue": "Último valor",
+        "status": "Situação",
+        "period": "Período",
+        "value": "Valor",
+        "comment": "Análise / comentário"
+      }
+    },
+    "review": {
+      "new": "Nova revisão",
+      "empty": "Nenhuma análise crítica.",
+      "cancel": "Cancelar",
+      "data": "Reunião",
+      "snapshotTitle": "Dados do sistema do período",
+      "refresh": "Atualizar dados",
+      "generatedAt": "Dados obtidos em {date}",
+      "inputsOutputs": "Entradas e saídas da revisão",
+      "inputs": "Entradas",
+      "outputs": "Saídas (decisões)",
+      "save": "Salvar",
+      "actions": "Ações derivadas",
+      "submit": "Enviar para aprovação",
+      "submitHelp": "Exige as quatro saídas e ao menos metade das entradas. A fotografia dos dados fica fixada com a assinatura.",
+      "decision": "Aprovação da alta direção",
+      "approve": "Aprovar",
+      "return": "Devolver",
+      "status": {
+        "IN_PREPARATION": "Em preparação",
+        "PENDING_APPROVAL": "Pendente de aprovação",
+        "APPROVED": "Aprovada",
+        "CANCELLED": "Cancelada"
+      },
+      "input": {
+        "previousActions": "Situação das ações de revisões anteriores",
+        "contextChanges": "Mudanças no contexto e partes interessadas",
+        "customerFeedback": "Satisfação e reclamações de clientes",
+        "objectivesPerformance": "Cumprimento de objetivos e indicadores",
+        "processPerformance": "Desempenho dos processos e conformidade do produto",
+        "nonconformities": "Não conformidades, desvios e CAPA",
+        "monitoringResults": "Resultados de monitoramento e medição",
+        "auditResults": "Resultados de auditorias e inspeções",
+        "supplierPerformance": "Desempenho de fornecedores externos",
+        "resourcesAdequacy": "Adequação dos recursos",
+        "risksOpportunities": "Eficácia das ações sobre riscos e oportunidades",
+        "improvementOpportunities": "Oportunidades de melhoria"
+      },
+      "output": {
+        "conclusions": "Conclusão sobre a pertinência, adequação e eficácia do SGI",
+        "improvementDecisions": "Decisões de melhoria",
+        "systemChanges": "Mudanças necessárias no SGI",
+        "resourceNeeds": "Necessidades de recursos"
+      },
+      "fields": {
+        "code": "Código",
+        "title": "Título",
+        "period": "Período revisado",
+        "periodFrom": "De",
+        "periodTo": "Até",
+        "meetingDate": "Data da reunião",
+        "participants": "Participantes",
+        "status": "Situação",
+        "preparedBy": "Elaborou",
+        "approvedBy": "Aprovou",
+        "comment": "Comentário",
+        "reason": "Motivo"
+      },
+      "snapshot": {
+        "deviations": {
+          "title": "Desvios detectados",
+          "total": "Total",
+          "MINOR": "Menores",
+          "MAJOR": "Maiores",
+          "CRITICAL": "Críticos",
+          "UNCLASSIFIED": "Sem classificação",
+          "open": "Abertos"
+        },
+        "capa": {
+          "title": "CAPA",
+          "opened": "Abertas no período",
+          "closed": "Encerradas no período",
+          "onTimePct": "Encerradas no prazo (%)",
+          "overdue": "Vencidas hoje"
+        },
+        "changes": {
+          "title": "Controle de mudanças",
+          "total": "Solicitadas",
+          "closed": "Encerradas"
+        },
+        "complaints": {
+          "title": "Reclamações",
+          "total": "Recebidas",
+          "justified": "Procedentes",
+          "adverseEvents": "Eventos adversos"
+        },
+        "audits": {
+          "title": "Auditorias",
+          "planned": "Planejadas",
+          "closed": "Encerradas",
+          "authority": "Inspeções da autoridade",
+          "CRITICAL": "Constatações críticas",
+          "MAJOR": "Constatações maiores",
+          "MINOR": "Constatações menores",
+          "OBSERVATION": "Observações",
+          "OPPORTUNITY": "Oportunidades de melhoria"
+        },
+        "suppliers": {
+          "title": "Fornecedores (situação atual)",
+          "APPROVED": "Aprovados",
+          "CONDITIONAL": "Condicionados",
+          "PENDING": "Pendentes",
+          "SUSPENDED": "Suspensos",
+          "DISQUALIFIED": "Desqualificados"
+        },
+        "indicators": {
+          "title": "Medições de indicadores",
+          "MET": "Cumprem",
+          "WARNING": "Em alerta",
+          "NOT_MET": "Não cumprem"
+        },
+        "risks": {
+          "title": "Riscos abertos",
+          "HIGH": "Altos",
+          "MEDIUM": "Médios",
+          "LOW": "Baixos"
+        },
+        "recalls": {
+          "title": "Recolhimentos",
+          "real": "Reais",
+          "mock": "Simulados"
+        },
+        "trainingCompliancePct": {
+          "title": "Treinamento",
+          "value": "Cumprimento da matriz (%)"
+        },
+        "calibrationCompliancePct": {
+          "title": "Metrologia",
+          "value": "Equipamentos com calibração vigente (%)"
+        },
+        "excursions": {
+          "title": "Armazenamento",
+          "value": "Excursões de temperatura"
+        },
+        "previousActionsPending": {
+          "title": "Revisões anteriores",
+          "value": "Ações pendentes"
+        }
+      }
+    },
+    "apqr": {
+      "new": "Nova revisão anual",
+      "empty": "Nenhuma revisão anual de produto.",
+      "cancel": "Cancelar",
+      "data": "Produto",
+      "snapshotTitle": "Dados do produto no ano",
+      "refresh": "Atualizar dados",
+      "complaintCodes": "Reclamações",
+      "recallCodes": "Recolhimentos",
+      "sectionsTitle": "Análise",
+      "save": "Salvar",
+      "submit": "Enviar para aprovação",
+      "submitHelp": "Exige resumo de lotes, resultados de qualidade, desvios, reclamações/devoluções/recolhimentos e conclusão.",
+      "decision": "Aprovação da Garantia da Qualidade",
+      "approve": "Aprovar",
+      "return": "Devolver",
+      "section": {
+        "batchesSummary": "Lotes fabricados, recebidos, liberados e rejeitados",
+        "qualityResults": "Resultados do controle de qualidade (OOS/OOT, tendências)",
+        "deviations": "Desvios e investigações",
+        "changes": "Mudanças de processo e métodos",
+        "stability": "Programa de estabilidade",
+        "complaintsReturnsRecalls": "Reclamações, devoluções e recolhimentos",
+        "suppliers": "Materiais e fornecedores",
+        "equipmentValidation": "Situação de qualificação e validação",
+        "previousActions": "Ações da revisão anterior",
+        "conclusion": "Conclusão sobre a consistência do processo",
+        "recommendations": "Recomendações e ações"
+      },
+      "fields": {
+        "code": "Código",
+        "product": "Produto",
+        "year": "Ano",
+        "status": "Situação",
+        "reason": "Motivo",
+        "registration": "Registro sanitário",
+        "preparedBy": "Elaborou",
+        "approvedBy": "Aprovou",
+        "comment": "Comentário"
+      },
+      "snapshot": {
+        "lots": {
+          "title": "Lotes recebidos no ano",
+          "received": "Lotes",
+          "RELEASED": "Liberados",
+          "QUARANTINE": "Em quarentena",
+          "REJECTED": "Rejeitados",
+          "RECALLED": "Recolhidos"
+        },
+        "receipts": {
+          "title": "Recebimentos",
+          "total": "Total",
+          "RELEASED": "Liberados",
+          "QUARANTINE": "Em quarentena",
+          "REJECTED": "Rejeitados"
+        },
+        "shippedQuantity": {
+          "title": "Distribuição",
+          "value": "Quantidade expedida"
+        },
+        "complaints": {
+          "title": "Reclamações",
+          "total": "Recebidas",
+          "justified": "Procedentes",
+          "codes": "Registros"
+        },
+        "returns": {
+          "title": "Devoluções",
+          "total": "Registros",
+          "quantity": "Quantidade devolvida"
+        },
+        "recalls": {
+          "title": "Recolhimentos",
+          "value": "Recolhimentos e simulados"
+        }
+      }
     }
   }
 }

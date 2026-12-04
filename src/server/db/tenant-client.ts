@@ -41,10 +41,19 @@ export const TENANT_MODELS = new Set([
   "TrainingRequirement",
   "TrainingSession",
   "TrainingAttendance",
+  "ContextIssue",
+  "InterestedParty",
+  "PolicyVersion",
+  "Risk",
+  "RiskAssessment",
+  "Indicator",
+  "IndicatorMeasurement",
+  "ManagementReview",
+  "ProductReview",
 ]);
 
 /** Modelos de solo inserción (integridad de datos GMP). */
-const APPEND_ONLY_MODELS = new Set(["AuditLog", "ElectronicSignature"]);
+const APPEND_ONLY_MODELS = new Set(["AuditLog", "ElectronicSignature", "RiskAssessment"]);
 
 type Args = Record<string, unknown>;
 

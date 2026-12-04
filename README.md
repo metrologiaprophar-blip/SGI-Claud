@@ -8,6 +8,11 @@ Plataforma web para el Sistema de Gestión Integrado de PROPHAR: BPM/GMP farmac�
 
 ## Estado
 
+**Fase 7 (Dirección, riesgos e indicadores) completada:** contexto (FODA) y partes interesadas, política versionada
+aprobada por la dirección, riesgos ICH Q9 con mapa de calor y plan de tratamiento, indicadores y objetivos (manuales o
+calculados con datos del sistema), revisión por la dirección con fotografía de datos y revisión anual de producto.
+Detalle en `PRD.md §18`.
+
 **Fase 6 (Auditorías, proveedores, quejas y capacitación) completada:** plan anual de auditorías con
 autoinspecciones GMP/BPADT (listas de verificación y puntuación), auditorías a proveedores e inspecciones de la
 autoridad con hallazgos y CAPA; evaluación ponderada de proveedores, transportistas y clientes; quejas de producto
