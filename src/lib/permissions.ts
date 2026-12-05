@@ -15,6 +15,8 @@ export const PERMISSIONS = [
   "PRODUCTION_MANAGE",
   "QC_MANAGE",
   "VALIDATION_MANAGE",
+  "ENV_MANAGE",
+  "OHS_MANAGE",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 

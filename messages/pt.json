@@ -327,7 +327,9 @@
         "MANAGEMENT_APPROVE": "Alta direção: aprovar a política e a análise crítica",
         "PRODUCTION_MANAGE": "Produção: registros de lote e pontos de monitoramento ambiental",
         "QC_MANAGE": "Controle de qualidade: OOS/OOT e resultados de monitoramento",
-        "VALIDATION_MANAGE": "Validações: protocolos e execução"
+        "VALIDATION_MANAGE": "Validações: protocolos e execução",
+        "ENV_MANAGE": "Meio ambiente: aspectos, matriz legal e resíduos",
+        "OHS_MANAGE": "SST: perigos, incidentes, EPI, simulados e participação"
       }
     },
     "resets": {
@@ -658,6 +660,45 @@
       "point_update": "Ponto de monitoramento alterado",
       "result": "Resultado de monitoramento ambiental",
       "deviation_link": "Desvio por monitoramento ambiental"
+    },
+    "aspect": {
+      "create": "Aspecto ambiental registrado",
+      "update": "Aspecto ambiental reavaliado"
+    },
+    "legal": {
+      "create": "Requisito legal registrado",
+      "update": "Requisito legal alterado",
+      "evaluate": "Cumprimento legal avaliado"
+    },
+    "waste": {
+      "create": "Resíduo registrado",
+      "deliver": "Resíduo entregue"
+    },
+    "drill": {
+      "create": "Simulado planejado",
+      "execute": "Simulado executado",
+      "cancel": "Simulado cancelado"
+    },
+    "hazard": {
+      "create": "Perigo registrado",
+      "update": "Perigo reavaliado"
+    },
+    "incident": {
+      "report": "Incidente reportado",
+      "assign": "Investigação atribuída",
+      "authority": "Notificação ao IESS",
+      "investigate": "Investigação enviada",
+      "close": "Incidente encerrado",
+      "return": "Investigação devolvida"
+    },
+    "ppe": {
+      "item_create": "EPI adicionado",
+      "deliver": "Entrega de EPI",
+      "acknowledge": "Recebimento de EPI confirmado"
+    },
+    "participation": {
+      "create": "Registro de participação",
+      "answer": "Sugestão respondida"
     }
   },
   "auditGroups": {
@@ -699,7 +740,15 @@
     "batch": "Liberação de lotes",
     "oos": "OOS/OOT",
     "validation": "Validações",
-    "em": "Monitoramento ambiental"
+    "em": "Monitoramento ambiental",
+    "aspect": "Aspectos ambientais",
+    "legal": "Matriz legal",
+    "waste": "Resíduos",
+    "drill": "Simulados",
+    "hazard": "Perigos e riscos",
+    "incident": "Incidentes",
+    "ppe": "EPI",
+    "participation": "Participação"
   },
   "errors": {
     "unexpected": "Ocorreu um erro inesperado. Tente novamente.",
@@ -748,7 +797,7 @@
     "investigation_incomplete": "Preencha método, causa raiz, avaliação de impacto e conclusão antes de enviar.",
     "capa_required": "Este desvio exige pelo menos uma CAPA vinculada.",
     "deviation_required": "Selecione o desvio de origem.",
-    "actions_required": "O plano precisa de pelo menos uma ação pendente.",
+    "actions_required": "Descreva as ações ou melhorias.",
     "actions_pending": "Ainda há ações pendentes.",
     "effectiveness_result_required": "Descreva o resultado da verificação (mínimo de 10 caracteres).",
     "assessment_incomplete": "Complete a avaliação (classificação, risco, notificação e impacto) antes de aprovar.",
@@ -825,7 +874,13 @@
     "executed_before_protocol": "A execução não pode ser anterior à aprovação do protocolo.",
     "action_limit_required": "Informe o limite de ação (não há valor padrão para esse grau e ensaio).",
     "invalid_point_code": "Código de ponto inválido.",
-    "point_code_taken": "Já existe um ponto com esse código."
+    "point_code_taken": "Já existe um ponto com esse código.",
+    "manager_not_qualified": "O gestor ambiental não está qualificado (aprovado ou condicionado).",
+    "manifest_required": "Este resíduo exige gestor ambiental e número de manifesto.",
+    "controls_required": "Risco importante ou intolerável: informe o tipo de controle e os controles propostos.",
+    "lost_days_required": "Informe os dias perdidos.",
+    "invalid_ppe_code": "Código de EPI inválido.",
+    "ppe_code_taken": "Já existe um EPI com esse código."
   },
   "fieldErrors": {
     "required": "Obrigatório.",
@@ -1177,7 +1232,8 @@
         "INSPECTION": "Inspeção da autoridade",
         "OTHER": "Outro",
         "PROFICIENCY": "Ensaio de proficiência",
-        "INDICATOR": "Indicador"
+        "INDICATOR": "Indicador",
+        "INCIDENT": "Incidente / acidente"
       },
       "type": {
         "CORRECTIVE": "Corretiva",
@@ -2841,6 +2897,348 @@
         "lastResult": "Último resultado",
         "sampledAt": "Data e hora da amostragem",
         "value": "Valor",
+        "comment": "Comentário"
+      }
+    }
+  },
+  "hse": {
+    "dashboard": {
+      "title": "Situação de meio ambiente e SST",
+      "significantAspects": "Aspectos ambientais significativos",
+      "nonCompliant": "Requisitos legais não cumpridos ou parciais",
+      "evaluationsDue": "Avaliações legais pendentes",
+      "wasteStored": "Resíduos armazenados não entregues",
+      "intolerable": "Riscos de SST importantes ou intoleráveis",
+      "openIncidents": "Incidentes abertos",
+      "pendingPpe": "Meus EPI a confirmar",
+      "openSuggestions": "Sugestões sem resposta",
+      "nextDrill": "Próximo simulado"
+    },
+    "aspect": {
+      "new": "Novo aspecto",
+      "empty": "Nenhum aspecto registrado.",
+      "criteria": "Significância = frequência × severidade (1–5 cada). Significativo se ≥ 12 ou se houver requisito legal.",
+      "edit": "Editar",
+      "yes": "Sim",
+      "no": "Não",
+      "condition": {
+        "NORMAL": "Normal",
+        "ABNORMAL": "Anormal",
+        "EMERGENCY": "Emergência"
+      },
+      "fields": {
+        "code": "Código",
+        "process": "Processo",
+        "activity": "Atividade",
+        "aspect": "Aspecto ambiental",
+        "impact": "Impacto ambiental",
+        "condition": "Condição",
+        "frequency": "Frequência",
+        "severity": "Severidade",
+        "legalRequirement": "Tem requisito legal associado",
+        "controls": "Controles operacionais",
+        "owner": "Responsável",
+        "active": "Vigente",
+        "reason": "Motivo",
+        "significant": "Significativo"
+      }
+    },
+    "hazard": {
+      "new": "Novo perigo",
+      "empty": "Nenhum perigo registrado.",
+      "criteria": "Risco = probabilidade × severidade (1–5). ≤ 2 trivial · ≤ 4 tolerável · ≤ 9 moderado · ≤ 16 importante · > 16 intolerável. Importante ou intolerável exige controles conforme a hierarquia.",
+      "edit": "Editar",
+      "controlsHelp": "Obrigatório em riscos importantes ou intoleráveis.",
+      "routine": {
+        "yes": "Rotineira",
+        "no": "Não rotineira"
+      },
+      "type": {
+        "PHYSICAL": "Físico",
+        "CHEMICAL": "Químico",
+        "BIOLOGICAL": "Biológico",
+        "ERGONOMIC": "Ergonômico",
+        "PSYCHOSOCIAL": "Psicossocial",
+        "MECHANICAL": "Mecânico",
+        "ELECTRICAL": "Elétrico",
+        "LOCATIVE": "Locativo"
+      },
+      "control": {
+        "ELIMINATION": "Eliminação",
+        "SUBSTITUTION": "Substituição",
+        "ENGINEERING": "Controle de engenharia",
+        "ADMINISTRATIVE": "Controle administrativo",
+        "PPE": "EPI"
+      },
+      "level": {
+        "TRIVIAL": "Trivial",
+        "TOLERABLE": "Tolerável",
+        "MODERATE": "Moderado",
+        "IMPORTANT": "Importante",
+        "INTOLERABLE": "Intolerável"
+      },
+      "fields": {
+        "code": "Código",
+        "process": "Processo",
+        "activity": "Atividade",
+        "routine": "Tipo de atividade",
+        "hazardType": "Tipo de perigo",
+        "hazard": "Perigo",
+        "risk": "Risco",
+        "probability": "Probabilidade",
+        "severity": "Severidade",
+        "owner": "Responsável",
+        "existingControls": "Controles existentes",
+        "controlType": "Controle proposto (hierarquia)",
+        "residualProbability": "Probabilidade residual",
+        "residualSeverity": "Severidade residual",
+        "proposedControls": "Controles propostos",
+        "active": "Vigente",
+        "reason": "Motivo",
+        "level": "Nível",
+        "residualLevel": "Nível residual"
+      }
+    },
+    "legal": {
+      "new": "Novo requisito legal",
+      "empty": "Nenhum requisito legal.",
+      "evaluate": "Avaliar cumprimento",
+      "edit": "Editar",
+      "data": "Requisito",
+      "history": "Histórico de avaliações",
+      "noEvaluations": "Ainda não avaliado.",
+      "actionsHelp": "Obrigatórias se o cumprimento não for total.",
+      "status": {
+        "NOT_EVALUATED": "Não avaliado",
+        "COMPLIANT": "Cumpre",
+        "PARTIAL": "Cumpre parcialmente",
+        "NON_COMPLIANT": "Não cumpre"
+      },
+      "fields": {
+        "code": "Código",
+        "title": "Norma",
+        "issuer": "Emissor / autoridade",
+        "reference": "Artigo / referência",
+        "requirement": "Requisito aplicável",
+        "standards": "Normas do SGI",
+        "process": "Processo",
+        "responsible": "Responsável",
+        "active": "Vigente",
+        "reason": "Motivo",
+        "nextEvaluationDue": "Próxima avaliação",
+        "status": "Cumprimento",
+        "evaluatedAt": "Data da avaliação",
+        "evidence": "Evidência",
+        "actions": "Ações"
+      }
+    },
+    "waste": {
+      "new": "Registrar resíduo",
+      "empty": "Nenhum resíduo registrado.",
+      "totals": "Gerado em {year}",
+      "storedQty": "{qty} armazenado",
+      "deliver": "Entregar ao gestor",
+      "regulatedHelp": "Resíduo perigoso, farmacêutico ou biológico: exige gestor ambiental qualificado e número de manifesto.",
+      "category": {
+        "HAZARDOUS": "Perigoso",
+        "PHARMACEUTICAL": "Farmacêutico",
+        "BIOLOGICAL": "Biológico / infeccioso",
+        "RECYCLABLE": "Reciclável",
+        "COMMON": "Comum"
+      },
+      "disposal": {
+        "INCINERATION": "Incineração",
+        "TREATMENT": "Tratamento",
+        "RECYCLING": "Reciclagem",
+        "LANDFILL": "Aterro sanitário",
+        "RETURN_TO_SUPPLIER": "Devolução ao fornecedor"
+      },
+      "status": {
+        "STORED": "Armazenado",
+        "DELIVERED": "Entregue"
+      },
+      "fields": {
+        "code": "Código",
+        "category": "Categoria",
+        "source": "Fonte / área",
+        "description": "Descrição",
+        "quantity": "Quantidade",
+        "unit": "Unidade",
+        "generatedAt": "Data de geração",
+        "disposal": "Destinação",
+        "manifestNumber": "N.º do manifesto",
+        "status": "Situação",
+        "deliveredAt": "Data de entrega",
+        "manager": "Gestor ambiental",
+        "certificate": "Certificado de destinação"
+      }
+    },
+    "drill": {
+      "new": "Planejar simulado",
+      "empty": "Nenhum simulado.",
+      "record": "Registrar execução",
+      "cancel": "Cancelar",
+      "type": {
+        "FIRE": "Incêndio",
+        "EARTHQUAKE": "Sismo",
+        "CHEMICAL_SPILL": "Derramamento químico",
+        "GAS_LEAK": "Vazamento de gás",
+        "EVACUATION": "Evacuação",
+        "MEDICAL": "Emergência médica",
+        "OTHER": "Outro"
+      },
+      "result": {
+        "SATISFACTORY": "Satisfatório",
+        "NEEDS_IMPROVEMENT": "Requer melhorias",
+        "UNSATISFACTORY": "Insatisfatório"
+      },
+      "status": {
+        "PLANNED": "Planejado",
+        "EXECUTED": "Executado",
+        "CANCELLED": "Cancelado"
+      },
+      "fields": {
+        "code": "Código",
+        "type": "Tipo de emergência",
+        "area": "Área",
+        "plannedDate": "Data",
+        "targetMinutes": "Tempo alvo (min)",
+        "scenario": "Cenário",
+        "coordinator": "Coordenador",
+        "response": "Tempo real / alvo",
+        "result": "Resultado",
+        "status": "Situação",
+        "executedAt": "Data de execução",
+        "participants": "Participantes",
+        "responseMinutes": "Tempo de resposta (min)",
+        "observations": "Observações",
+        "improvements": "Melhorias",
+        "reason": "Motivo"
+      }
+    },
+    "ppe": {
+      "newItem": "Novo EPI",
+      "deliver": "Registrar entrega",
+      "mine": "Meus EPI",
+      "noneMine": "Você não tem entregas registradas.",
+      "acknowledged": "Recebimento confirmado",
+      "acknowledge": "Confirmar recebimento",
+      "acknowledgeHelp": "Você confirma que recebeu o equipamento, foi instruído sobre o uso e o usará conforme o procedimento.",
+      "pendingCount": "{n} entrega(s) pendentes de confirmação.",
+      "catalog": "Catálogo de EPI",
+      "emptyItems": "Nenhum EPI no catálogo.",
+      "deliveries": "Entregas",
+      "emptyDeliveries": "Nenhuma entrega.",
+      "pending": "Pendente",
+      "category": {
+        "HEAD": "Cabeça",
+        "EYES_FACE": "Olhos e rosto",
+        "HEARING": "Auditiva",
+        "RESPIRATORY": "Respiratória",
+        "HANDS": "Mãos",
+        "FEET": "Pés",
+        "BODY": "Corpo",
+        "FALL": "Quedas em altura"
+      },
+      "fields": {
+        "code": "Código",
+        "name": "Equipamento",
+        "category": "Proteção",
+        "standardRef": "Norma técnica",
+        "replacementMonths": "Reposição (meses)",
+        "item": "EPI",
+        "quantity": "Quantidade",
+        "size": "Tamanho",
+        "deliveredAt": "Data de entrega",
+        "people": "Pessoas",
+        "replacementDue": "Reposição",
+        "deliveries": "Entregas",
+        "person": "Pessoa",
+        "acknowledgedAt": "Confirmação"
+      }
+    },
+    "participation": {
+      "new": "Novo registro",
+      "suggest": "Enviar sugestão",
+      "empty": "Nenhum registro.",
+      "answer": "Responder",
+      "type": {
+        "COMMITTEE_MEETING": "Reunião da comissão paritária",
+        "CONSULTATION": "Consulta aos trabalhadores",
+        "SAFETY_TALK": "Diálogo de segurança",
+        "SUGGESTION": "Sugestão de trabalhador"
+      },
+      "status": {
+        "OPEN": "Aguardando resposta",
+        "ANSWERED": "Atendida"
+      },
+      "fields": {
+        "code": "Código",
+        "type": "Tipo",
+        "heldAt": "Data",
+        "title": "Tema",
+        "summary": "Resumo / descrição",
+        "participants": "Participantes",
+        "agreements": "Acordos",
+        "status": "Situação",
+        "response": "Resposta"
+      }
+    },
+    "incident": {
+      "new": "Reportar incidente",
+      "empty": "Nenhum incidente.",
+      "report": "Relato",
+      "reportAuthority": "Registrar notificação ao IESS",
+      "authorityNotice": "Deve ser notificado ao IESS em {days} dias (passaram {elapsed}).",
+      "lostDaysN": "{n} dias perdidos",
+      "investigation": "Investigação",
+      "createCapa": "Criar CAPA",
+      "assign": "Atribuir investigador",
+      "waiting": "Aguardando atribuição pela SST.",
+      "submit": "Enviar investigação",
+      "capaNeeded": "Este caso exige uma CAPA antes do encerramento.",
+      "closure": "Encerramento",
+      "close": "Encerrar",
+      "return": "Devolver",
+      "type": {
+        "ACCIDENT": "Acidente de trabalho",
+        "NEAR_MISS": "Incidente (quase acidente)",
+        "OCCUPATIONAL_DISEASE": "Doença ocupacional",
+        "ENVIRONMENTAL": "Incidente ambiental",
+        "EMERGENCY": "Emergência"
+      },
+      "severity": {
+        "NONE": "Sem lesão",
+        "FIRST_AID": "Primeiros socorros",
+        "MEDICAL_TREATMENT": "Atendimento médico",
+        "LOST_TIME": "Com afastamento",
+        "FATAL": "Fatal"
+      },
+      "status": {
+        "REPORTED": "Reportado",
+        "INVESTIGATING": "Em investigação",
+        "PENDING_CLOSURE": "Pendente de encerramento",
+        "CLOSED": "Encerrado"
+      },
+      "fields": {
+        "code": "Código",
+        "type": "Tipo",
+        "occurredAt": "Data e hora",
+        "location": "Local",
+        "process": "Processo",
+        "affectedPerson": "Pessoa afetada",
+        "severity": "Gravidade",
+        "lostDays": "Dias perdidos",
+        "description": "Descrição",
+        "immediateActions": "Ações imediatas",
+        "status": "Situação",
+        "reportedBy": "Reportou",
+        "authorityReportedAt": "Notificado ao IESS",
+        "investigator": "Investigador",
+        "immediateCauses": "Causas imediatas",
+        "rootCause": "Causa raiz",
+        "lessons": "Lições aprendidas",
+        "closedBy": "Encerrou",
         "comment": "Comentário"
       }
     }

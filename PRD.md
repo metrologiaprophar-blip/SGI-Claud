@@ -67,7 +67,7 @@ La arquitectura es multiempresa (SaaS), aunque el primer y principal cliente es 
 | F6 — Auditorías, proveedores, quejas y capacitación ✅ | Plan anual, **autoinspecciones GMP/BPADT** con lista de verificación y puntuación, auditorías a proveedores, inspecciones de la autoridad y hallazgos con CAPA; calificación y **evaluación ponderada** de proveedores, transportistas y clientes; **quejas de producto** con farmacovigilancia; cursos, **matriz de capacitación** y sesiones con asistencia y nota. Detalle en §17. |
 | F7 — Dirección e indicadores ✅ | Contexto (FODA) y partes interesadas, **política** versionada aprobada por la dirección, **riesgos ICH Q9** (AMFE, mapa de calor, plan de tratamiento), **indicadores y objetivos** (manuales o calculados con datos del sistema), **revisión por la dirección** y **revisión anual de producto (RAP/PQR)**. Detalle en §18. |
 | F8 — Producción y laboratorio ✅ | **Expediente y liberación de lotes** de producción, **OOS/OOT** (fases I/II, bloqueo del lote), **validaciones** (proceso, limpieza, métodos, sistemas computarizados) y **monitoreo ambiental** de áreas limpias (Anexo 1). Detalle en §19. Consola SUPER_ADMIN, exportaciones y RLS pasan a F11. |
-| F9 — Ambiente y SST | **ISO 14001**: aspectos e impactos, matriz legal, residuos, emergencias y simulacros. **ISO 45001**: IPERC, incidentes y accidentes, EPP, consulta y participación. |
+| F9 — Ambiente y SST ✅ | **ISO 14001**: aspectos e impactos con significancia, matriz legal con evaluación de cumplimiento, residuos y gestores, simulacros. **ISO 45001**: IPERC con jerarquía de controles, incidentes y accidentes (IESS, CAPA), EPP con confirmación firmada, consulta y participación. Detalle en §20. |
 | F10 — Laboratorio avanzado (ISO/IEC 17025) | Estimación de incertidumbre (presupuestos GUM), validación y verificación de métodos, emisión de informes de ensayo y certificados de calibración. |
 | F11 — Plataforma | Consola SUPER_ADMIN (empresas y su primer administrador), exportaciones (CSV/PDF) de registros, Row-Level Security de PostgreSQL como segunda barrera de aislamiento. |
 
@@ -685,8 +685,44 @@ Calidad GMP. Permisos nuevos: `PRODUCTION_MANAGE` (expedientes de lote, puntos d
 - Vincular lotes de producción a materias primas (genealogía) y estabilidad.
 - Tendencias estadísticas de monitoreo ambiental y OOT (gráficos de control).
 
-## 20. Preguntas abiertas
+## 20. Fase 9 — Ambiente (ISO 14001) y SST (ISO 45001) (implementada)
 
-- Orden de las fases F9–F11 (propuesta: F9 Ambiente y SST).
+Permisos nuevos: `ENV_MANAGE` (aspectos, matriz legal, residuos) y `OHS_MANAGE` (IPERC, incidentes, EPP,
+simulacros, participación; también la matriz legal). Cualquier persona reporta incidentes y envía sugerencias.
+Códigos: `ASP-`, `LEG-`, `RES-`, `EMG-`, `IPR-`, `INC-`, `PAR-` + año + correlativo.
+
+### Ambiente
+- **Aspectos e impactos** por proceso y actividad, en condición normal, anormal o de emergencia. Significancia =
+  frecuencia × severidad (1–5); **significativo si ≥ 12 o con requisito legal**. Reevaluación con motivo.
+- **Matriz legal** (ambiente y SST): norma, emisor, artículo, requisito, normas del SGI y responsable. Evaluación de
+  cumplimiento con evidencia (historial de **solo inserción**); cumplimiento parcial o nulo exige acciones; la
+  siguiente evaluación vence a los 12 meses.
+- **Residuos** por categoría (peligrosos, farmacéuticos, biológicos, reciclables, comunes) con totales del año.
+  Los peligrosos, farmacéuticos y biológicos solo se entregan a un **gestor ambiental calificado** (prestador de
+  servicio aprobado o condicionado en Proveedores) y con **número de manifiesto**.
+
+### SST
+- **IPERC**: peligro por tipo (físico, químico, biológico, ergonómico, psicosocial, mecánico, eléctrico, locativo),
+  riesgo = probabilidad × severidad: ≤ 2 trivial, ≤ 4 tolerable, ≤ 9 moderado, ≤ 16 importante, > 16 intolerable.
+  Importante o intolerable **exige controles** según la jerarquía (eliminación → EPP) y admite nivel residual.
+- **Incidentes y accidentes**: cualquier persona reporta (fecha y hora local). SST asigna investigador; el
+  investigador firma causas inmediatas y raíz; SST cierra con firma (distinto del investigador). Accidentes con
+  atención médica, baja o mortales y enfermedades profesionales exigen la **notificación al IESS** (aviso a los 10
+  días, Resolución C.D. 513); con baja, mortales y enfermedades profesionales exigen **CAPA** (origen Incidente).
+- **Simulacros**: tipo, escenario, área, tiempo objetivo; ejecución con participantes, tiempo y resultado; si no es
+  satisfactorio, mejoras obligatorias.
+- **EPP**: catálogo con periodicidad de reposición; entregas a varias personas; cada persona **confirma la recepción
+  con su firma** ("Mis EPP" y aviso en el panel).
+- **Consulta y participación**: reuniones del comité paritario, consultas y charlas (SST) y sugerencias de cualquier
+  trabajador con respuesta de SST.
+
+### Pendiente para fases posteriores
+- Planes de emergencia y brigadas; inspecciones de seguridad; vigilancia de la salud.
+- Indicadores de accidentabilidad (índices de frecuencia y gravedad) calculados para Indicadores.
+
+## 21. Preguntas abiertas
+
+- Orden de las fases F10–F11 (propuesta: F10 Laboratorio avanzado).
+- Verificar con el área legal la vigencia de las normas de ejemplo del seed (COA, Resolución C.D. 513).
 - Modelos de datalogger en uso y si exponen una API para lecturas en tiempo real (hoy: CSV).
 - Periodos de retención de registros que fija QA.

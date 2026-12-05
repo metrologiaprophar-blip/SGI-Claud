@@ -327,7 +327,9 @@
         "MANAGEMENT_APPROVE": "Top management: approve the policy and management review",
         "PRODUCTION_MANAGE": "Production: batch records and environmental monitoring points",
         "QC_MANAGE": "Quality control: OOS/OOT and monitoring results",
-        "VALIDATION_MANAGE": "Validations: protocols and execution"
+        "VALIDATION_MANAGE": "Validations: protocols and execution",
+        "ENV_MANAGE": "Environment: aspects, legal register and waste",
+        "OHS_MANAGE": "OHS: hazards, incidents, PPE, drills and participation"
       }
     },
     "resets": {
@@ -658,6 +660,45 @@
       "point_update": "Monitoring point updated",
       "result": "Environmental monitoring result",
       "deviation_link": "Deviation from environmental monitoring"
+    },
+    "aspect": {
+      "create": "Environmental aspect recorded",
+      "update": "Environmental aspect reassessed"
+    },
+    "legal": {
+      "create": "Legal requirement recorded",
+      "update": "Legal requirement updated",
+      "evaluate": "Legal compliance evaluated"
+    },
+    "waste": {
+      "create": "Waste recorded",
+      "deliver": "Waste delivered"
+    },
+    "drill": {
+      "create": "Drill planned",
+      "execute": "Drill executed",
+      "cancel": "Drill cancelled"
+    },
+    "hazard": {
+      "create": "Hazard recorded (HIRA)",
+      "update": "Hazard reassessed"
+    },
+    "incident": {
+      "report": "Incident reported",
+      "assign": "Investigation assigned",
+      "authority": "IESS notification",
+      "investigate": "Investigation submitted",
+      "close": "Incident closed",
+      "return": "Investigation returned"
+    },
+    "ppe": {
+      "item_create": "PPE item added",
+      "deliver": "PPE delivered",
+      "acknowledge": "PPE receipt acknowledged"
+    },
+    "participation": {
+      "create": "Participation record",
+      "answer": "Suggestion answered"
     }
   },
   "auditGroups": {
@@ -699,7 +740,15 @@
     "batch": "Batch release",
     "oos": "OOS/OOT",
     "validation": "Validations",
-    "em": "Environmental monitoring"
+    "em": "Environmental monitoring",
+    "aspect": "Environmental aspects",
+    "legal": "Legal register",
+    "waste": "Waste",
+    "drill": "Drills",
+    "hazard": "HIRA",
+    "incident": "Incidents",
+    "ppe": "PPE",
+    "participation": "Participation"
   },
   "errors": {
     "unexpected": "An unexpected error occurred. Please try again.",
@@ -748,7 +797,7 @@
     "investigation_incomplete": "Complete method, root cause, impact assessment and conclusion before submitting.",
     "capa_required": "This deviation requires at least one linked CAPA.",
     "deviation_required": "Select the source deviation.",
-    "actions_required": "The plan needs at least one pending action.",
+    "actions_required": "Describe the actions or improvements.",
     "actions_pending": "There are still pending actions.",
     "effectiveness_result_required": "Describe the verification result (at least 10 characters).",
     "assessment_incomplete": "Complete the assessment (classification, risk, notification and impact) before approving.",
@@ -825,7 +874,13 @@
     "executed_before_protocol": "Execution cannot precede protocol approval.",
     "action_limit_required": "Enter the action limit (no default for that grade and test).",
     "invalid_point_code": "Invalid point code.",
-    "point_code_taken": "A point with that code already exists."
+    "point_code_taken": "A point with that code already exists.",
+    "manager_not_qualified": "The waste manager is not qualified (approved or conditional).",
+    "manifest_required": "This waste requires a waste manager and manifest number.",
+    "controls_required": "Important or intolerable risk: enter the control type and proposed controls.",
+    "lost_days_required": "Enter the lost days.",
+    "invalid_ppe_code": "Invalid PPE code.",
+    "ppe_code_taken": "A PPE item with that code already exists."
   },
   "fieldErrors": {
     "required": "Required.",
@@ -1177,7 +1232,8 @@
         "INSPECTION": "Regulatory inspection",
         "OTHER": "Other",
         "PROFICIENCY": "Proficiency test",
-        "INDICATOR": "Indicator"
+        "INDICATOR": "Indicator",
+        "INCIDENT": "Incident / accident"
       },
       "type": {
         "CORRECTIVE": "Corrective",
@@ -2841,6 +2897,348 @@
         "lastResult": "Last result",
         "sampledAt": "Sampling date and time",
         "value": "Value",
+        "comment": "Comment"
+      }
+    }
+  },
+  "hse": {
+    "dashboard": {
+      "title": "Environment and OHS status",
+      "significantAspects": "Significant environmental aspects",
+      "nonCompliant": "Legal requirements not or partially met",
+      "evaluationsDue": "Legal evaluations due",
+      "wasteStored": "Waste stored, not yet delivered",
+      "intolerable": "Important or intolerable OHS risks",
+      "openIncidents": "Open incidents",
+      "pendingPpe": "My PPE to acknowledge",
+      "openSuggestions": "Unanswered suggestions",
+      "nextDrill": "Next drill"
+    },
+    "aspect": {
+      "new": "New aspect",
+      "empty": "No aspects recorded.",
+      "criteria": "Significance = frequency × severity (1–5 each). Significant if ≥ 12 or a legal requirement applies.",
+      "edit": "Edit",
+      "yes": "Yes",
+      "no": "No",
+      "condition": {
+        "NORMAL": "Normal",
+        "ABNORMAL": "Abnormal",
+        "EMERGENCY": "Emergency"
+      },
+      "fields": {
+        "code": "Code",
+        "process": "Process",
+        "activity": "Activity",
+        "aspect": "Environmental aspect",
+        "impact": "Environmental impact",
+        "condition": "Condition",
+        "frequency": "Frequency",
+        "severity": "Severity",
+        "legalRequirement": "Has an associated legal requirement",
+        "controls": "Operational controls",
+        "owner": "Owner",
+        "active": "Active",
+        "reason": "Reason",
+        "significant": "Significant"
+      }
+    },
+    "hazard": {
+      "new": "New hazard",
+      "empty": "No hazards recorded.",
+      "criteria": "Risk = probability × severity (1–5). ≤ 2 trivial · ≤ 4 tolerable · ≤ 9 moderate · ≤ 16 important · > 16 intolerable. Important or intolerable requires controls following the hierarchy.",
+      "edit": "Edit",
+      "controlsHelp": "Required for important or intolerable risks.",
+      "routine": {
+        "yes": "Routine",
+        "no": "Non-routine"
+      },
+      "type": {
+        "PHYSICAL": "Physical",
+        "CHEMICAL": "Chemical",
+        "BIOLOGICAL": "Biological",
+        "ERGONOMIC": "Ergonomic",
+        "PSYCHOSOCIAL": "Psychosocial",
+        "MECHANICAL": "Mechanical",
+        "ELECTRICAL": "Electrical",
+        "LOCATIVE": "Workplace / locative"
+      },
+      "control": {
+        "ELIMINATION": "Elimination",
+        "SUBSTITUTION": "Substitution",
+        "ENGINEERING": "Engineering control",
+        "ADMINISTRATIVE": "Administrative control",
+        "PPE": "PPE"
+      },
+      "level": {
+        "TRIVIAL": "Trivial",
+        "TOLERABLE": "Tolerable",
+        "MODERATE": "Moderate",
+        "IMPORTANT": "Important",
+        "INTOLERABLE": "Intolerable"
+      },
+      "fields": {
+        "code": "Code",
+        "process": "Process",
+        "activity": "Activity",
+        "routine": "Activity type",
+        "hazardType": "Hazard type",
+        "hazard": "Hazard",
+        "risk": "Risk",
+        "probability": "Probability",
+        "severity": "Severity",
+        "owner": "Owner",
+        "existingControls": "Existing controls",
+        "controlType": "Proposed control (hierarchy)",
+        "residualProbability": "Residual probability",
+        "residualSeverity": "Residual severity",
+        "proposedControls": "Proposed controls",
+        "active": "Active",
+        "reason": "Reason",
+        "level": "Level",
+        "residualLevel": "Residual level"
+      }
+    },
+    "legal": {
+      "new": "New legal requirement",
+      "empty": "No legal requirements.",
+      "evaluate": "Evaluate compliance",
+      "edit": "Edit",
+      "data": "Requirement",
+      "history": "Evaluation history",
+      "noEvaluations": "Not evaluated yet.",
+      "actionsHelp": "Required if not fully compliant.",
+      "status": {
+        "NOT_EVALUATED": "Not evaluated",
+        "COMPLIANT": "Compliant",
+        "PARTIAL": "Partially compliant",
+        "NON_COMPLIANT": "Non-compliant"
+      },
+      "fields": {
+        "code": "Code",
+        "title": "Regulation",
+        "issuer": "Issuer / authority",
+        "reference": "Article / reference",
+        "requirement": "Applicable requirement",
+        "standards": "IMS standards",
+        "process": "Process",
+        "responsible": "Responsible",
+        "active": "In force",
+        "reason": "Reason",
+        "nextEvaluationDue": "Next evaluation",
+        "status": "Compliance",
+        "evaluatedAt": "Evaluation date",
+        "evidence": "Evidence",
+        "actions": "Actions"
+      }
+    },
+    "waste": {
+      "new": "Record waste",
+      "empty": "No waste recorded.",
+      "totals": "Generated in {year}",
+      "storedQty": "{qty} stored",
+      "deliver": "Deliver to manager",
+      "regulatedHelp": "Hazardous, pharmaceutical or biological waste: requires a qualified waste manager and manifest number.",
+      "category": {
+        "HAZARDOUS": "Hazardous",
+        "PHARMACEUTICAL": "Pharmaceutical",
+        "BIOLOGICAL": "Biological / infectious",
+        "RECYCLABLE": "Recyclable",
+        "COMMON": "General"
+      },
+      "disposal": {
+        "INCINERATION": "Incineration",
+        "TREATMENT": "Treatment",
+        "RECYCLING": "Recycling",
+        "LANDFILL": "Landfill",
+        "RETURN_TO_SUPPLIER": "Return to supplier"
+      },
+      "status": {
+        "STORED": "Stored",
+        "DELIVERED": "Delivered"
+      },
+      "fields": {
+        "code": "Code",
+        "category": "Category",
+        "source": "Source / area",
+        "description": "Description",
+        "quantity": "Quantity",
+        "unit": "Unit",
+        "generatedAt": "Generation date",
+        "disposal": "Disposal",
+        "manifestNumber": "Manifest no.",
+        "status": "Status",
+        "deliveredAt": "Delivery date",
+        "manager": "Waste manager",
+        "certificate": "Disposal certificate"
+      }
+    },
+    "drill": {
+      "new": "Plan drill",
+      "empty": "No drills.",
+      "record": "Record execution",
+      "cancel": "Cancel",
+      "type": {
+        "FIRE": "Fire",
+        "EARTHQUAKE": "Earthquake",
+        "CHEMICAL_SPILL": "Chemical spill",
+        "GAS_LEAK": "Gas leak",
+        "EVACUATION": "Evacuation",
+        "MEDICAL": "Medical emergency",
+        "OTHER": "Other"
+      },
+      "result": {
+        "SATISFACTORY": "Satisfactory",
+        "NEEDS_IMPROVEMENT": "Needs improvement",
+        "UNSATISFACTORY": "Unsatisfactory"
+      },
+      "status": {
+        "PLANNED": "Planned",
+        "EXECUTED": "Executed",
+        "CANCELLED": "Cancelled"
+      },
+      "fields": {
+        "code": "Code",
+        "type": "Emergency type",
+        "area": "Area",
+        "plannedDate": "Date",
+        "targetMinutes": "Target time (min)",
+        "scenario": "Scenario",
+        "coordinator": "Coordinator",
+        "response": "Actual / target time",
+        "result": "Result",
+        "status": "Status",
+        "executedAt": "Execution date",
+        "participants": "Participants",
+        "responseMinutes": "Response time (min)",
+        "observations": "Observations",
+        "improvements": "Improvements",
+        "reason": "Reason"
+      }
+    },
+    "ppe": {
+      "newItem": "New PPE item",
+      "deliver": "Record delivery",
+      "mine": "My PPE",
+      "noneMine": "You have no recorded deliveries.",
+      "acknowledged": "Receipt acknowledged",
+      "acknowledge": "Acknowledge receipt",
+      "acknowledgeHelp": "You confirm you received the equipment, were instructed on its use and will use it per the procedure.",
+      "pendingCount": "{n} delivery(ies) pending acknowledgement.",
+      "catalog": "PPE catalogue",
+      "emptyItems": "No PPE in the catalogue.",
+      "deliveries": "Deliveries",
+      "emptyDeliveries": "No deliveries.",
+      "pending": "Pending",
+      "category": {
+        "HEAD": "Head",
+        "EYES_FACE": "Eyes and face",
+        "HEARING": "Hearing",
+        "RESPIRATORY": "Respiratory",
+        "HANDS": "Hands",
+        "FEET": "Feet",
+        "BODY": "Body",
+        "FALL": "Fall protection"
+      },
+      "fields": {
+        "code": "Code",
+        "name": "Equipment",
+        "category": "Protection",
+        "standardRef": "Technical standard",
+        "replacementMonths": "Replacement (months)",
+        "item": "PPE",
+        "quantity": "Quantity",
+        "size": "Size",
+        "deliveredAt": "Delivery date",
+        "people": "People",
+        "replacementDue": "Replacement due",
+        "deliveries": "Deliveries",
+        "person": "Person",
+        "acknowledgedAt": "Acknowledgement"
+      }
+    },
+    "participation": {
+      "new": "New record",
+      "suggest": "Send suggestion",
+      "empty": "No records.",
+      "answer": "Answer",
+      "type": {
+        "COMMITTEE_MEETING": "Joint committee meeting",
+        "CONSULTATION": "Worker consultation",
+        "SAFETY_TALK": "Safety talk",
+        "SUGGESTION": "Worker suggestion"
+      },
+      "status": {
+        "OPEN": "Awaiting answer",
+        "ANSWERED": "Answered"
+      },
+      "fields": {
+        "code": "Code",
+        "type": "Type",
+        "heldAt": "Date",
+        "title": "Topic",
+        "summary": "Summary / description",
+        "participants": "Participants",
+        "agreements": "Agreements",
+        "status": "Status",
+        "response": "Response"
+      }
+    },
+    "incident": {
+      "new": "Report incident",
+      "empty": "No incidents.",
+      "report": "Report",
+      "reportAuthority": "Record notification to IESS",
+      "authorityNotice": "Must be reported to IESS within {days} days ({elapsed} elapsed).",
+      "lostDaysN": "{n} lost days",
+      "investigation": "Investigation",
+      "createCapa": "Create CAPA",
+      "assign": "Assign investigator",
+      "waiting": "Awaiting assignment by OHS.",
+      "submit": "Submit investigation",
+      "capaNeeded": "This case requires a CAPA before closure.",
+      "closure": "Closure",
+      "close": "Close",
+      "return": "Return",
+      "type": {
+        "ACCIDENT": "Work accident",
+        "NEAR_MISS": "Near miss",
+        "OCCUPATIONAL_DISEASE": "Occupational disease",
+        "ENVIRONMENTAL": "Environmental incident",
+        "EMERGENCY": "Emergency"
+      },
+      "severity": {
+        "NONE": "No injury",
+        "FIRST_AID": "First aid",
+        "MEDICAL_TREATMENT": "Medical treatment",
+        "LOST_TIME": "Lost time",
+        "FATAL": "Fatal"
+      },
+      "status": {
+        "REPORTED": "Reported",
+        "INVESTIGATING": "Under investigation",
+        "PENDING_CLOSURE": "Pending closure",
+        "CLOSED": "Closed"
+      },
+      "fields": {
+        "code": "Code",
+        "type": "Type",
+        "occurredAt": "Date and time",
+        "location": "Location",
+        "process": "Process",
+        "affectedPerson": "Affected person",
+        "severity": "Severity",
+        "lostDays": "Lost days",
+        "description": "Description",
+        "immediateActions": "Immediate actions",
+        "status": "Status",
+        "reportedBy": "Reported by",
+        "authorityReportedAt": "Reported to IESS",
+        "investigator": "Investigator",
+        "immediateCauses": "Immediate causes",
+        "rootCause": "Root cause",
+        "lessons": "Lessons learned",
+        "closedBy": "Closed by",
         "comment": "Comment"
       }
     }

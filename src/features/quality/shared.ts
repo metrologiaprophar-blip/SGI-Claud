@@ -26,7 +26,14 @@ export type CodedModel =
   | "productReview"
   | "batchRecord"
   | "labInvestigation"
-  | "validation";
+  | "validation"
+  | "environmentalAspect"
+  | "legalRequirement"
+  | "wasteRecord"
+  | "emergencyDrill"
+  | "hazardAssessment"
+  | "incident"
+  | "participation";
 
 type CodeDelegate = {
   findFirst(args: {

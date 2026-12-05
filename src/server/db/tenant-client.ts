@@ -55,10 +55,25 @@ export const TENANT_MODELS = new Set([
   "Validation",
   "MonitoringPoint",
   "MonitoringResult",
+  "EnvironmentalAspect",
+  "LegalRequirement",
+  "LegalEvaluation",
+  "WasteRecord",
+  "EmergencyDrill",
+  "HazardAssessment",
+  "Incident",
+  "PpeItem",
+  "PpeDelivery",
+  "Participation",
 ]);
 
 /** Modelos de solo inserción (integridad de datos GMP). */
-const APPEND_ONLY_MODELS = new Set(["AuditLog", "ElectronicSignature", "RiskAssessment"]);
+const APPEND_ONLY_MODELS = new Set([
+  "AuditLog",
+  "ElectronicSignature",
+  "RiskAssessment",
+  "LegalEvaluation",
+]);
 
 type Args = Record<string, unknown>;
 
@@ -114,7 +129,8 @@ export function createTenantClient(base: PrismaClient, organizationId: string) {
     query: {
       $allModels: {
         async $allOperations({ model, operation, args, query }) {
-          const a: Args = isRecord(args) ? { ...args } : {};
+          const raw: unknown = args;
+          const a: Args = isRecord(raw) ? { ...raw } : {};
 
           if (model === "Organization") {
             if (

@@ -327,7 +327,9 @@
         "MANAGEMENT_APPROVE": "Alta dirección: aprobar la política y la revisión por la dirección",
         "PRODUCTION_MANAGE": "Producción: expedientes de lote y puntos de monitoreo ambiental",
         "QC_MANAGE": "Control de calidad: OOS/OOT y resultados de monitoreo",
-        "VALIDATION_MANAGE": "Validaciones: protocolos y ejecución"
+        "VALIDATION_MANAGE": "Validaciones: protocolos y ejecución",
+        "ENV_MANAGE": "Ambiente: aspectos, matriz legal y residuos",
+        "OHS_MANAGE": "SST: IPERC, incidentes, EPP, simulacros y participación"
       }
     },
     "resets": {
@@ -658,6 +660,45 @@
       "point_update": "Punto de monitoreo modificado",
       "result": "Resultado de monitoreo ambiental",
       "deviation_link": "Desviación por monitoreo ambiental"
+    },
+    "aspect": {
+      "create": "Aspecto ambiental registrado",
+      "update": "Aspecto ambiental reevaluado"
+    },
+    "legal": {
+      "create": "Requisito legal registrado",
+      "update": "Requisito legal modificado",
+      "evaluate": "Cumplimiento legal evaluado"
+    },
+    "waste": {
+      "create": "Residuo registrado",
+      "deliver": "Residuo entregado"
+    },
+    "drill": {
+      "create": "Simulacro planificado",
+      "execute": "Simulacro ejecutado",
+      "cancel": "Simulacro anulado"
+    },
+    "hazard": {
+      "create": "Peligro registrado (IPERC)",
+      "update": "Peligro reevaluado"
+    },
+    "incident": {
+      "report": "Incidente reportado",
+      "assign": "Investigación asignada",
+      "authority": "Notificación al IESS",
+      "investigate": "Investigación enviada",
+      "close": "Incidente cerrado",
+      "return": "Investigación devuelta"
+    },
+    "ppe": {
+      "item_create": "EPP añadido al catálogo",
+      "deliver": "Entrega de EPP",
+      "acknowledge": "Recepción de EPP confirmada"
+    },
+    "participation": {
+      "create": "Registro de participación",
+      "answer": "Sugerencia respondida"
     }
   },
   "auditGroups": {
@@ -699,7 +740,15 @@
     "batch": "Liberación de lotes",
     "oos": "OOS/OOT",
     "validation": "Validaciones",
-    "em": "Monitoreo ambiental"
+    "em": "Monitoreo ambiental",
+    "aspect": "Aspectos ambientales",
+    "legal": "Matriz legal",
+    "waste": "Residuos",
+    "drill": "Simulacros",
+    "hazard": "IPERC",
+    "incident": "Incidentes",
+    "ppe": "EPP",
+    "participation": "Participación"
   },
   "errors": {
     "unexpected": "Ocurrió un error inesperado. Inténtelo de nuevo.",
@@ -748,7 +797,7 @@
     "investigation_incomplete": "Complete método, causa raíz, evaluación de impacto y conclusión antes de enviar.",
     "capa_required": "Esta desviación exige al menos una CAPA vinculada.",
     "deviation_required": "Seleccione la desviación de origen.",
-    "actions_required": "El plan necesita al menos una acción pendiente.",
+    "actions_required": "Describa las acciones o mejoras.",
     "actions_pending": "Aún hay acciones pendientes.",
     "effectiveness_result_required": "Describa el resultado de la verificación (mínimo 10 caracteres).",
     "assessment_incomplete": "Complete la evaluación (clasificación, riesgo, notificación e impacto) antes de aprobar.",
@@ -825,7 +874,13 @@
     "executed_before_protocol": "La ejecución no puede ser anterior a la aprobación del protocolo.",
     "action_limit_required": "Indique el límite de acción (no hay valor por defecto para ese grado y ensayo).",
     "invalid_point_code": "Código de punto no válido.",
-    "point_code_taken": "Ya existe un punto con ese código."
+    "point_code_taken": "Ya existe un punto con ese código.",
+    "manager_not_qualified": "El gestor ambiental no está calificado (aprobado o condicionado).",
+    "manifest_required": "Este residuo exige gestor ambiental y número de manifiesto.",
+    "controls_required": "Riesgo importante o intolerable: indique el tipo de control y los controles propuestos.",
+    "lost_days_required": "Indique los días perdidos.",
+    "invalid_ppe_code": "Código de EPP no válido.",
+    "ppe_code_taken": "Ya existe un EPP con ese código."
   },
   "fieldErrors": {
     "required": "Obligatorio.",
@@ -1177,7 +1232,8 @@
         "INSPECTION": "Inspección de la autoridad",
         "OTHER": "Otro",
         "PROFICIENCY": "Ensayo de aptitud",
-        "INDICATOR": "Indicador"
+        "INDICATOR": "Indicador",
+        "INCIDENT": "Incidente / accidente"
       },
       "type": {
         "CORRECTIVE": "Correctiva",
@@ -2841,6 +2897,348 @@
         "lastResult": "Último resultado",
         "sampledAt": "Fecha y hora del muestreo",
         "value": "Valor",
+        "comment": "Comentario"
+      }
+    }
+  },
+  "hse": {
+    "dashboard": {
+      "title": "Estado de ambiente y SST",
+      "significantAspects": "Aspectos ambientales significativos",
+      "nonCompliant": "Requisitos legales no cumplidos o parciales",
+      "evaluationsDue": "Evaluaciones legales pendientes",
+      "wasteStored": "Residuos almacenados sin entregar",
+      "intolerable": "Riesgos de SST importantes o intolerables",
+      "openIncidents": "Incidentes abiertos",
+      "pendingPpe": "Mis EPP por confirmar",
+      "openSuggestions": "Sugerencias sin responder",
+      "nextDrill": "Próximo simulacro"
+    },
+    "aspect": {
+      "new": "Nuevo aspecto",
+      "empty": "No hay aspectos registrados.",
+      "criteria": "Significancia = frecuencia × severidad (1–5 cada una). Significativo si ≥ 12 o si hay un requisito legal asociado.",
+      "edit": "Editar",
+      "yes": "Sí",
+      "no": "No",
+      "condition": {
+        "NORMAL": "Normal",
+        "ABNORMAL": "Anormal",
+        "EMERGENCY": "Emergencia"
+      },
+      "fields": {
+        "code": "Código",
+        "process": "Proceso",
+        "activity": "Actividad",
+        "aspect": "Aspecto ambiental",
+        "impact": "Impacto ambiental",
+        "condition": "Condición",
+        "frequency": "Frecuencia",
+        "severity": "Severidad",
+        "legalRequirement": "Tiene requisito legal asociado",
+        "controls": "Controles operacionales",
+        "owner": "Responsable",
+        "active": "Vigente",
+        "reason": "Motivo",
+        "significant": "Significativo"
+      }
+    },
+    "hazard": {
+      "new": "Nuevo peligro",
+      "empty": "No hay peligros registrados.",
+      "criteria": "Riesgo = probabilidad × severidad (1–5). ≤ 2 trivial · ≤ 4 tolerable · ≤ 9 moderado · ≤ 16 importante · > 16 intolerable. Importante o intolerable exige controles según la jerarquía.",
+      "edit": "Editar",
+      "controlsHelp": "Obligatorio en riesgos importantes o intolerables.",
+      "routine": {
+        "yes": "Rutinaria",
+        "no": "No rutinaria"
+      },
+      "type": {
+        "PHYSICAL": "Físico",
+        "CHEMICAL": "Químico",
+        "BIOLOGICAL": "Biológico",
+        "ERGONOMIC": "Ergonómico",
+        "PSYCHOSOCIAL": "Psicosocial",
+        "MECHANICAL": "Mecánico",
+        "ELECTRICAL": "Eléctrico",
+        "LOCATIVE": "Locativo"
+      },
+      "control": {
+        "ELIMINATION": "Eliminación",
+        "SUBSTITUTION": "Sustitución",
+        "ENGINEERING": "Control de ingeniería",
+        "ADMINISTRATIVE": "Control administrativo",
+        "PPE": "EPP"
+      },
+      "level": {
+        "TRIVIAL": "Trivial",
+        "TOLERABLE": "Tolerable",
+        "MODERATE": "Moderado",
+        "IMPORTANT": "Importante",
+        "INTOLERABLE": "Intolerable"
+      },
+      "fields": {
+        "code": "Código",
+        "process": "Proceso",
+        "activity": "Actividad",
+        "routine": "Tipo de actividad",
+        "hazardType": "Tipo de peligro",
+        "hazard": "Peligro",
+        "risk": "Riesgo",
+        "probability": "Probabilidad",
+        "severity": "Severidad",
+        "owner": "Responsable",
+        "existingControls": "Controles existentes",
+        "controlType": "Control propuesto (jerarquía)",
+        "residualProbability": "Probabilidad residual",
+        "residualSeverity": "Severidad residual",
+        "proposedControls": "Controles propuestos",
+        "active": "Vigente",
+        "reason": "Motivo",
+        "level": "Nivel",
+        "residualLevel": "Nivel residual"
+      }
+    },
+    "legal": {
+      "new": "Nuevo requisito legal",
+      "empty": "No hay requisitos legales.",
+      "evaluate": "Evaluar cumplimiento",
+      "edit": "Editar",
+      "data": "Requisito",
+      "history": "Historial de evaluaciones",
+      "noEvaluations": "Aún no se ha evaluado.",
+      "actionsHelp": "Obligatorias si el cumplimiento no es total.",
+      "status": {
+        "NOT_EVALUATED": "Sin evaluar",
+        "COMPLIANT": "Cumple",
+        "PARTIAL": "Cumple parcialmente",
+        "NON_COMPLIANT": "No cumple"
+      },
+      "fields": {
+        "code": "Código",
+        "title": "Norma",
+        "issuer": "Emisor / autoridad",
+        "reference": "Artículo / referencia",
+        "requirement": "Requisito aplicable",
+        "standards": "Normas del SGI",
+        "process": "Proceso",
+        "responsible": "Responsable",
+        "active": "Vigente",
+        "reason": "Motivo",
+        "nextEvaluationDue": "Próxima evaluación",
+        "status": "Cumplimiento",
+        "evaluatedAt": "Fecha de evaluación",
+        "evidence": "Evidencia",
+        "actions": "Acciones"
+      }
+    },
+    "waste": {
+      "new": "Registrar residuo",
+      "empty": "No hay residuos registrados.",
+      "totals": "Generado en {year}",
+      "storedQty": "{qty} almacenado",
+      "deliver": "Entregar a gestor",
+      "regulatedHelp": "Residuo peligroso, farmacéutico o biológico: exige gestor ambiental calificado y número de manifiesto.",
+      "category": {
+        "HAZARDOUS": "Peligroso",
+        "PHARMACEUTICAL": "Farmacéutico (medicamentos)",
+        "BIOLOGICAL": "Biológico / infeccioso",
+        "RECYCLABLE": "Reciclable",
+        "COMMON": "Común"
+      },
+      "disposal": {
+        "INCINERATION": "Incineración",
+        "TREATMENT": "Tratamiento",
+        "RECYCLING": "Reciclaje",
+        "LANDFILL": "Relleno sanitario",
+        "RETURN_TO_SUPPLIER": "Devolución al proveedor"
+      },
+      "status": {
+        "STORED": "Almacenado",
+        "DELIVERED": "Entregado"
+      },
+      "fields": {
+        "code": "Código",
+        "category": "Categoría",
+        "source": "Fuente / área",
+        "description": "Descripción",
+        "quantity": "Cantidad",
+        "unit": "Unidad",
+        "generatedAt": "Fecha de generación",
+        "disposal": "Disposición",
+        "manifestNumber": "N.º de manifiesto",
+        "status": "Estado",
+        "deliveredAt": "Fecha de entrega",
+        "manager": "Gestor ambiental",
+        "certificate": "Certificado de disposición"
+      }
+    },
+    "drill": {
+      "new": "Planificar simulacro",
+      "empty": "No hay simulacros.",
+      "record": "Registrar ejecución",
+      "cancel": "Anular",
+      "type": {
+        "FIRE": "Incendio",
+        "EARTHQUAKE": "Sismo",
+        "CHEMICAL_SPILL": "Derrame químico",
+        "GAS_LEAK": "Fuga de gas",
+        "EVACUATION": "Evacuación",
+        "MEDICAL": "Emergencia médica",
+        "OTHER": "Otro"
+      },
+      "result": {
+        "SATISFACTORY": "Satisfactorio",
+        "NEEDS_IMPROVEMENT": "Requiere mejoras",
+        "UNSATISFACTORY": "No satisfactorio"
+      },
+      "status": {
+        "PLANNED": "Planificado",
+        "EXECUTED": "Ejecutado",
+        "CANCELLED": "Anulado"
+      },
+      "fields": {
+        "code": "Código",
+        "type": "Tipo de emergencia",
+        "area": "Área",
+        "plannedDate": "Fecha",
+        "targetMinutes": "Tiempo objetivo (min)",
+        "scenario": "Escenario",
+        "coordinator": "Coordinador",
+        "response": "Tiempo real / objetivo",
+        "result": "Resultado",
+        "status": "Estado",
+        "executedAt": "Fecha de ejecución",
+        "participants": "Participantes",
+        "responseMinutes": "Tiempo de respuesta (min)",
+        "observations": "Observaciones",
+        "improvements": "Mejoras",
+        "reason": "Motivo"
+      }
+    },
+    "ppe": {
+      "newItem": "Nuevo EPP",
+      "deliver": "Registrar entrega",
+      "mine": "Mis EPP",
+      "noneMine": "No tiene entregas registradas.",
+      "acknowledged": "Recepción confirmada",
+      "acknowledge": "Confirmar recepción",
+      "acknowledgeHelp": "Confirma que recibió el equipo, que se le explicó su uso y que lo usará según el procedimiento.",
+      "pendingCount": "{n} entrega(s) pendientes de confirmar.",
+      "catalog": "Catálogo de EPP",
+      "emptyItems": "No hay EPP en el catálogo.",
+      "deliveries": "Entregas",
+      "emptyDeliveries": "No hay entregas.",
+      "pending": "Pendiente",
+      "category": {
+        "HEAD": "Cabeza",
+        "EYES_FACE": "Ojos y cara",
+        "HEARING": "Auditiva",
+        "RESPIRATORY": "Respiratoria",
+        "HANDS": "Manos",
+        "FEET": "Pies",
+        "BODY": "Cuerpo",
+        "FALL": "Caídas de altura"
+      },
+      "fields": {
+        "code": "Código",
+        "name": "Equipo",
+        "category": "Protección",
+        "standardRef": "Norma técnica",
+        "replacementMonths": "Reposición (meses)",
+        "item": "EPP",
+        "quantity": "Cantidad",
+        "size": "Talla",
+        "deliveredAt": "Fecha de entrega",
+        "people": "Personas",
+        "replacementDue": "Reposición",
+        "deliveries": "Entregas",
+        "person": "Persona",
+        "acknowledgedAt": "Confirmación"
+      }
+    },
+    "participation": {
+      "new": "Nuevo registro",
+      "suggest": "Enviar sugerencia",
+      "empty": "No hay registros.",
+      "answer": "Responder",
+      "type": {
+        "COMMITTEE_MEETING": "Reunión del comité paritario",
+        "CONSULTATION": "Consulta a los trabajadores",
+        "SAFETY_TALK": "Charla de seguridad",
+        "SUGGESTION": "Sugerencia de un trabajador"
+      },
+      "status": {
+        "OPEN": "Pendiente de respuesta",
+        "ANSWERED": "Atendida"
+      },
+      "fields": {
+        "code": "Código",
+        "type": "Tipo",
+        "heldAt": "Fecha",
+        "title": "Tema",
+        "summary": "Resumen / descripción",
+        "participants": "Participantes",
+        "agreements": "Acuerdos",
+        "status": "Estado",
+        "response": "Respuesta"
+      }
+    },
+    "incident": {
+      "new": "Reportar incidente",
+      "empty": "No hay incidentes.",
+      "report": "Reporte",
+      "reportAuthority": "Registrar notificación al IESS",
+      "authorityNotice": "Debe notificarse al IESS en {days} días (han pasado {elapsed}).",
+      "lostDaysN": "{n} días perdidos",
+      "investigation": "Investigación",
+      "createCapa": "Crear CAPA",
+      "assign": "Asignar investigador",
+      "waiting": "Pendiente de asignación por SST.",
+      "submit": "Enviar investigación",
+      "capaNeeded": "Este caso exige una CAPA antes del cierre.",
+      "closure": "Cierre",
+      "close": "Cerrar",
+      "return": "Devolver",
+      "type": {
+        "ACCIDENT": "Accidente de trabajo",
+        "NEAR_MISS": "Incidente (casi accidente)",
+        "OCCUPATIONAL_DISEASE": "Enfermedad profesional",
+        "ENVIRONMENTAL": "Incidente ambiental",
+        "EMERGENCY": "Emergencia"
+      },
+      "severity": {
+        "NONE": "Sin lesión",
+        "FIRST_AID": "Primeros auxilios",
+        "MEDICAL_TREATMENT": "Atención médica",
+        "LOST_TIME": "Con baja (días perdidos)",
+        "FATAL": "Mortal"
+      },
+      "status": {
+        "REPORTED": "Reportado",
+        "INVESTIGATING": "En investigación",
+        "PENDING_CLOSURE": "Pendiente de cierre",
+        "CLOSED": "Cerrado"
+      },
+      "fields": {
+        "code": "Código",
+        "type": "Tipo",
+        "occurredAt": "Fecha y hora",
+        "location": "Lugar",
+        "process": "Proceso",
+        "affectedPerson": "Persona afectada",
+        "severity": "Gravedad",
+        "lostDays": "Días perdidos",
+        "description": "Descripción",
+        "immediateActions": "Acciones inmediatas",
+        "status": "Estado",
+        "reportedBy": "Reportó",
+        "authorityReportedAt": "Notificado al IESS",
+        "investigator": "Investigador",
+        "immediateCauses": "Causas inmediatas",
+        "rootCause": "Causa raíz",
+        "lessons": "Lecciones aprendidas",
+        "closedBy": "Cerró",
         "comment": "Comentario"
       }
     }

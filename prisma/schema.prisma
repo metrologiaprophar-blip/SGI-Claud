@@ -122,6 +122,7 @@ enum CapaSource {
   INSPECTION
   PROFICIENCY
   INDICATOR
+  INCIDENT
   OTHER
 }
 
@@ -1910,4 +1911,373 @@ model MonitoringResult {
   point MonitoringPoint @relation(fields: [pointId], references: [id])
 
   @@index([organizationId, pointId, sampledAt])
+}
+
+// ───────────────────────────── Fase 9: ambiente (ISO 14001) y SST (ISO 45001) ─────────────────────────────
+
+enum OperatingCondition {
+  NORMAL
+  ABNORMAL
+  EMERGENCY
+}
+
+/// Aspecto ambiental de una actividad con su impacto y evaluación de significancia (ISO 14001 6.1.2).
+model EnvironmentalAspect {
+  id               String             @id @default(cuid())
+  organizationId   String
+  code             String
+  processId        String
+  activity         String
+  aspect           String
+  impact           String
+  condition        OperatingCondition
+  frequency        Int
+  severity         Int
+  legalRequirement Boolean            @default(false)
+  score            Int
+  significant      Boolean
+  controls         String?
+  ownerId          String
+  active           Boolean            @default(true)
+  createdById      String
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  @@unique([organizationId, code])
+  @@index([organizationId, significant])
+}
+
+enum ComplianceStatus {
+  NOT_EVALUATED
+  COMPLIANT
+  PARTIAL
+  NON_COMPLIANT
+}
+
+/// Requisito legal o reglamentario aplicable (ambiente, SST u otros) con su evaluación de cumplimiento.
+model LegalRequirement {
+  id                String           @id @default(cuid())
+  organizationId    String
+  code              String
+  title             String
+  issuer            String
+  reference         String?
+  requirement       String
+  standards         Json
+  processId         String?
+  responsibleId     String
+  status            ComplianceStatus @default(NOT_EVALUATED)
+  lastEvaluatedAt   DateTime?
+  nextEvaluationDue DateTime?
+  active            Boolean          @default(true)
+  createdById       String
+  createdAt         DateTime         @default(now())
+
+  evaluations LegalEvaluation[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+}
+
+/// Evaluación del cumplimiento legal (historial de solo inserción).
+model LegalEvaluation {
+  id             String           @id @default(cuid())
+  organizationId String
+  requirementId  String
+  evaluatedAt    DateTime
+  status         ComplianceStatus
+  evidence       String
+  actions        String?
+  evaluatedById  String
+  createdAt      DateTime         @default(now())
+
+  requirement LegalRequirement @relation(fields: [requirementId], references: [id])
+
+  @@index([organizationId, requirementId])
+}
+
+enum WasteCategory {
+  HAZARDOUS
+  PHARMACEUTICAL
+  BIOLOGICAL
+  RECYCLABLE
+  COMMON
+}
+
+enum WasteDisposal {
+  INCINERATION
+  TREATMENT
+  RECYCLING
+  LANDFILL
+  RETURN_TO_SUPPLIER
+}
+
+enum WasteStatus {
+  STORED
+  DELIVERED
+}
+
+/// Generación de residuos y su entrega a un gestor ambiental (manifiesto para peligrosos).
+model WasteRecord {
+  id             String         @id @default(cuid())
+  organizationId String
+  code           String
+  category       WasteCategory
+  description    String
+  source         String
+  quantity       Float
+  unit           String
+  generatedAt    DateTime
+  status         WasteStatus    @default(STORED)
+  disposal       WasteDisposal?
+  managerId      String?
+  manifestNumber String?
+  certificate    String?
+  deliveredAt    DateTime?
+  recordedById   String
+  createdAt      DateTime       @default(now())
+
+  @@unique([organizationId, code])
+  @@index([organizationId, generatedAt])
+}
+
+enum EmergencyType {
+  FIRE
+  EARTHQUAKE
+  CHEMICAL_SPILL
+  GAS_LEAK
+  EVACUATION
+  MEDICAL
+  OTHER
+}
+
+enum DrillStatus {
+  PLANNED
+  EXECUTED
+  CANCELLED
+}
+
+enum DrillResult {
+  SATISFACTORY
+  NEEDS_IMPROVEMENT
+  UNSATISFACTORY
+}
+
+/// Simulacro de emergencia: planificación, ejecución y evaluación.
+model EmergencyDrill {
+  id              String        @id @default(cuid())
+  organizationId  String
+  code            String
+  type            EmergencyType
+  scenario        String
+  area            String
+  plannedDate     DateTime
+  targetMinutes   Float?
+  status          DrillStatus   @default(PLANNED)
+  executedAt      DateTime?
+  participants    Int?
+  responseMinutes Float?
+  result          DrillResult?
+  observations    String?
+  improvements    String?
+  coordinatorId   String
+  cancelReason    String?
+  createdById     String
+  createdAt       DateTime      @default(now())
+
+  @@unique([organizationId, code])
+  @@index([organizationId, plannedDate])
+}
+
+enum HazardType {
+  PHYSICAL
+  CHEMICAL
+  BIOLOGICAL
+  ERGONOMIC
+  PSYCHOSOCIAL
+  MECHANICAL
+  ELECTRICAL
+  LOCATIVE
+}
+
+enum ControlType {
+  ELIMINATION
+  SUBSTITUTION
+  ENGINEERING
+  ADMINISTRATIVE
+  PPE
+}
+
+enum OhsRiskLevel {
+  TRIVIAL
+  TOLERABLE
+  MODERATE
+  IMPORTANT
+  INTOLERABLE
+}
+
+/// Identificación de peligros, evaluación de riesgos y controles (IPERC, ISO 45001 6.1.2).
+model HazardAssessment {
+  id                  String        @id @default(cuid())
+  organizationId      String
+  code                String
+  processId           String
+  activity            String
+  routine             Boolean       @default(true)
+  hazardType          HazardType
+  hazard              String
+  risk                String
+  probability         Int
+  severity            Int
+  score               Int
+  level               OhsRiskLevel
+  existingControls    String?
+  controlType         ControlType?
+  proposedControls    String?
+  residualProbability Int?
+  residualSeverity    Int?
+  residualLevel       OhsRiskLevel?
+  ownerId             String
+  active              Boolean       @default(true)
+  createdById         String
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  @@unique([organizationId, code])
+  @@index([organizationId, level])
+}
+
+enum IncidentType {
+  ACCIDENT
+  NEAR_MISS
+  OCCUPATIONAL_DISEASE
+  ENVIRONMENTAL
+  EMERGENCY
+}
+
+enum InjurySeverity {
+  NONE
+  FIRST_AID
+  MEDICAL_TREATMENT
+  LOST_TIME
+  FATAL
+}
+
+enum IncidentStatus {
+  REPORTED
+  INVESTIGATING
+  PENDING_CLOSURE
+  CLOSED
+}
+
+/// Incidente, accidente o enfermedad profesional: reporte, investigación y cierre (ISO 45001 10.2).
+model Incident {
+  id                  String         @id @default(cuid())
+  organizationId      String
+  code                String
+  type                IncidentType
+  occurredAt          DateTime
+  location            String
+  processId           String
+  description         String
+  affectedPerson      String?
+  severity            InjurySeverity @default(NONE)
+  lostDays            Int?
+  immediateActions    String?
+  status              IncidentStatus @default(REPORTED)
+  investigatorId      String?
+  immediateCauses     String?
+  rootCause           String?
+  lessons             String?
+  authorityReportedAt DateTime?
+  closeComment        String?
+  closedById          String?
+  closedAt            DateTime?
+  reportedById        String
+  createdAt           DateTime       @default(now())
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+}
+
+enum PpeCategory {
+  HEAD
+  EYES_FACE
+  HEARING
+  RESPIRATORY
+  HANDS
+  FEET
+  BODY
+  FALL
+}
+
+/// Equipo de protección personal del catálogo.
+model PpeItem {
+  id                String      @id @default(cuid())
+  organizationId    String
+  code              String
+  name              String
+  category          PpeCategory
+  standardRef       String?
+  replacementMonths Int?
+  active            Boolean     @default(true)
+  createdAt         DateTime    @default(now())
+
+  deliveries PpeDelivery[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId])
+}
+
+/// Entrega de EPP a una persona; la persona confirma la recepción con su firma.
+model PpeDelivery {
+  id             String    @id @default(cuid())
+  organizationId String
+  itemId         String
+  userId         String
+  quantity       Int
+  size           String?
+  deliveredAt    DateTime
+  replacementDue DateTime?
+  acknowledgedAt DateTime?
+  deliveredById  String
+  createdAt      DateTime  @default(now())
+
+  item PpeItem @relation(fields: [itemId], references: [id])
+
+  @@index([organizationId, userId])
+}
+
+enum ParticipationType {
+  COMMITTEE_MEETING
+  CONSULTATION
+  SAFETY_TALK
+  SUGGESTION
+}
+
+enum ParticipationStatus {
+  OPEN
+  ANSWERED
+}
+
+/// Consulta y participación de los trabajadores: comité, consultas, charlas y sugerencias (ISO 45001 5.4).
+model Participation {
+  id             String              @id @default(cuid())
+  organizationId String
+  code           String
+  type           ParticipationType
+  title          String
+  heldAt         DateTime
+  participants   String?
+  summary        String
+  agreements     String?
+  status         ParticipationStatus @default(OPEN)
+  response       String?
+  respondedById  String?
+  respondedAt    DateTime?
+  createdById    String
+  createdAt      DateTime            @default(now())
+
+  @@unique([organizationId, code])
+  @@index([organizationId, type])
 }

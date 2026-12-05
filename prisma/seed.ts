@@ -456,6 +456,69 @@ async function seedMonitoringPoints(organizationId: string) {
     await prisma.monitoringPoint.create({ data: { organizationId, processId: pro.id, ...p } });
 }
 
+/** Catálogo de EPP y requisitos legales de ejemplo (F9). Verificar la vigencia de las normas antes de usarlas. */
+async function seedHse(organizationId: string, ownerId: string) {
+  if ((await prisma.ppeItem.count({ where: { organizationId } })) === 0) {
+    const items = [
+      {
+        code: "EPP-GAF",
+        name: "Gafas de seguridad",
+        category: "EYES_FACE" as const,
+        replacementMonths: 12,
+      },
+      {
+        code: "EPP-GUA",
+        name: "Guantes de nitrilo",
+        category: "HANDS" as const,
+        replacementMonths: 1,
+      },
+      {
+        code: "EPP-RES",
+        name: "Respirador media cara con filtros",
+        category: "RESPIRATORY" as const,
+        replacementMonths: 6,
+      },
+      {
+        code: "EPP-ZAP",
+        name: "Calzado de seguridad",
+        category: "FEET" as const,
+        replacementMonths: 12,
+      },
+      {
+        code: "EPP-AUD",
+        name: "Protector auditivo tipo copa",
+        category: "HEARING" as const,
+        replacementMonths: 24,
+      },
+    ];
+    for (const i of items) await prisma.ppeItem.create({ data: { organizationId, ...i } });
+  }
+  if ((await prisma.legalRequirement.count({ where: { organizationId } })) === 0) {
+    const reqs = [
+      {
+        code: "LEG-2026-0001",
+        title: "Código Orgánico del Ambiente (COA) y su reglamento",
+        issuer: "Ministerio del Ambiente",
+        requirement:
+          "Gestión integral de residuos y desechos peligrosos: registro como generador, almacenamiento temporal y entrega a gestores autorizados con manifiesto.",
+        standards: ["ISO14001"],
+      },
+      {
+        code: "LEG-2026-0002",
+        title: "Resolución C.D. 513 — Reglamento del Seguro General de Riesgos del Trabajo",
+        issuer: "IESS",
+        requirement:
+          "Notificar los accidentes de trabajo y enfermedades profesionales al IESS dentro del plazo establecido.",
+        standards: ["ISO45001"],
+      },
+    ];
+    for (const r of reqs)
+      await prisma.legalRequirement.create({
+        data: { organizationId, responsibleId: ownerId, createdById: ownerId, ...r },
+      });
+  }
+}
+
 async function upsertUser(
   organizationId: string,
   u: { username: string; fullName: string; role: Role; jobTitle?: string; email?: string },
@@ -573,6 +636,19 @@ async function main() {
       ),
     ],
     [
+      "PROPHAR",
+      await upsertUser(
+        prophar.id,
+        {
+          username: "sst",
+          fullName: "Responsable de Seguridad, Salud y Ambiente",
+          role: "USUARIO",
+          jobTitle: "Seguridad, Salud y Ambiente",
+        },
+        adminPassword,
+      ),
+    ],
+    [
       "OTRA",
       await upsertUser(
         other.id,
@@ -601,6 +677,8 @@ async function main() {
     "PRODUCTION_MANAGE",
     "QC_MANAGE",
     "VALIDATION_MANAGE",
+    "ENV_MANAGE",
+    "OHS_MANAGE",
   ]);
   await grant(byName("PROPHAR", "metrologia")!, ["DOC_MANAGE", "METROLOGY_MANAGE"]);
   await grant(byName("PROPHAR", "calidad")!, [
@@ -619,6 +697,8 @@ async function main() {
   await seedManagement(prophar.id, byName("PROPHAR", "calidad")!);
   await grant(byName("PROPHAR", "produccion")!, ["PRODUCTION_MANAGE"]);
   await seedMonitoringPoints(prophar.id);
+  await grant(byName("PROPHAR", "sst")!, ["ENV_MANAGE", "OHS_MANAGE"]);
+  await seedHse(prophar.id, byName("PROPHAR", "sst")!);
   await grant(byName("OTRA", "admin")!, ["DOC_MANAGE", "DOC_APPROVE", "QA_APPROVE"]);
 
   console.log("\nSeed completado:");
