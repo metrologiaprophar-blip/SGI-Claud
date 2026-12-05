@@ -61,7 +61,8 @@ src/
   features/<modulo>/     # service.ts (lógica testeable) · actions.ts ("use server") · components/
                          # documents, deviations, capa, change-control, quality (compartido), metrology, warehouse,
                          # audits, partners, complaints, training, context, policy, risks, indicators,
-                         # reviews (revisión por la dirección), product-reviews (RAP)
+                         # reviews (revisión por la dirección), product-reviews (RAP), batch-release,
+                         # lab-investigations (OOS/OOT), validations, env-monitoring
   server/
     db/client.ts         # PrismaClient singleton (uso restringido)
     db/tenant-client.ts  # createTenantClient(): extensión Prisma + TENANT_MODELS
@@ -184,6 +185,10 @@ una persona (`rm prisma/generated/sqlite/dev.db && npm run db:setup`).
     `features/indicators/rules.ts`. `RiskAssessment` es de solo inserción. Las revisiones (dirección y RAP) guardan
     una fotografía de datos (`features/reviews/snapshots.ts`) que se firma con el contenido; las acciones de
     riesgos y revisiones van en `QualityAction` (`riskId`/`reviewId`) mediante `actions-service.ts`.
+20. **Producción y laboratorio**: un lote solo se libera sin OOS ni desviaciones abiertas (`openIssuesForLot()` en
+    `features/batch-release/service.ts`, usado también por la bodega). Un OOS bloquea el lote y guarda su estado previo;
+    `MonitoringResult` es de solo inserción y un resultado de acción abre una desviación. Rendimiento, OOS y límites
+    del Anexo 1 solo en los `rules.ts` de cada feature.
 
 ## Convenciones de código
 
@@ -211,17 +216,18 @@ resuelve su propia solicitud de clave ni cambia su propio rol/estado.
 | `PROPHAR` | `metrologia` | USUARIO | igual que el admin |
 | `PROPHAR` | `calidad` | USUARIO | igual que el admin |
 | `PROPHAR` | `bodega` | USUARIO | igual que el admin |
+| `PROPHAR` | `produccion` | USUARIO | igual que el admin |
 | `OTRA` | `admin` | ADMIN_EMPRESA | igual (solo para pruebas de aislamiento) |
 
 Permisos GMP del seed: `admin` → `DOC_MANAGE` + `DOC_APPROVE` + `QA_APPROVE` + `METROLOGY_APPROVE` +
-`AUDIT_MANAGE` + `SUPPLIER_MANAGE` + `TRAINING_MANAGE` + `SGI_MANAGE` + `RISK_MANAGE` + `MANAGEMENT_APPROVE`;
-`metrologia` → `DOC_MANAGE` + `METROLOGY_MANAGE`; `calidad` → `QA_APPROVE` + `METROLOGY_APPROVE` + `AUDIT_MANAGE` +
-`SGI_MANAGE` + `RISK_MANAGE`;
-`bodega` → `WAREHOUSE_MANAGE`.
+`AUDIT_MANAGE` + `SUPPLIER_MANAGE` + `TRAINING_MANAGE` + `SGI_MANAGE` + `RISK_MANAGE` + `MANAGEMENT_APPROVE` +
+`PRODUCTION_MANAGE` + `QC_MANAGE` + `VALIDATION_MANAGE`; `metrologia` → `DOC_MANAGE` + `METROLOGY_MANAGE`;
+`calidad` → `QA_APPROVE` + `METROLOGY_APPROVE` + `AUDIT_MANAGE` + `SGI_MANAGE` + `RISK_MANAGE` + `QC_MANAGE` +
+`VALIDATION_MANAGE`; `bodega` → `WAREHOUSE_MANAGE`; `produccion` → `PRODUCTION_MANAGE`.
 El seed crea 4 equipos de ejemplo en PROPHAR (balanza, termohigrómetro vencido, juego de pesas patrón y pHmetro),
 4 áreas de almacén (ALM-01, cámara fría CF-02 con el termohigrómetro como sensor, cuarentena y devoluciones) y 2 productos
 (PT-0002 de cadena de frío), 4 proveedores/clientes de ejemplo (pendientes de calificación), 4 cursos de
-capacitación, 5 indicadores calculados (responsable `calidad`) y 5 partes interesadas. Volver a ejecutar el seed añade los permisos de referencia que falten (no quita ninguno).
+capacitación, 5 indicadores calculados (responsable `calidad`), 5 partes interesadas y 4 puntos de monitoreo ambiental. Volver a ejecutar el seed añade los permisos de referencia que falten (no quita ninguno).
 Circuitos de ejemplo: metrología elabora/investiga, calidad revisa o verifica, admin aprueba; bodega registra
 recepciones, lecturas y despachos, y calidad libera, evalúa excursiones y gestiona retiros.
 

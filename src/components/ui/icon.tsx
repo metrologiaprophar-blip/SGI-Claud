@@ -6,6 +6,7 @@ const PATHS = {
   docs: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
   quality: "M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6zM8.5 12l2.5 2.5 4.5-5",
   gauge: "M12 21a9 9 0 1 1 9-9M12 12l4-4M5 12h1M12 5v1M18 12h1",
+  factory: "M3 21V10l6 4v-4l6 4V5h6v16zM7 17h2M12 17h2M17 17h2",
   truck: "M3 6h11v10H3zM14 9h4l3 3v4h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01",
   audit: "M9 4h6v3H9zM7 5H5v16h14V5h-2M9 13l2 2 4-4",
   system: "M12 3 3 7.5 12 12l9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5",

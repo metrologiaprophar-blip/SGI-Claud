@@ -50,6 +50,11 @@ export const TENANT_MODELS = new Set([
   "IndicatorMeasurement",
   "ManagementReview",
   "ProductReview",
+  "BatchRecord",
+  "LabInvestigation",
+  "Validation",
+  "MonitoringPoint",
+  "MonitoringResult",
 ]);
 
 /** Modelos de solo inserción (integridad de datos GMP). */

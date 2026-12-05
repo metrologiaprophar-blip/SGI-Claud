@@ -6,6 +6,7 @@ import { requirePermission } from "@/server/permissions";
 import { recordSignature, verifySigner } from "@/server/signatures";
 import { sha256 } from "@/server/storage";
 import type { TenantDb } from "@/server/db/tenant-client";
+import { openIssuesForLot } from "../batch-release/service";
 import { nextCode, parseDay, requireText, withCodeRetry } from "../quality/shared";
 
 export const RECEIPT_ENTITY = "Receipt";
@@ -188,6 +189,11 @@ export async function decideReceipt(ctx: ServiceContext, id: string, input: Rece
     if (receipt.lot.status === "REJECTED" || receipt.lot.status === "RECALLED")
       throw new ServiceError("lot_blocked");
     if (receipt.lot.expiryDate <= new Date()) throw new ServiceError("lot_expired");
+    // Lote fabricado: lo libera QA en su expediente de lote; un OOS o desviación abierta lo bloquea.
+    const batch = await ctx.db.batchRecord.findFirst({ where: { lotId: receipt.lotId } });
+    if (batch && batch.status !== "RELEASED") throw new ServiceError("batch_not_released");
+    if ((await openIssuesForLot(ctx.db, receipt.lot)).blocking > 0)
+      throw new ServiceError("lot_has_open_issues");
   }
   const meaning = release ? "APPROVED" : "REJECTED";
   const signer = await verifySigner(ctx, input.password, {

@@ -66,9 +66,10 @@ La arquitectura es multiempresa (SaaS), aunque el primer y principal cliente es 
 | F5 — Almacén y distribución (BPADT) ✅ | Áreas y sensores, **monitoreo de temperatura y humedad** (manual y datalogger CSV), **excursiones** automáticas con evaluación de QA, productos, registros sanitarios y lotes, recepción y cuarentena, despacho con **FEFO** y cadena de frío, devoluciones, **retiros de mercado y simulacros**. Detalle en §16. |
 | F6 — Auditorías, proveedores, quejas y capacitación ✅ | Plan anual, **autoinspecciones GMP/BPADT** con lista de verificación y puntuación, auditorías a proveedores, inspecciones de la autoridad y hallazgos con CAPA; calificación y **evaluación ponderada** de proveedores, transportistas y clientes; **quejas de producto** con farmacovigilancia; cursos, **matriz de capacitación** y sesiones con asistencia y nota. Detalle en §17. |
 | F7 — Dirección e indicadores ✅ | Contexto (FODA) y partes interesadas, **política** versionada aprobada por la dirección, **riesgos ICH Q9** (AMFE, mapa de calor, plan de tratamiento), **indicadores y objetivos** (manuales o calculados con datos del sistema), **revisión por la dirección** y **revisión anual de producto (RAP/PQR)**. Detalle en §18. |
-| F8 — Producción y laboratorio | Liberación de lotes de producción, **OOS/OOT**, validaciones (proceso, limpieza, métodos, sistemas computarizados), monitoreo ambiental; consola SUPER_ADMIN y exportaciones. |
+| F8 — Producción y laboratorio ✅ | **Expediente y liberación de lotes** de producción, **OOS/OOT** (fases I/II, bloqueo del lote), **validaciones** (proceso, limpieza, métodos, sistemas computarizados) y **monitoreo ambiental** de áreas limpias (Anexo 1). Detalle en §19. Consola SUPER_ADMIN, exportaciones y RLS pasan a F11. |
 | F9 — Ambiente y SST | **ISO 14001**: aspectos e impactos, matriz legal, residuos, emergencias y simulacros. **ISO 45001**: IPERC, incidentes y accidentes, EPP, consulta y participación. |
 | F10 — Laboratorio avanzado (ISO/IEC 17025) | Estimación de incertidumbre (presupuestos GUM), validación y verificación de métodos, emisión de informes de ensayo y certificados de calibración. |
+| F11 — Plataforma | Consola SUPER_ADMIN (empresas y su primer administrador), exportaciones (CSV/PDF) de registros, Row-Level Security de PostgreSQL como segunda barrera de aislamiento. |
 
 ---
 
@@ -144,7 +145,7 @@ Base de datos y esquema compartidos con columna `organizationId` en toda tabla d
    rellena `organizationId` en las altas). El cliente sin filtro solo se usa en `src/server/**`, el seed y la
    consola SUPER_ADMIN; una regla de ESLint lo impide en el resto.
 3. Pruebas automáticas "empresa A no ve ni modifica datos de empresa B" en cada módulo.
-4. En producción, Row-Level Security de PostgreSQL como segunda barrera (F8).
+4. En producción, Row-Level Security de PostgreSQL como segunda barrera (F11).
 5. IDs no secuenciales (`cuid`); recurso de otra empresa → 404.
 
 ---
@@ -639,8 +640,53 @@ los indicadores tienen código propio (`IND-CAL`…).
 - Vincular desviaciones y cambios a productos para alimentar la RAP automáticamente (F8: lotes de producción).
 - Exportación a PDF de la revisión por la dirección y de la RAP.
 
-## 19. Preguntas abiertas
+## 19. Fase 8 — Producción y laboratorio (implementada)
 
-- Orden de las fases F8–F10 (propuesta: F8 Producción y laboratorio).
+Nueva área **Producción** en la barra superior (liberación de lotes, validaciones, monitoreo ambiental); OOS/OOT en
+Calidad GMP. Permisos nuevos: `PRODUCTION_MANAGE` (expedientes de lote, puntos de monitoreo), `QC_MANAGE`
+(OOS/OOT, resultados de monitoreo) y `VALIDATION_MANAGE` (protocolos y ejecución). Las decisiones son de QA
+(`QA_APPROVE`) y siempre de una persona distinta. Códigos: `LIB-`, `OOS-`/`OOT-`, `VAL-` + año + correlativo.
+
+### Expediente y liberación de lotes
+- Alta por producción: producto, lote, fabricación, vencimiento, tamaño y rendimiento teórico con límites
+  (95–102 % por defecto). Crea el lote en **cuarentena**.
+- Revisión del expediente: lista de 9 ítems (registro completo, materiales liberados, equipos, controles en proceso,
+  resultados de CC, desviaciones, cambios, conciliación de material impreso, monitoreo ambiental), cada uno
+  conforme / no conforme (con comentario) / no aplica, y rendimiento real.
+- Envío firmado (Elaboró): ítems completos sin "no conforme" y rendimiento dentro de límites.
+- Decisión de QA firmada: **liberar** (solo sin OOS ni desviaciones abiertas que mencionen el lote, y lote vigente),
+  **rechazar** (lote rechazado) o devolver. En bodega, una recepción de un lote fabricado no se libera antes que su
+  expediente, ni con incidencias abiertas.
+
+### OOS / OOT
+- Registro por control de calidad: ensayo, especificación y límites, resultado, analista, equipo y lote. Un OOS
+  exige un resultado fuera de los límites y **bloquea el lote** (cuarentena) mientras se investiga.
+- **Fase I** (laboratorio) firmada: con error de laboratorio confirmado se propone invalidar; sin error, pasa a
+  **fase II** y un OOS abre automáticamente una **desviación** (laboratorio) vinculada al lote.
+- **Fase II** firmada: hallazgos, causa raíz y conclusión propuesta (confirmado, invalidado, no concluyente).
+- Cierre de QA firmado (distinto del analista y de quien envió): confirmado → lote rechazado; invalidado → el lote
+  recupera su estado anterior; no concluyente → sigue en cuarentena. QA crea la CAPA (origen OOS).
+
+### Validaciones
+- Proceso, limpieza, método analítico o sistema computarizado (categoría **GAMP 5** obligatoria), con protocolo,
+  criterios de aceptación y periodicidad de revalidación.
+- Protocolo aprobado por QA (distinto de quien lo preparó) → ejecución e informe firmados (resultados, desviaciones,
+  conclusión, cumple/no cumple; no anterior al protocolo) → informe aprobado por QA distinto del ejecutor:
+  **validado** (fija la próxima revalidación) o **fallido**. Panel de revalidaciones próximas.
+
+### Monitoreo ambiental (áreas limpias)
+- Puntos por sala y grado (A, B, C, D, CNC) y ensayo (partículas ≥ 0,5 y ≥ 5 µm, aire activo, sedimentación,
+  contacto, huella de guante). Límite de acción por defecto según **EU GMP Anexo 1 (2022)**; alerta opcional;
+  cambiar límites exige motivo.
+- Resultados de solo inserción (extensión de Prisma y trigger): alerta o acción exigen comentario; un resultado de
+  **acción abre automáticamente una desviación** (ambiente) vinculada.
+
+### Pendiente para fases posteriores
+- Vincular lotes de producción a materias primas (genealogía) y estabilidad.
+- Tendencias estadísticas de monitoreo ambiental y OOT (gráficos de control).
+
+## 20. Preguntas abiertas
+
+- Orden de las fases F9–F11 (propuesta: F9 Ambiente y SST).
 - Modelos de datalogger en uso y si exponen una API para lecturas en tiempo real (hoy: CSV).
 - Periodos de retención de registros que fija QA.

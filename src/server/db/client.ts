@@ -55,6 +55,28 @@ function createClient() {
           return query(args);
         },
       },
+      // Resultados de monitoreo ambiental: registro original. Solo se vincula la desviación que abren.
+      monitoringResult: {
+        delete: () => {
+          throw new Error("MonitoringResult es de solo inserción");
+        },
+        deleteMany: () => {
+          throw new Error("MonitoringResult es de solo inserción");
+        },
+        upsert: () => {
+          throw new Error("MonitoringResult es de solo inserción");
+        },
+        update: ({ args, query }) => {
+          if (Object.keys(args.data).some((k) => k !== "deviationId"))
+            throw new Error("MonitoringResult: los valores medidos no se pueden modificar");
+          return query(args);
+        },
+        updateMany: ({ args, query }) => {
+          if (Object.keys(args.data).some((k) => k !== "deviationId"))
+            throw new Error("MonitoringResult: los valores medidos no se pueden modificar");
+          return query(args);
+        },
+      },
       auditLog: {
         update: () => {
           throw new Error("AuditLog es de solo inserción");

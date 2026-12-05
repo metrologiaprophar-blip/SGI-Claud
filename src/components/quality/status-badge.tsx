@@ -50,6 +50,17 @@ const TONES: Record<string, Tone> = {
   IN_PREPARATION: "neutral",
   PENDING_APPROVAL: "warning",
   SUPERSEDED: "neutral",
+  // Producción y laboratorio
+  IN_REVIEW: "neutral",
+  PHASE_I: "warning",
+  PHASE_II: "warning",
+  PROTOCOL_APPROVED: "brand",
+  EXECUTED: "warning",
+  VALIDATED: "success",
+  FAILED: "danger",
+  OK: "success",
+  ALERT: "warning",
+  ACTION: "danger",
   // Comunes
   CLOSED: "success",
   CANCELLED: "neutral",

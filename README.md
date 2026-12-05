@@ -8,6 +8,10 @@ Plataforma web para el Sistema de Gestión Integrado de PROPHAR: BPM/GMP farmac�
 
 ## Estado
 
+**Fase 8 (Producción y laboratorio) completada:** nueva área Producción con expediente y liberación de lotes por QA,
+validaciones (proceso, limpieza, métodos, sistemas computarizados GAMP 5) y monitoreo ambiental de áreas limpias
+(límites del Anexo 1); investigaciones OOS/OOT con bloqueo del lote. Detalle en `PRD.md §19`.
+
 **Fase 7 (Dirección, riesgos e indicadores) completada:** contexto (FODA) y partes interesadas, política versionada
 aprobada por la dirección, riesgos ICH Q9 con mapa de calor y plan de tratamiento, indicadores y objetivos (manuales o
 calculados con datos del sistema), revisión por la dirección con fotografía de datos y revisión anual de producto.
@@ -83,6 +87,7 @@ Abre http://localhost:3000 e ingresa con:
 | `PROPHAR` | `metrologia` | `ChangeMe!2026` |
 | `PROPHAR` | `calidad` | `ChangeMe!2026` |
 | `PROPHAR` | `bodega` | `ChangeMe!2026` |
+| `PROPHAR` | `produccion` | `ChangeMe!2026` |
 
 Para probar los circuitos: `metrologia` elabora documentos y reporta o investiga desviaciones; `calidad` revisa
 documentos y actúa como Garantía de Calidad; `admin` aprueba documentos y también tiene permiso de QA; `bodega`

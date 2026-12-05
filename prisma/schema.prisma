@@ -1699,3 +1699,215 @@ model ProductReview {
   @@unique([organizationId, productId, year])
   @@index([organizationId, status])
 }
+
+// ───────────────────────────── Fase 8: producción y laboratorio ─────────────────────────────
+
+enum BatchRecordStatus {
+  IN_REVIEW
+  PENDING_QA
+  RELEASED
+  REJECTED
+}
+
+/// Expediente de lote de producción: revisión (lista de verificación, rendimiento) y liberación por QA.
+model BatchRecord {
+  id               String            @id @default(cuid())
+  organizationId   String
+  code             String
+  productId        String
+  lotId            String
+  batchSize        Float
+  unit             String
+  manufacturedAt   DateTime
+  theoreticalYield Float
+  actualYield      Float?
+  yieldMin         Float             @default(95)
+  yieldMax         Float             @default(102)
+  checklist        Json
+  notes            String?
+  status           BatchRecordStatus @default(IN_REVIEW)
+  preparedById     String
+  submittedAt      DateTime?
+  decidedById      String?
+  decidedAt        DateTime?
+  decisionComment  String?
+  createdAt        DateTime          @default(now())
+
+  @@unique([organizationId, code])
+  @@unique([organizationId, lotId])
+  @@index([organizationId, status])
+}
+
+enum LabResultType {
+  OOS
+  OOT
+}
+
+enum LabInvestigationStatus {
+  PHASE_I
+  PHASE_II
+  PENDING_QA
+  CLOSED
+}
+
+enum LabConclusion {
+  CONFIRMED
+  INVALIDATED
+  INCONCLUSIVE
+}
+
+/// Investigación de un resultado fuera de especificación (OOS) o de tendencia (OOT): fase I (laboratorio),
+/// fase II (investigación completa) y cierre por QA. Un OOS bloquea el lote mientras se investiga.
+model LabInvestigation {
+  id                String                 @id @default(cuid())
+  organizationId    String
+  code              String
+  type              LabResultType
+  productId         String?
+  lotId             String?
+  sampleRef         String?
+  test              String
+  method            String?
+  specification     String
+  lowerLimit        Float?
+  upperLimit        Float?
+  result            Float
+  unit              String
+  analystId         String
+  equipmentId       String?
+  detectedAt        DateTime
+  status            LabInvestigationStatus @default(PHASE_I)
+  phase1Findings    String?
+  labError          Boolean?
+  retestResults     String?
+  phase2Findings    String?
+  rootCause         String?
+  conclusion        LabConclusion?
+  deviationId       String?
+  previousLotStatus LotStatus?
+  submittedById     String?
+  closeComment      String?
+  closedById        String?
+  closedAt          DateTime?
+  recordedById      String
+  createdAt         DateTime               @default(now())
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+  @@index([organizationId, lotId])
+}
+
+enum ValidationType {
+  PROCESS
+  CLEANING
+  ANALYTICAL_METHOD
+  COMPUTERIZED_SYSTEM
+}
+
+enum ValidationStatus {
+  DRAFT
+  PROTOCOL_APPROVED
+  EXECUTED
+  VALIDATED
+  FAILED
+  CANCELLED
+}
+
+/// Validación (proceso, limpieza, método analítico, sistema computarizado): protocolo aprobado → ejecución →
+/// informe aprobado por QA; revalidación periódica.
+model Validation {
+  id                   String           @id @default(cuid())
+  organizationId       String
+  code                 String
+  type                 ValidationType
+  title                String
+  scope                String
+  productId            String?
+  processId            String
+  systemOrEquipment    String?
+  gampCategory         Int?
+  protocolRef          String
+  acceptanceCriteria   String
+  revalidationMonths   Int?
+  status               ValidationStatus @default(DRAFT)
+  results              String?
+  deviationsSummary    String?
+  conclusion           String?
+  passed               Boolean?
+  executedAt           DateTime?
+  executedById         String?
+  preparedById         String
+  protocolApprovedById String?
+  protocolApprovedAt   DateTime?
+  reportApprovedById   String?
+  reportApprovedAt     DateTime?
+  revalidationDue      DateTime?
+  cancelReason         String?
+  createdAt            DateTime         @default(now())
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+}
+
+enum CleanroomGrade {
+  A
+  B
+  C
+  D
+  CNC
+}
+
+enum EmTestType {
+  PARTICLES_05
+  PARTICLES_5
+  ACTIVE_AIR
+  SETTLE_PLATE
+  CONTACT_PLATE
+  GLOVE_PRINT
+}
+
+enum EmResultStatus {
+  OK
+  ALERT
+  ACTION
+}
+
+/// Punto de monitoreo ambiental de áreas limpias con sus límites de alerta y acción.
+model MonitoringPoint {
+  id             String         @id @default(cuid())
+  organizationId String
+  code           String
+  name           String
+  room           String
+  grade          CleanroomGrade
+  testType       EmTestType
+  alertLimit     Float?
+  actionLimit    Float
+  unit           String
+  processId      String
+  active         Boolean        @default(true)
+  createdAt      DateTime       @default(now())
+
+  results MonitoringResult[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId])
+}
+
+/// Resultado de monitoreo ambiental (solo inserción; solo se vincula la desviación que abre).
+model MonitoringResult {
+  id             String         @id @default(cuid())
+  organizationId String
+  pointId        String
+  sampledAt      DateTime
+  value          Float
+  status         EmResultStatus
+  comment        String?
+  deviationId    String?
+  recordedById   String
+  createdAt      DateTime       @default(now())
+
+  point MonitoringPoint @relation(fields: [pointId], references: [id])
+
+  @@index([organizationId, pointId, sampledAt])
+}

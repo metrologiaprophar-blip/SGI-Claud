@@ -122,7 +122,8 @@
       "system": "Sistema integrado",
       "more": "Más áreas",
       "admin": "Administración",
-      "hse": "Ambiente y SST"
+      "hse": "Ambiente y SST",
+      "production": "Producción"
     },
     "areaDescriptions": {
       "documents": "Control documental GMP: procedimientos, especificaciones y registros con versiones y firma electrónica.",
@@ -133,7 +134,8 @@
       "system": "Contexto, política, riesgos, indicadores y revisión por la dirección del sistema integrado.",
       "more": "Capacitación, proveedores y clientes, productos y registros sanitarios.",
       "admin": "Usuarios, solicitudes de clave, registro de auditoría y datos de la empresa.",
-      "hse": "Gestión ambiental (ISO 14001) y seguridad y salud en el trabajo (ISO 45001)."
+      "hse": "Gestión ambiental (ISO 14001) y seguridad y salud en el trabajo (ISO 45001).",
+      "production": "Expedientes y liberación de lotes, validaciones y monitoreo ambiental de áreas limpias."
     },
     "tools": {
       "masterList": "Listado maestro",
@@ -188,7 +190,9 @@
       "hazards": "Peligros y riesgos (IPERC)",
       "incidents": "Incidentes y accidentes",
       "ppe": "Equipos de protección personal",
-      "participation": "Consulta y participación"
+      "participation": "Consulta y participación",
+      "validations": "Validaciones",
+      "envMonitoring": "Monitoreo ambiental"
     },
     "toolDescriptions": {
       "masterList": "Inventario de toda la documentación vigente, con código, versión, responsable y fecha de revisión.",
@@ -243,7 +247,9 @@
       "hazards": "Identificación de peligros, evaluación de riesgos y determinación de controles.",
       "incidents": "Reporte e investigación de incidentes y accidentes de trabajo.",
       "ppe": "Asignación, entrega y reposición de equipos de protección personal.",
-      "participation": "Consulta y participación de los trabajadores en la gestión de SST."
+      "participation": "Consulta y participación de los trabajadores en la gestión de SST.",
+      "validations": "Validación de procesos, limpieza, métodos analíticos y sistemas computarizados.",
+      "envMonitoring": "Puntos de monitoreo de áreas limpias, límites de alerta y acción y resultados."
     },
     "standards": {
       "label": "Vista por norma",
@@ -318,7 +324,10 @@
         "TRAINING_MANAGE": "Capacitación: cursos, matriz y sesiones",
         "SGI_MANAGE": "SGI: contexto, política, indicadores y revisión por la dirección",
         "RISK_MANAGE": "Riesgos: registrar, evaluar y tratar (ICH Q9)",
-        "MANAGEMENT_APPROVE": "Alta dirección: aprobar la política y la revisión por la dirección"
+        "MANAGEMENT_APPROVE": "Alta dirección: aprobar la política y la revisión por la dirección",
+        "PRODUCTION_MANAGE": "Producción: expedientes de lote y puntos de monitoreo ambiental",
+        "QC_MANAGE": "Control de calidad: OOS/OOT y resultados de monitoreo",
+        "VALIDATION_MANAGE": "Validaciones: protocolos y ejecución"
       }
     },
     "resets": {
@@ -620,6 +629,35 @@
       "approve": "RAP aprobada",
       "return": "RAP devuelta",
       "cancel": "RAP anulada"
+    },
+    "batch": {
+      "create": "Expediente de lote creado",
+      "review": "Revisión del expediente guardada",
+      "submit": "Expediente enviado a QA",
+      "release": "Lote liberado",
+      "reject": "Lote rechazado",
+      "return": "Expediente devuelto"
+    },
+    "oos": {
+      "create": "Resultado OOS/OOT registrado",
+      "phase1": "Fase I concluida",
+      "phase2": "Fase II concluida",
+      "close": "Investigación cerrada",
+      "return": "Investigación devuelta"
+    },
+    "validation": {
+      "create": "Validación creada",
+      "protocol": "Protocolo aprobado",
+      "execute": "Ejecución registrada",
+      "approve": "Informe de validación aprobado",
+      "return": "Informe devuelto",
+      "cancel": "Validación anulada"
+    },
+    "em": {
+      "point_create": "Punto de monitoreo creado",
+      "point_update": "Punto de monitoreo modificado",
+      "result": "Resultado de monitoreo ambiental",
+      "deviation_link": "Desviación por monitoreo ambiental"
     }
   },
   "auditGroups": {
@@ -657,7 +695,11 @@
     "risk": "Riesgos",
     "indicator": "Indicadores",
     "review": "Revisión por la dirección",
-    "apqr": "Revisión anual de producto"
+    "apqr": "Revisión anual de producto",
+    "batch": "Liberación de lotes",
+    "oos": "OOS/OOT",
+    "validation": "Validaciones",
+    "em": "Monitoreo ambiental"
   },
   "errors": {
     "unexpected": "Ocurrió un error inesperado. Inténtelo de nuevo.",
@@ -771,7 +813,19 @@
     "frequency_locked": "No se puede cambiar la frecuencia de un indicador con mediciones.",
     "invalid_period": "Periodo no válido para la frecuencia del indicador.",
     "review_incomplete": "Complete las secciones obligatorias antes de enviar.",
-    "apqr_exists": "Ya existe la revisión anual de ese producto y año."
+    "apqr_exists": "Ya existe la revisión anual de ese producto y año.",
+    "batch_exists": "Ese lote ya tiene expediente.",
+    "yield_out_of_limits": "Rendimiento fuera de límites: registre una desviación y corríjalo antes de enviar.",
+    "lot_has_open_issues": "El lote tiene investigaciones OOS o desviaciones abiertas.",
+    "batch_not_released": "QA aún no ha liberado el expediente de este lote fabricado.",
+    "limits_required": "Un OOS requiere al menos un límite de especificación.",
+    "result_within_spec": "El resultado está dentro de los límites: no es un OOS.",
+    "process_required": "Indique el proceso para la desviación.",
+    "gamp_category_required": "Indique la categoría GAMP (1, 3, 4 o 5).",
+    "executed_before_protocol": "La ejecución no puede ser anterior a la aprobación del protocolo.",
+    "action_limit_required": "Indique el límite de acción (no hay valor por defecto para ese grado y ensayo).",
+    "invalid_point_code": "Código de punto no válido.",
+    "point_code_taken": "Ya existe un punto con ese código."
   },
   "fieldErrors": {
     "required": "Obligatorio.",
@@ -2547,6 +2601,247 @@
           "title": "Retiros de mercado",
           "value": "Retiros y simulacros"
         }
+      }
+    }
+  },
+  "production": {
+    "dashboard": {
+      "title": "Estado de producción y laboratorio",
+      "batchesInReview": "Lotes en revisión",
+      "batchesPendingQa": "Lotes por liberar (QA)",
+      "openOos": "Investigaciones OOS/OOT abiertas",
+      "emExcursions": "Monitoreo ambiental: alertas y acciones (30 días)",
+      "revalidations": "Revalidaciones próximas (60 días)"
+    },
+    "batch": {
+      "new": "Nuevo expediente de lote",
+      "empty": "No hay expedientes de lote.",
+      "data": "Datos del lote",
+      "review": "Revisión del expediente",
+      "save": "Guardar revisión",
+      "submit": "Enviar a liberación",
+      "submitHelp": "Todos los ítems conformes o no aplicables y rendimiento dentro de los límites. La firma fija el contenido revisado.",
+      "decision": "Decisión de Garantía de Calidad",
+      "decisionHelp": "No se libera con investigaciones OOS o desviaciones abiertas del lote. Rechazar o devolver exige comentario.",
+      "release": "Liberar lote",
+      "return": "Devolver a revisión",
+      "reject": "Rechazar lote",
+      "openIssues": "Bloquean la liberación:",
+      "status": {
+        "IN_REVIEW": "En revisión",
+        "PENDING_QA": "Pendiente de QA",
+        "RELEASED": "Liberado",
+        "REJECTED": "Rechazado"
+      },
+      "answer": {
+        "OK": "Conforme",
+        "NOT_OK": "No conforme",
+        "NA": "No aplica"
+      },
+      "checklist": {
+        "batchRecordComplete": "Registro de lote completo, legible y firmado",
+        "materialsReleased": "Materias primas y materiales de empaque liberados",
+        "equipmentQualified": "Equipos calificados, calibrados y limpios",
+        "ipcInSpec": "Controles en proceso dentro de especificación",
+        "qcResultsConform": "Resultados de control de calidad conformes (certificado de análisis)",
+        "deviationsClosed": "Desviaciones del lote cerradas o evaluadas",
+        "changesApproved": "Cambios que afectan al lote aprobados",
+        "labelingReconciled": "Conciliación de material impreso y etiquetado",
+        "environmentOk": "Monitoreo ambiental del área conforme"
+      },
+      "fields": {
+        "code": "Código",
+        "product": "Producto",
+        "lotNumber": "Lote",
+        "manufacturedAt": "Fecha de fabricación",
+        "expiryDate": "Vencimiento",
+        "batchSize": "Tamaño de lote",
+        "unit": "Unidad",
+        "theoreticalYield": "Rendimiento teórico",
+        "actualYield": "Rendimiento real",
+        "yieldMin": "Rendimiento mínimo (%)",
+        "yieldMax": "Rendimiento máximo (%)",
+        "yield": "Rendimiento",
+        "lotStatus": "Estado del lote",
+        "status": "Estado",
+        "preparedBy": "Preparó",
+        "decidedBy": "Decidió",
+        "item": "Ítem",
+        "result": "Resultado",
+        "comment": "Comentario",
+        "notes": "Observaciones"
+      }
+    },
+    "lab": {
+      "new": "Registrar resultado OOS/OOT",
+      "empty": "No hay investigaciones.",
+      "result": "Resultado investigado",
+      "stepsLabel": "Etapas de la investigación",
+      "steps": {
+        "phase1": "Fase I: laboratorio",
+        "phase2": "Fase II: investigación completa",
+        "qa": "Decisión de QA",
+        "closed": "Cerrada"
+      },
+      "lotBlocked": "El lote {lot} está bloqueado (cuarentena) mientras dure la investigación.",
+      "completePhase1": "Concluir fase I",
+      "phase1Help": "Revise cálculos, preparación de soluciones, estándares, equipo e instrumento. Si se confirma un error de laboratorio asignable, el resultado original se propone invalidar.",
+      "processHelp": "Sin error de laboratorio, un OOS abre una desviación en este proceso.",
+      "completePhase2": "Concluir fase II",
+      "createCapa": "Crear CAPA",
+      "approve": "Aprobar conclusión",
+      "return": "Devolver",
+      "closeHelp": "OOS confirmado → lote rechazado; invalidado → el lote recupera su estado anterior; no concluyente → el lote sigue en cuarentena.",
+      "type": {
+        "OOS": "Fuera de especificación (OOS)",
+        "OOT": "Fuera de tendencia (OOT)"
+      },
+      "status": {
+        "PHASE_I": "Fase I",
+        "PHASE_II": "Fase II",
+        "PENDING_QA": "Pendiente de QA",
+        "CLOSED": "Cerrada"
+      },
+      "conclusion": {
+        "CONFIRMED": "Resultado confirmado",
+        "INVALIDATED": "Resultado invalidado (error de laboratorio)",
+        "INCONCLUSIVE": "No concluyente"
+      },
+      "fields": {
+        "code": "Código",
+        "type": "Tipo",
+        "lot": "Lote",
+        "test": "Ensayo",
+        "method": "Método",
+        "specification": "Especificación",
+        "sampleRef": "Muestra",
+        "lowerLimit": "Límite inferior",
+        "upperLimit": "Límite superior",
+        "result": "Resultado",
+        "unit": "Unidad",
+        "analyst": "Analista",
+        "equipment": "Equipo",
+        "detectedAt": "Fecha",
+        "status": "Estado",
+        "limits": "Límites",
+        "product": "Producto",
+        "deviation": "Desviación",
+        "phase1Findings": "Hallazgos de la fase I",
+        "labError": "¿Error de laboratorio confirmado?",
+        "process": "Proceso de la desviación",
+        "retestResults": "Reanálisis / remuestreo",
+        "phase2Findings": "Hallazgos de la fase II",
+        "rootCause": "Causa raíz",
+        "conclusion": "Conclusión propuesta",
+        "submittedBy": "Envió",
+        "closedBy": "Cerró",
+        "comment": "Comentario"
+      }
+    },
+    "validation": {
+      "new": "Nueva validación",
+      "empty": "No hay validaciones.",
+      "gampHelp": "Obligatoria para sistemas computarizados (GAMP 5).",
+      "gampN": "Categoría {n}",
+      "cancel": "Anular",
+      "protocol": "Protocolo",
+      "approveProtocol": "Aprobar protocolo",
+      "execution": "Ejecución e informe",
+      "recordExecution": "Registrar ejecución",
+      "report": "Aprobación del informe",
+      "approveReport": "Aprobar informe",
+      "return": "Devolver",
+      "reportHelp": "Quien ejecutó no aprueba su informe. Si no cumplió los criterios, queda como validación fallida.",
+      "type": {
+        "PROCESS": "Proceso",
+        "CLEANING": "Limpieza",
+        "ANALYTICAL_METHOD": "Método analítico",
+        "COMPUTERIZED_SYSTEM": "Sistema computarizado"
+      },
+      "status": {
+        "DRAFT": "Protocolo en elaboración",
+        "PROTOCOL_APPROVED": "Protocolo aprobado",
+        "EXECUTED": "Informe por aprobar",
+        "VALIDATED": "Validado",
+        "FAILED": "No cumple",
+        "CANCELLED": "Anulada"
+      },
+      "fields": {
+        "code": "Código",
+        "type": "Tipo",
+        "title": "Título",
+        "scope": "Alcance",
+        "product": "Producto",
+        "process": "Proceso",
+        "systemOrEquipment": "Sistema o equipo",
+        "gampCategory": "Categoría GAMP",
+        "protocolRef": "Protocolo (código)",
+        "acceptanceCriteria": "Criterios de aceptación",
+        "revalidationMonths": "Revalidación (meses)",
+        "revalidationDue": "Próxima revalidación",
+        "status": "Estado",
+        "reason": "Motivo",
+        "preparedBy": "Preparó",
+        "protocolApprovedBy": "Aprobó el protocolo",
+        "executedAt": "Fecha de ejecución",
+        "executedBy": "Ejecutó",
+        "passed": "¿Cumple los criterios?",
+        "results": "Resultados",
+        "deviationsSummary": "Desviaciones durante la ejecución",
+        "conclusion": "Conclusión",
+        "reportApprovedBy": "Aprobó el informe",
+        "comment": "Comentario"
+      }
+    },
+    "em": {
+      "newPoint": "Nuevo punto",
+      "empty": "No hay puntos de monitoreo.",
+      "record": "Registrar resultado",
+      "edit": "Editar punto",
+      "point": "Punto de monitoreo",
+      "results": "Resultados",
+      "noResults": "Sin resultados.",
+      "actionHelp": "Vacío: límite del Anexo 1 para el grado y el ensayo.",
+      "commentHelp": "Obligatorio en alerta o acción. Un resultado de acción abre una desviación.",
+      "limitsText": "Alerta: {alert} · Acción: {action} {unit}",
+      "yes": "Sí",
+      "no": "No",
+      "grade": {
+        "A": "Grado A",
+        "B": "Grado B",
+        "C": "Grado C",
+        "D": "Grado D",
+        "CNC": "Controlado no clasificado"
+      },
+      "test": {
+        "PARTICLES_05": "Partículas ≥ 0,5 µm",
+        "PARTICLES_5": "Partículas ≥ 5 µm",
+        "ACTIVE_AIR": "Aire activo",
+        "SETTLE_PLATE": "Placa de sedimentación",
+        "CONTACT_PLATE": "Placa de contacto",
+        "GLOVE_PRINT": "Huella de guante"
+      },
+      "status": {
+        "OK": "Conforme",
+        "ALERT": "Alerta",
+        "ACTION": "Acción"
+      },
+      "fields": {
+        "code": "Código",
+        "name": "Punto",
+        "room": "Sala",
+        "grade": "Grado",
+        "testType": "Ensayo",
+        "alertLimit": "Límite de alerta",
+        "actionLimit": "Límite de acción",
+        "process": "Proceso",
+        "active": "Punto activo",
+        "reason": "Motivo",
+        "limits": "Alerta / acción",
+        "lastResult": "Último resultado",
+        "sampledAt": "Fecha y hora del muestreo",
+        "value": "Valor",
+        "comment": "Comentario"
       }
     }
   }

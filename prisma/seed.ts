@@ -406,6 +406,56 @@ async function seedManagement(organizationId: string, ownerId: string) {
   }
 }
 
+/** Puntos de monitoreo ambiental de ejemplo (límites de acción del Anexo 1, F8). */
+async function seedMonitoringPoints(organizationId: string) {
+  const pro = await prisma.process.findFirst({ where: { organizationId, code: "PRO" } });
+  if (!pro || (await prisma.monitoringPoint.count({ where: { organizationId } })) > 0) return;
+  const points = [
+    {
+      code: "EM-B-01",
+      name: "Sala de llenado – placa de sedimentación",
+      room: "Llenado estéril",
+      grade: "B" as const,
+      testType: "SETTLE_PLATE" as const,
+      alertLimit: 3,
+      actionLimit: 5,
+      unit: "UFC/4 h",
+    },
+    {
+      code: "EM-B-02",
+      name: "Sala de llenado – partículas ≥ 0,5 µm",
+      room: "Llenado estéril",
+      grade: "B" as const,
+      testType: "PARTICLES_05" as const,
+      alertLimit: 250000,
+      actionLimit: 352000,
+      unit: "part/m³",
+    },
+    {
+      code: "EM-C-01",
+      name: "Preparación de soluciones – aire activo",
+      room: "Preparación",
+      grade: "C" as const,
+      testType: "ACTIVE_AIR" as const,
+      alertLimit: 50,
+      actionLimit: 100,
+      unit: "UFC/m³",
+    },
+    {
+      code: "EM-D-01",
+      name: "Empaque primario – placa de contacto",
+      room: "Empaque",
+      grade: "D" as const,
+      testType: "CONTACT_PLATE" as const,
+      alertLimit: 25,
+      actionLimit: 50,
+      unit: "UFC/placa",
+    },
+  ];
+  for (const p of points)
+    await prisma.monitoringPoint.create({ data: { organizationId, processId: pro.id, ...p } });
+}
+
 async function upsertUser(
   organizationId: string,
   u: { username: string; fullName: string; role: Role; jobTitle?: string; email?: string },
@@ -510,6 +560,19 @@ async function main() {
       ),
     ],
     [
+      "PROPHAR",
+      await upsertUser(
+        prophar.id,
+        {
+          username: "produccion",
+          fullName: "Jefe de Producción",
+          role: "USUARIO",
+          jobTitle: "Producción",
+        },
+        adminPassword,
+      ),
+    ],
+    [
       "OTRA",
       await upsertUser(
         other.id,
@@ -535,6 +598,9 @@ async function main() {
     "SGI_MANAGE",
     "RISK_MANAGE",
     "MANAGEMENT_APPROVE",
+    "PRODUCTION_MANAGE",
+    "QC_MANAGE",
+    "VALIDATION_MANAGE",
   ]);
   await grant(byName("PROPHAR", "metrologia")!, ["DOC_MANAGE", "METROLOGY_MANAGE"]);
   await grant(byName("PROPHAR", "calidad")!, [
@@ -543,12 +609,16 @@ async function main() {
     "AUDIT_MANAGE",
     "SGI_MANAGE",
     "RISK_MANAGE",
+    "QC_MANAGE",
+    "VALIDATION_MANAGE",
   ]);
   await seedEquipment(prophar.id, byName("PROPHAR", "metrologia")!);
   await grant(byName("PROPHAR", "bodega")!, ["WAREHOUSE_MANAGE"]);
   await seedWarehouse(prophar.id, byName("PROPHAR", "bodega")!);
   await seedPartnersAndTraining(prophar.id, byName("PROPHAR", "admin")!);
   await seedManagement(prophar.id, byName("PROPHAR", "calidad")!);
+  await grant(byName("PROPHAR", "produccion")!, ["PRODUCTION_MANAGE"]);
+  await seedMonitoringPoints(prophar.id);
   await grant(byName("OTRA", "admin")!, ["DOC_MANAGE", "DOC_APPROVE", "QA_APPROVE"]);
 
   console.log("\nSeed completado:");

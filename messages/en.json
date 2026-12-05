@@ -122,7 +122,8 @@
       "system": "Integrated system",
       "more": "More areas",
       "admin": "Administration",
-      "hse": "Environment & OHS"
+      "hse": "Environment & OHS",
+      "production": "Production"
     },
     "areaDescriptions": {
       "documents": "GMP document control: procedures, specifications and records with versions and electronic signatures.",
@@ -133,7 +134,8 @@
       "system": "Context, policy, risks, indicators and management review of the integrated system.",
       "more": "Training, suppliers and customers, products and marketing authorizations.",
       "admin": "Users, password requests, audit trail and company details.",
-      "hse": "Environmental management (ISO 14001) and occupational health and safety (ISO 45001)."
+      "hse": "Environmental management (ISO 14001) and occupational health and safety (ISO 45001).",
+      "production": "Batch records and release, validations and cleanroom environmental monitoring."
     },
     "tools": {
       "masterList": "Master list",
@@ -188,7 +190,9 @@
       "hazards": "Hazards & risks (HIRA)",
       "incidents": "Incidents & accidents",
       "ppe": "Personal protective equipment",
-      "participation": "Consultation & participation"
+      "participation": "Consultation & participation",
+      "validations": "Validations",
+      "envMonitoring": "Environmental monitoring"
     },
     "toolDescriptions": {
       "masterList": "Inventory of all current documentation, with code, version, owner and review date.",
@@ -243,7 +247,9 @@
       "hazards": "Hazard identification, risk assessment and determination of controls.",
       "incidents": "Reporting and investigation of work incidents and accidents.",
       "ppe": "Assignment, delivery and replacement of personal protective equipment.",
-      "participation": "Worker consultation and participation in OHS management."
+      "participation": "Worker consultation and participation in OHS management.",
+      "validations": "Process, cleaning, analytical method and computerised system validation.",
+      "envMonitoring": "Cleanroom monitoring points, alert and action limits, and results."
     },
     "standards": {
       "label": "View by standard",
@@ -318,7 +324,10 @@
         "TRAINING_MANAGE": "Training: courses, matrix and sessions",
         "SGI_MANAGE": "IMS: context, policy, indicators and management review",
         "RISK_MANAGE": "Risks: record, assess and treat (ICH Q9)",
-        "MANAGEMENT_APPROVE": "Top management: approve the policy and management review"
+        "MANAGEMENT_APPROVE": "Top management: approve the policy and management review",
+        "PRODUCTION_MANAGE": "Production: batch records and environmental monitoring points",
+        "QC_MANAGE": "Quality control: OOS/OOT and monitoring results",
+        "VALIDATION_MANAGE": "Validations: protocols and execution"
       }
     },
     "resets": {
@@ -620,6 +629,35 @@
       "approve": "PQR approved",
       "return": "PQR returned",
       "cancel": "PQR cancelled"
+    },
+    "batch": {
+      "create": "Batch record created",
+      "review": "Batch review saved",
+      "submit": "Batch record submitted to QA",
+      "release": "Batch released",
+      "reject": "Batch rejected",
+      "return": "Batch record returned"
+    },
+    "oos": {
+      "create": "OOS/OOT result recorded",
+      "phase1": "Phase I completed",
+      "phase2": "Phase II completed",
+      "close": "Investigation closed",
+      "return": "Investigation returned"
+    },
+    "validation": {
+      "create": "Validation created",
+      "protocol": "Protocol approved",
+      "execute": "Execution recorded",
+      "approve": "Validation report approved",
+      "return": "Report returned",
+      "cancel": "Validation cancelled"
+    },
+    "em": {
+      "point_create": "Monitoring point created",
+      "point_update": "Monitoring point updated",
+      "result": "Environmental monitoring result",
+      "deviation_link": "Deviation from environmental monitoring"
     }
   },
   "auditGroups": {
@@ -657,7 +695,11 @@
     "risk": "Risks",
     "indicator": "Indicators",
     "review": "Management review",
-    "apqr": "Product quality review"
+    "apqr": "Product quality review",
+    "batch": "Batch release",
+    "oos": "OOS/OOT",
+    "validation": "Validations",
+    "em": "Environmental monitoring"
   },
   "errors": {
     "unexpected": "An unexpected error occurred. Please try again.",
@@ -771,7 +813,19 @@
     "frequency_locked": "The frequency of an indicator with measurements cannot be changed.",
     "invalid_period": "Invalid period for the indicator frequency.",
     "review_incomplete": "Complete the required sections before submitting.",
-    "apqr_exists": "The annual review for that product and year already exists."
+    "apqr_exists": "The annual review for that product and year already exists.",
+    "batch_exists": "That batch already has a record.",
+    "yield_out_of_limits": "Yield out of limits: raise a deviation before submitting.",
+    "lot_has_open_issues": "The batch has open OOS investigations or deviations.",
+    "batch_not_released": "QA has not yet released the batch record of this manufactured batch.",
+    "limits_required": "An OOS requires at least one specification limit.",
+    "result_within_spec": "The result is within limits: it is not an OOS.",
+    "process_required": "Select the process for the deviation.",
+    "gamp_category_required": "Select the GAMP category (1, 3, 4 or 5).",
+    "executed_before_protocol": "Execution cannot precede protocol approval.",
+    "action_limit_required": "Enter the action limit (no default for that grade and test).",
+    "invalid_point_code": "Invalid point code.",
+    "point_code_taken": "A point with that code already exists."
   },
   "fieldErrors": {
     "required": "Required.",
@@ -2547,6 +2601,247 @@
           "title": "Recalls",
           "value": "Recalls and mock recalls"
         }
+      }
+    }
+  },
+  "production": {
+    "dashboard": {
+      "title": "Production and laboratory status",
+      "batchesInReview": "Batches under review",
+      "batchesPendingQa": "Batches awaiting QA release",
+      "openOos": "Open OOS/OOT investigations",
+      "emExcursions": "Environmental monitoring: alerts and actions (30 days)",
+      "revalidations": "Upcoming revalidations (60 days)"
+    },
+    "batch": {
+      "new": "New batch record",
+      "empty": "No batch records.",
+      "data": "Batch data",
+      "review": "Batch record review",
+      "save": "Save review",
+      "submit": "Submit for release",
+      "submitHelp": "All items compliant or not applicable and yield within limits. The signature locks the reviewed content.",
+      "decision": "Quality Assurance decision",
+      "decisionHelp": "Cannot be released with open OOS investigations or deviations on the batch. Rejecting or returning requires a comment.",
+      "release": "Release batch",
+      "return": "Return to review",
+      "reject": "Reject batch",
+      "openIssues": "Blocking release:",
+      "status": {
+        "IN_REVIEW": "Under review",
+        "PENDING_QA": "Pending QA",
+        "RELEASED": "Released",
+        "REJECTED": "Rejected"
+      },
+      "answer": {
+        "OK": "Compliant",
+        "NOT_OK": "Non-compliant",
+        "NA": "N/A"
+      },
+      "checklist": {
+        "batchRecordComplete": "Batch record complete, legible and signed",
+        "materialsReleased": "Starting and packaging materials released",
+        "equipmentQualified": "Equipment qualified, calibrated and clean",
+        "ipcInSpec": "In-process controls within specification",
+        "qcResultsConform": "Quality control results compliant (certificate of analysis)",
+        "deviationsClosed": "Batch deviations closed or assessed",
+        "changesApproved": "Changes affecting the batch approved",
+        "labelingReconciled": "Printed material and labelling reconciliation",
+        "environmentOk": "Area environmental monitoring compliant"
+      },
+      "fields": {
+        "code": "Code",
+        "product": "Product",
+        "lotNumber": "Batch",
+        "manufacturedAt": "Manufacturing date",
+        "expiryDate": "Expiry",
+        "batchSize": "Batch size",
+        "unit": "Unit",
+        "theoreticalYield": "Theoretical yield",
+        "actualYield": "Actual yield",
+        "yieldMin": "Minimum yield (%)",
+        "yieldMax": "Maximum yield (%)",
+        "yield": "Yield",
+        "lotStatus": "Batch status",
+        "status": "Status",
+        "preparedBy": "Prepared by",
+        "decidedBy": "Decided by",
+        "item": "Item",
+        "result": "Result",
+        "comment": "Comment",
+        "notes": "Notes"
+      }
+    },
+    "lab": {
+      "new": "Record OOS/OOT result",
+      "empty": "No investigations.",
+      "result": "Investigated result",
+      "stepsLabel": "Investigation stages",
+      "steps": {
+        "phase1": "Phase I: laboratory",
+        "phase2": "Phase II: full investigation",
+        "qa": "QA decision",
+        "closed": "Closed"
+      },
+      "lotBlocked": "Batch {lot} is blocked (quarantine) while the investigation is open.",
+      "completePhase1": "Complete phase I",
+      "phase1Help": "Check calculations, solution preparation, standards, equipment and instrument. If an assignable laboratory error is confirmed, the original result is proposed as invalid.",
+      "processHelp": "Without a laboratory error, an OOS opens a deviation in this process.",
+      "completePhase2": "Complete phase II",
+      "createCapa": "Create CAPA",
+      "approve": "Approve conclusion",
+      "return": "Return",
+      "closeHelp": "Confirmed OOS → batch rejected; invalidated → batch returns to its previous status; inconclusive → batch stays in quarantine.",
+      "type": {
+        "OOS": "Out of specification (OOS)",
+        "OOT": "Out of trend (OOT)"
+      },
+      "status": {
+        "PHASE_I": "Phase I",
+        "PHASE_II": "Phase II",
+        "PENDING_QA": "Pending QA",
+        "CLOSED": "Closed"
+      },
+      "conclusion": {
+        "CONFIRMED": "Result confirmed",
+        "INVALIDATED": "Result invalidated (laboratory error)",
+        "INCONCLUSIVE": "Inconclusive"
+      },
+      "fields": {
+        "code": "Code",
+        "type": "Type",
+        "lot": "Batch",
+        "test": "Test",
+        "method": "Method",
+        "specification": "Specification",
+        "sampleRef": "Sample",
+        "lowerLimit": "Lower limit",
+        "upperLimit": "Upper limit",
+        "result": "Result",
+        "unit": "Unit",
+        "analyst": "Analyst",
+        "equipment": "Equipment",
+        "detectedAt": "Date",
+        "status": "Status",
+        "limits": "Limits",
+        "product": "Product",
+        "deviation": "Deviation",
+        "phase1Findings": "Phase I findings",
+        "labError": "Laboratory error confirmed?",
+        "process": "Deviation process",
+        "retestResults": "Retest / resampling",
+        "phase2Findings": "Phase II findings",
+        "rootCause": "Root cause",
+        "conclusion": "Proposed conclusion",
+        "submittedBy": "Submitted by",
+        "closedBy": "Closed by",
+        "comment": "Comment"
+      }
+    },
+    "validation": {
+      "new": "New validation",
+      "empty": "No validations.",
+      "gampHelp": "Required for computerised systems (GAMP 5).",
+      "gampN": "Category {n}",
+      "cancel": "Cancel",
+      "protocol": "Protocol",
+      "approveProtocol": "Approve protocol",
+      "execution": "Execution and report",
+      "recordExecution": "Record execution",
+      "report": "Report approval",
+      "approveReport": "Approve report",
+      "return": "Return",
+      "reportHelp": "The executor cannot approve their own report. If criteria were not met, it is recorded as failed.",
+      "type": {
+        "PROCESS": "Process",
+        "CLEANING": "Cleaning",
+        "ANALYTICAL_METHOD": "Analytical method",
+        "COMPUTERIZED_SYSTEM": "Computerised system"
+      },
+      "status": {
+        "DRAFT": "Protocol in preparation",
+        "PROTOCOL_APPROVED": "Protocol approved",
+        "EXECUTED": "Report pending approval",
+        "VALIDATED": "Validated",
+        "FAILED": "Failed",
+        "CANCELLED": "Cancelled"
+      },
+      "fields": {
+        "code": "Code",
+        "type": "Type",
+        "title": "Title",
+        "scope": "Scope",
+        "product": "Product",
+        "process": "Process",
+        "systemOrEquipment": "System or equipment",
+        "gampCategory": "GAMP category",
+        "protocolRef": "Protocol (code)",
+        "acceptanceCriteria": "Acceptance criteria",
+        "revalidationMonths": "Revalidation (months)",
+        "revalidationDue": "Next revalidation",
+        "status": "Status",
+        "reason": "Reason",
+        "preparedBy": "Prepared by",
+        "protocolApprovedBy": "Protocol approved by",
+        "executedAt": "Execution date",
+        "executedBy": "Executed by",
+        "passed": "Criteria met?",
+        "results": "Results",
+        "deviationsSummary": "Deviations during execution",
+        "conclusion": "Conclusion",
+        "reportApprovedBy": "Report approved by",
+        "comment": "Comment"
+      }
+    },
+    "em": {
+      "newPoint": "New point",
+      "empty": "No monitoring points.",
+      "record": "Record result",
+      "edit": "Edit point",
+      "point": "Monitoring point",
+      "results": "Results",
+      "noResults": "No results.",
+      "actionHelp": "Empty: Annex 1 limit for the grade and test.",
+      "commentHelp": "Required on alert or action. An action result opens a deviation.",
+      "limitsText": "Alert: {alert} · Action: {action} {unit}",
+      "yes": "Yes",
+      "no": "No",
+      "grade": {
+        "A": "Grade A",
+        "B": "Grade B",
+        "C": "Grade C",
+        "D": "Grade D",
+        "CNC": "Controlled not classified"
+      },
+      "test": {
+        "PARTICLES_05": "Particles ≥ 0.5 µm",
+        "PARTICLES_5": "Particles ≥ 5 µm",
+        "ACTIVE_AIR": "Active air",
+        "SETTLE_PLATE": "Settle plate",
+        "CONTACT_PLATE": "Contact plate",
+        "GLOVE_PRINT": "Glove print"
+      },
+      "status": {
+        "OK": "Within limits",
+        "ALERT": "Alert",
+        "ACTION": "Action"
+      },
+      "fields": {
+        "code": "Code",
+        "name": "Point",
+        "room": "Room",
+        "grade": "Grade",
+        "testType": "Test",
+        "alertLimit": "Alert limit",
+        "actionLimit": "Action limit",
+        "process": "Process",
+        "active": "Active point",
+        "reason": "Reason",
+        "limits": "Alert / action",
+        "lastResult": "Last result",
+        "sampledAt": "Sampling date and time",
+        "value": "Value",
+        "comment": "Comment"
       }
     }
   }

@@ -5,7 +5,7 @@ import type { Role } from "@prisma/client";
  * - `key`: clave i18n bajo `nav.tools.<key>` (título) y `nav.toolDescriptions.<key>`.
  * - `phase`: fase del roadmap; las herramientas con phase > CURRENT_PHASE muestran "Próximamente".
  */
-export const CURRENT_PHASE = 7;
+export const CURRENT_PHASE = 8;
 
 export type NavTool = { key: string; slug: string; phase: number; standards: Standard[] };
 export type NavArea = {
@@ -30,7 +30,17 @@ export const STANDARDS: Standard[] = [
   "ISO45001",
 ];
 export type IconName =
-  "home" | "docs" | "quality" | "gauge" | "truck" | "audit" | "system" | "leaf" | "more" | "admin";
+  | "factory"
+  | "home"
+  | "docs"
+  | "quality"
+  | "gauge"
+  | "truck"
+  | "audit"
+  | "system"
+  | "leaf"
+  | "more"
+  | "admin";
 
 const t = (key: string, slug: string, phase: number, standards: Standard[]): NavTool => ({
   key,
@@ -67,8 +77,17 @@ export const NAV_AREAS: NavArea[] = [
       t("changeControl", "control-cambios", 3, ["GMP", "BPADT"]),
       t("complaints", "quejas", 6, QUALITY),
       t("oos", "oos-oot", 8, ["GMP"]),
-      t("batchRelease", "liberacion-lotes", 8, ["GMP"]),
       t("apqr", "revision-anual-producto", 7, ["GMP"]),
+    ],
+  },
+  {
+    key: "production",
+    slug: "produccion",
+    icon: "factory",
+    tools: [
+      t("batchRelease", "liberacion-lotes", 8, ["GMP"]),
+      t("validations", "validaciones", 8, ["GMP", "ISO17025"]),
+      t("envMonitoring", "monitoreo-ambiental", 8, ["GMP"]),
     ],
   },
   {
